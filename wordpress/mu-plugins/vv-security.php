@@ -15,7 +15,7 @@
  *              5. WordPress version removed from the page head, feeds and asset URLs; X-Pingback header removed.
  *              6. Theme and plugin file editor in wp-admin disabled (DISALLOW_FILE_EDIT), so a stolen admin
  *                 session cannot write PHP from the browser.
- * Version:     1.0.0
+ * Version:     1.1.0
  *
  * Install: copy to wp-content/mu-plugins/vv-security.php (must-use plugins load automatically).
  *          LiteSpeed serves cached pages without running PHP, so also add wordpress/security/htaccess-hardening.conf
@@ -105,10 +105,53 @@ add_filter( 'oembed_response_data', function ( $data ) {
 const VV_SEC_MAX_FAILS = 5;
 const VV_SEC_WINDOW    = 15 * MINUTE_IN_SECONDS;
 
+/**
+ * Cloudflare's published edge ranges (https://www.cloudflare.com/ips/). Behind Cloudflare every request arrives
+ * from one of these, so the visitor's own address is taken from CF-Connecting-IP, but only when the request
+ * really came from Cloudflare: anyone else could send that header with any address in it.
+ */
+const VV_SEC_CLOUDFLARE = array(
+	'173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18',
+	'190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13',
+	'104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+	'2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32',
+);
+
+function vv_sec_ip_in_cidr( $ip, $cidr ) {
+	list( $net, $bits ) = explode( '/', $cidr );
+	$ip  = @inet_pton( $ip );
+	$net = @inet_pton( $net );
+	if ( false === $ip || false === $net || strlen( $ip ) !== strlen( $net ) ) {
+		return false;
+	}
+	$bytes = intdiv( (int) $bits, 8 );
+	$rest  = (int) $bits % 8;
+	if ( substr( $ip, 0, $bytes ) !== substr( $net, 0, $bytes ) ) {
+		return false;
+	}
+	if ( 0 === $rest ) {
+		return true;
+	}
+	$mask = ( 0xFF << ( 8 - $rest ) ) & 0xFF;
+	return ( ord( $ip[ $bytes ] ) & $mask ) === ( ord( $net[ $bytes ] ) & $mask );
+}
+
+function vv_sec_client_ip() {
+	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
+		foreach ( VV_SEC_CLOUDFLARE as $cidr ) {
+			if ( vv_sec_ip_in_cidr( $remote, $cidr ) ) {
+				$cf = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
+				return filter_var( $cf, FILTER_VALIDATE_IP ) ? $cf : $remote;
+			}
+		}
+	}
+	// Otherwise REMOTE_ADDR only: X-Forwarded-For is set by the client and would let an attacker pick a fresh IP per try.
+	return $remote ? $remote : 'unknown';
+}
+
 function vv_sec_fail_key() {
-	// REMOTE_ADDR only: X-Forwarded-For is set by the client and would let an attacker pick a fresh IP per try.
-	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
-	return 'vv_sec_fail_' . md5( $ip );
+	return 'vv_sec_fail_' . md5( vv_sec_client_ip() );
 }
 
 add_filter( 'authenticate', function ( $user ) {
