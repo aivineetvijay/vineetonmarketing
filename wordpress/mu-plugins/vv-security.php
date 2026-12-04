@@ -15,7 +15,10 @@
  *              5. WordPress version removed from the page head, feeds and asset URLs; X-Pingback header removed.
  *              6. Theme and plugin file editor in wp-admin disabled (DISALLOW_FILE_EDIT), so a stolen admin
  *                 session cannot write PHP from the browser.
- * Version:     1.1.0
+ *              7. Origin lock: requests that reach the server directly instead of through Cloudflare get 403, so
+ *                 Cloudflare's firewall cannot be bypassed. Stands down by itself when DNS no longer points at
+ *                 Cloudflare; define( 'VV_ORIGIN_LOCK', false ) in wp-config.php turns it off.
+ * Version:     1.2.0
  *
  * Install: copy to wp-content/mu-plugins/vv-security.php (must-use plugins load automatically).
  *          LiteSpeed serves cached pages without running PHP, so also add wordpress/security/htaccess-hardening.conf
@@ -136,15 +139,32 @@ function vv_sec_ip_in_cidr( $ip, $cidr ) {
 	return ( ord( $ip[ $bytes ] ) & $mask ) === ( ord( $net[ $bytes ] ) & $mask );
 }
 
+function vv_sec_is_cloudflare( $ip ) {
+	foreach ( VV_SEC_CLOUDFLARE as $cidr ) {
+		if ( vv_sec_ip_in_cidr( $ip, $cidr ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * The address the TCP connection actually came from. On this host LiteSpeed rewrites REMOTE_ADDR to the visitor's
+ * address from Cloudflare's header and keeps the real peer in PROXY_REMOTE_ADDR. That is a server variable, not a
+ * request header (those arrive as HTTP_*), so a client cannot set it.
+ */
+function vv_sec_peer_ip() {
+	if ( ! empty( $_SERVER['PROXY_REMOTE_ADDR'] ) ) {
+		return sanitize_text_field( wp_unslash( $_SERVER['PROXY_REMOTE_ADDR'] ) );
+	}
+	return isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+}
+
 function vv_sec_client_ip() {
 	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-	if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
-		foreach ( VV_SEC_CLOUDFLARE as $cidr ) {
-			if ( vv_sec_ip_in_cidr( $remote, $cidr ) ) {
-				$cf = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
-				return filter_var( $cf, FILTER_VALIDATE_IP ) ? $cf : $remote;
-			}
-		}
+	if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) && vv_sec_is_cloudflare( vv_sec_peer_ip() ) ) {
+		$cf = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
+		return filter_var( $cf, FILTER_VALIDATE_IP ) ? $cf : $remote;
 	}
 	// Otherwise REMOTE_ADDR only: X-Forwarded-For is set by the client and would let an attacker pick a fresh IP per try.
 	return $remote ? $remote : 'unknown';
@@ -194,4 +214,67 @@ function vv_sec_strip_ver( $src ) {
 		$src = remove_query_arg( 'ver', $src );
 	}
 	return $src;
+}
+
+/* ---------- 7. Origin lock: only Cloudflare may reach WordPress ---------- */
+/**
+ * The site is served through Cloudflare. A request that reaches this server directly, at its IP address, has
+ * skipped Cloudflare's firewall, bot checks and rate limits, so WordPress answers it with 403.
+ *
+ * Still allowed: Cloudflare's ranges, the server itself (loopback and its own address: WordPress and Hostinger
+ * call the site from the server), and WP-CLI. Static files and pages LiteSpeed serves from its cache never reach
+ * PHP; they are public content and stay reachable.
+ *
+ * Fail-safes:
+ *  - The lock only applies while the domain's DNS points at Cloudflare (checked every 10 minutes). If Cloudflare is
+ *    switched off or the domain moves back to the host's DNS, the lock stands down by itself.
+ *  - To turn it off by hand, add  define( 'VV_ORIGIN_LOCK', false );  to wp-config.php.
+ */
+const VV_SEC_ORIGIN_ALLOW = array( '127.0.0.0/8', '::1/128', '45.130.228.157/32' );
+
+function vv_sec_site_on_cloudflare() {
+	$state = get_transient( 'vv_sec_cf_dns' );
+	if ( false === $state ) {
+		$records = @dns_get_record( (string) wp_parse_url( home_url(), PHP_URL_HOST ), DNS_A );
+		if ( ! is_array( $records ) || ! $records ) {
+			set_transient( 'vv_sec_cf_dns', 'unknown', MINUTE_IN_SECONDS ); // DNS lookup failed: do not enforce, retry soon.
+			return false;
+		}
+		$state = 'yes';
+		foreach ( $records as $r ) {
+			if ( empty( $r['ip'] ) || ! vv_sec_is_cloudflare( $r['ip'] ) ) {
+				$state = 'no';
+				break;
+			}
+		}
+		set_transient( 'vv_sec_cf_dns', $state, 10 * MINUTE_IN_SECONDS );
+	}
+	return 'yes' === $state;
+}
+
+function vv_sec_origin_allowed( $peer ) {
+	if ( '' === $peer || vv_sec_is_cloudflare( $peer ) ) {
+		return true;
+	}
+	if ( ! empty( $_SERVER['SERVER_ADDR'] ) && $peer === $_SERVER['SERVER_ADDR'] ) {
+		return true;
+	}
+	foreach ( VV_SEC_ORIGIN_ALLOW as $cidr ) {
+		if ( vv_sec_ip_in_cidr( $peer, $cidr ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+if ( 'cli' !== PHP_SAPI && ( ! defined( 'VV_ORIGIN_LOCK' ) || VV_ORIGIN_LOCK ) ) {
+	$vv_peer = vv_sec_peer_ip();
+	if ( ! vv_sec_origin_allowed( $vv_peer ) && vv_sec_site_on_cloudflare() ) {
+		status_header( 403 );
+		nocache_headers();
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-VV-Origin-Lock: blocked' );
+		exit( 'Direct access to this server is not allowed. Please visit https://vineetonmarketing.com/' );
+	}
+	unset( $vv_peer );
 }
