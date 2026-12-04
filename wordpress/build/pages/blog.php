@@ -28,8 +28,8 @@ $posts = array(
 		'banner_alt' => 'Snapchat advertising in the UAE illustrated: a woman in Dubai using Snapchat on her phone beside a Snapchat Ads dashboard for awareness, consideration and conversions, with cards for UAE audience targeting, reach, website visits and bookings, and promoting services, events and offers' ),
 	array( 'slug' => 'digital-marketing-for-doctors', 'y' => 'Oct ’26', 'date' => 'October 13, 2026', 'iso' => '2026-10-13 07:00:00', 'cat' => 'Strategy',
 		'tags' => array( 'Strategy', 'Paid Media' ),
-		't' => 'How I’d build a doctor’s marketing plan from zero.',
-		'dek' => 'Digital marketing for surgeons and doctors should start at the booked appointment and work backwards. Here’s the five-step Appointment Path I’d use, and the plastic surgeon story behind it.',
+		't' => 'Digital marketing for doctors: how I built the plan from zero.',
+		'dek' => 'Digital marketing for surgeons and doctors should start at the booked appointment and work backwards. Here’s how I built the five-step Appointment Path, and the plastic surgeon story behind it.',
 		'min' => 11, 'tone' => 'warm', 'fmt' => 'Playbook', 'body_src' => 'digital-marketing-for-doctors',
 		'banner' => array( 760, 761 ), 'thumb' => 761,
 		'banner_alt' => 'Digital marketing for surgeons and doctors illustrated: a surgeon at a laptop with SEO, content marketing, social media, paid campaigns and online reputation all feeding a Google Business Profile with appointment, directions and website buttons, leading to more patients' ),
@@ -443,7 +443,7 @@ foreach ( $posts as $k => $p ) {
 			), array(), vv_ix( 'load', 'fade' ) ),
 			vv_n( 'e-heading', 'Article Title', array( 'art-title' ), array( 'tag' => 'h1', 'title' => $e( $p['t'] ) ), array(), vv_ix( 'load', 'slide', 100 ) ),
 			vv_g( 'Article Meta', array( 'art-meta' ), array(
-				$meta_cell( 'Meta Author', 'Author', array( vv_f( 'Meta Author Value', array( 'author-inline' ), array( vv_img( 'Meta Author Photo', 8, 'Vineet Vijay', array( 'avatar-sm' ) ), vv_p( 'Meta Author Name', 'Vineet Vijay', array( 'art-meta-v' ), 'span' ) ) ) ) ),
+				$meta_cell( 'Meta Author', 'Author', array( vv_f( 'Meta Author Value', array( 'author-inline' ), array( vv_img( 'Meta Author Photo', 1192, 'Vineet Vijay', array( 'avatar-sm' ) ), vv_p( 'Meta Author Name', 'Vineet Vijay', array( 'art-meta-v' ), 'span' ) ) ) ) ),
 				$meta_cell( 'Meta Published', 'Published', array( vv_p( 'Meta Published Value', $p['date'], array( 'art-meta-v' ) ) ) ),
 				$meta_cell( 'Meta Reading', 'Reading time', array( vv_p( 'Meta Reading Value', $p['min'] . ' min', array( 'art-meta-v' ) ) ) ),
 				$meta_cell( 'Meta Topic', 'Topic', array( vv_p( 'Meta Topic Value', $e( $p['cat'] ), array( 'art-meta-v' ) ) ) ),
@@ -458,7 +458,7 @@ foreach ( $posts as $k => $p ) {
 					vv_f( 'Article Footer', array( 'art-footer', 'art-footer-flush' ), array(
 						vv_f( 'Article Tags', array( 'art-tags' ), $tags ),
 						vv_g( 'Author Card', array( 'author-card' ), array(
-							vv_img( 'Author Card Photo', 8, 'Vineet Vijay', array( 'avatar-lg' ) ),
+							vv_img( 'Author Card Photo', 1192, 'Vineet Vijay', array( 'avatar-lg' ) ),
 							vv_f( 'Author Card Text', array( 'stack' ), array(
 								vv_p( 'Author Card Name', 'Vineet Vijay', array( 'author-name' ) ),
 								vv_p( 'Author Card Role', 'Digital Marketing Strategist · UAE', array( 'author-role' ) ),
