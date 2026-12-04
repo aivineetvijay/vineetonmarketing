@@ -1,0 +1,9 @@
+Added to public_html/wp-config.php, directly below the line
+/* Add any custom values between this line and the "stop editing" line. */
+
+/* VV: memory for Elementor (front end and admin), and keep at most 5 revisions per page. */
+define( 'WP_MEMORY_LIMIT', '256M' );
+define( 'WP_MAX_MEMORY_LIMIT', '512M' );
+define( 'WP_POST_REVISIONS', 5 );
+
+Backup of the file before this change: vv-backups/2026-12-04-tidy/wp-config.php.txt (outside public_html).
