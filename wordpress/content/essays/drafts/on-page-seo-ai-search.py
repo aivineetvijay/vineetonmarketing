@@ -27,7 +27,6 @@ toc = [
 
 b = [
  ['p', "<strong>In May, I was halfway through rebuilding a blog post for AI search. I'd split it into small blocks and added extra schema types, because every AI checklist said so. Then Google published its own guide to AI search, and it named both as things I didn't need to do. So here's the short answer: most on-page SEO for AI search is ordinary on-page SEO with a new name. A few popular tactics do nothing for Google, and only a short list really changes for ChatGPT and Perplexity.</strong>"],
- ['p', "That's the short answer. Here's what Google actually said, my scorecard of 12 common \"AI\" tactics, and a simple test you can run before you add anything with AI in its name."],
  ['box', 'Key takeaways', 'ul', [
    "Google's May 2026 guide says AI Overviews and AI Mode need no special optimisation. To Google, optimising for AI search is still SEO.",
    "Google names llms.txt, content chunking, AI-specific rewriting and special schema as tactics you don't need for its AI features.",
