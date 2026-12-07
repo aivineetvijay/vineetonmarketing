@@ -496,7 +496,7 @@ foreach ( $posts as $k => $p ) {
 			), array(), vv_ix( 'load', 'fade' ) ),
 			vv_n( 'e-heading', 'Article Title', array( 'art-title' ), array( 'tag' => 'h1', 'title' => $e( $p['t'] ) ), array(), vv_ix( 'load', 'slide', 100 ) ),
 			vv_g( 'Article Meta', array( 'art-meta' ), array(
-				$meta_cell( 'Meta Author', 'Author', array( vv_f( 'Meta Author Value', array( 'author-inline' ), array( vv_img( 'Meta Author Photo', 8, 'Vineet Vijay', array( 'avatar-sm' ) ), vv_p( 'Meta Author Name', 'Vineet Vijay', array( 'art-meta-v' ), 'span' ) ) ) ) ),
+				$meta_cell( 'Meta Author', 'Author', array( vv_f( 'Meta Author Value', array( 'author-inline' ), array( vv_img( 'Meta Author Photo', 1192, 'Vineet Vijay', array( 'avatar-sm' ) ), vv_p( 'Meta Author Name', 'Vineet Vijay', array( 'art-meta-v' ), 'span' ) ) ) ) ),
 				$meta_cell( 'Meta Published', 'Published', array( vv_p( 'Meta Published Value', $p['date'], array( 'art-meta-v' ) ) ) ),
 				$meta_cell( 'Meta Reading', 'Reading time', array( vv_p( 'Meta Reading Value', $p['min'] . ' min', array( 'art-meta-v' ) ) ) ),
 				$meta_cell( 'Meta Topic', 'Topic', array( vv_p( 'Meta Topic Value', $e( $p['cat'] ), array( 'art-meta-v' ) ) ) ),
@@ -511,7 +511,7 @@ foreach ( $posts as $k => $p ) {
 					vv_f( 'Article Footer', array( 'art-footer', 'art-footer-flush' ), array(
 						vv_f( 'Article Tags', array( 'art-tags' ), $tags ),
 						vv_g( 'Author Card', array( 'author-card' ), array(
-							vv_img( 'Author Card Photo', 8, 'Vineet Vijay', array( 'avatar-lg' ) ),
+							vv_img( 'Author Card Photo', 1192, 'Vineet Vijay', array( 'avatar-lg' ) ),
 							vv_f( 'Author Card Text', array( 'stack' ), array(
 								vv_p( 'Author Card Name', 'Vineet Vijay', array( 'author-name' ) ),
 								vv_p( 'Author Card Role', 'Digital Marketing Strategist · UAE', array( 'author-role' ) ),
