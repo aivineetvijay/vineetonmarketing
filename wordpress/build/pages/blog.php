@@ -11,7 +11,9 @@ $posts = array(
 		't' => 'How to run paid social ads: the seven decisions that actually matter.',
 		'dek' => 'To run social media ads that work, set the business goal first, track the real result, keep the structure simple and give Meta or TikTok a week to learn.',
 		'min' => 11, 'tone' => 'mint', 'fmt' => 'Playbook', 'body_src' => 'run-social-media-ads',
-		/* No banner yet (Vineet will supply it): the card and post use the 'mint' tile until then. */
+		/* Banners (made by wordpress/assets/essays/upload-image.php logic): 1198 = 1600x533 desktop, 1199 = 1585x992 mobile + featured. */
+		'banner' => array( 1198, 1199 ), 'thumb' => 1199,
+		'banner_alt' => 'How to run social media ads illustrated: a marketer at a laptop beside a Meta and TikTok paid social ads plan that runs from the goal and tracking to the objective, creative, learning phase and customers, with Meta Pixel / CAPI and TikTok Events as the conversion signal and three to five ad creative variations',
 		'related' => array( 'snapchat-advertising-uae', 'customer-match-ip-timestamp', 'digital-marketing-for-doctors', 'ai-visibility-score' ),
 		'promo' => array( 'url' => '/ai-tools/utm-builder/', 'title' => 'UTM Builder', 'text' => 'Tag every paid social link in seconds, so your CRM knows which ad sent each lead.', 'cta' => 'Build a link →' ) ),
 	array( 'slug' => 'on-page-seo-ai-search', 'y' => 'Nov ’26', 'date' => 'November 23, 2026', 'iso' => '2026-11-23 09:00:00', 'cat' => 'SEO',
