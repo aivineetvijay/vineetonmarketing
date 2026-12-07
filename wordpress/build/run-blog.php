@@ -5,10 +5,11 @@
  * creates/updates the essay-block global classes, rebuilds /writing/ and every essay, publishes
  * them, and keeps the other essays' "last modified" dates unchanged (their text did not change).
  *
- * Run it with eval() inside Novamira execute-php, not include: since Novamira 1.12, file_put_contents()
- * returns null inside included files, so the temp files below would stay empty and nothing would build.
- *   $src = wp_remote_retrieve_body( wp_remote_get( $vv_base . 'build/run-blog.php' ) );
- *   return eval( preg_replace( '/^<\?php/', '', $src ) );
+ * Since December 2026 Novamira refuses eval() and include of this runner (file_put_contents() returns null in
+ * included files). Paste this file's code (without the opening tag) directly into the execute-php call, after
+ * setting $vv_base, $vv_essays and $vv_json.
+ * Optional $vv_only = array( '<slug>', ... ): rebuild only those essays (plus /writing/), leaving every other
+ * essay's live content untouched. Use it when adding one essay, so live edits elsewhere can't be overwritten.
  */
 $get = function ( $path ) use ( $vv_base ) {
 	$r = wp_remote_get( $vv_base . $path, array( 'timeout' => 30 ) );
@@ -45,7 +46,7 @@ $keep = array();
 foreach ( get_posts( array( 'post_type' => 'post', 'numberposts' => -1 ) ) as $p ) {
 	if ( ! in_array( $p->post_name, $vv_essays, true ) ) { $keep[ $p->ID ] = array( $p->post_modified, $p->post_modified_gmt ); }
 }
-$built = $load( 'build/pages/blog.php', array( 'vv_essay_bodies' => $vv_essay_bodies ) );
+$built = $load( 'build/pages/blog.php', array( 'vv_essay_bodies' => $vv_essay_bodies, 'vv_only' => $vv_only ?? array() ) );
 if ( isset( $built['error'] ) ) { return $built; }
 foreach ( $built as $slug => $b ) { vv_publish( $b['id'] ); }
 

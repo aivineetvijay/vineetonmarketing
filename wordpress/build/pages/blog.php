@@ -6,6 +6,14 @@
  */
 $tone = array( 'deep' => 118, 'blue' => 115, 'warm' => 116, 'mono' => 117, 'mint' => 121, 'sand' => 122, 'rose' => 120, 'pearl' => 119 );
 $posts = array(
+	array( 'slug' => 'target-audience', 'y' => 'Dec ’26', 'date' => 'December 7, 2026', 'iso' => '2026-12-07 06:00:00', 'cat' => 'Strategy',
+		'tags' => array( 'Strategy' ),
+		't' => 'Stop defining your target audience by age and gender.',
+		'dek' => 'A target audience isn’t an age band. It’s a decision: who makes it, what triggers it, what they ask and where they ask it. Here’s how that played out for plastic surgery and diabetes care.',
+		'min' => 8, 'tone' => 'warm', 'fmt' => 'Framework', 'body_src' => 'target-audience',
+		/* No banner yet (Vineet will supply it): the card and post use the 'warm' tile until then. */
+		'related' => array( 'digital-marketing-for-doctors', 'run-social-media-ads', 'customer-match-ip-timestamp', 'snapchat-advertising-uae' ),
+		'promo' => array( 'url' => '/ai-tools/utm-builder/healthcare/', 'title' => 'Healthcare UTM Builder', 'text' => 'Tag every channel by service line, so you can see which audience actually booked.', 'cta' => 'Build a link →' ) ),
 	array( 'slug' => 'run-social-media-ads', 'y' => 'Nov ’26', 'date' => 'November 25, 2026', 'iso' => '2026-11-25 05:00:00', 'cat' => 'Paid Media',
 		'tags' => array( 'Paid Media' ),
 		't' => 'How to run paid social ads: the seven decisions that actually matter.',
@@ -202,6 +210,7 @@ foreach ( $categories as $c ) {
 /* Essays whose body comes from a JSON block file: the runner passes them in $vv_essay_bodies. */
 foreach ( $posts as $k => $p ) {
 	if ( isset( $p['body_src'] ) ) {
+		if ( ! empty( $vv_only ) && ! in_array( $p['slug'], $vv_only, true ) ) { continue; } // not rebuilt in this run
 		if ( empty( $vv_essay_bodies[ $p['body_src'] ] ) ) { return array( 'error' => 'Missing essay body: ' . $p['body_src'] ); }
 		$posts[ $k ]['body'] = $vv_essay_bodies[ $p['body_src'] ];
 	}
@@ -312,6 +321,8 @@ $list = function ( $l, $type, $items, $text_c, $mark_c ) {
 	return vv_f( "$l List", array( 'bullet-list' ), $rows );
 };
 foreach ( $posts as $k => $p ) {
+	/* $vv_only (optional): rebuild only these essay slugs; the others keep their live content untouched. */
+	if ( ! empty( $vv_only ) && ! in_array( $p['slug'], $vv_only, true ) ) { continue; }
 	$body = array(); $i = 0;
 	/* Inline links: Elementor resets <a> inside text (all: unset) and strips classes/styles, so wrap
 	   the link text in <u> to keep links visibly underlined. */

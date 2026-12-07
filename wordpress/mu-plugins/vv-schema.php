@@ -16,7 +16,7 @@ add_filter( 'astra_schema_enabled', '__return_false' );
 /** Page IDs that describe the person (ProfilePage) and the essay index (CollectionPage). */
 const VV_SCHEMA_PROFILE_PAGES    = array( 101, 253 ); // Home, Experience.
 const VV_SCHEMA_COLLECTION_PAGES = array( 296 );      // Blog.
-const VV_SCHEMA_HEADSHOT_ID      = 8;
+const VV_SCHEMA_HEADSHOT_ID      = 1192; // Vineet Vijay headshot 2026 (was 8 until 4 Dec 2026)
 const VV_SCHEMA_BLOG_PAGE        = 296;
 const VV_SCHEMA_LLMS_HUB         = 626;      // llms.txt Generator hub: also a free WebApplication.
 
