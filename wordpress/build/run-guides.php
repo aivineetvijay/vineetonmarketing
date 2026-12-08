@@ -1,104 +1,101 @@
 <?php
 /**
- * Server-side runner for the Guides section. Fetches the build files from GitHub at $vv_base
- * (https://raw.githubusercontent.com/<owner>/<repo>/<ref>/wordpress/), then:
- *  1. uploads the guide diagrams (wordpress/assets/guides/*.webp) once, reusing them on later runs
- *     unless $vv_reupload is true;
- *  2. creates/updates the gd-* global classes (build/classes/guide-blocks.php);
- *  3. rebuilds /guides/ and every guide page (build/pages/guides.php) and publishes them;
- *  4. sets Rank Math meta from $vv_guide_meta (slug => [title, description, focus keyword]);
- *  5. puts "Guides" in the header menu after Writing.
- * Expects $vv_base and $vv_guides (slugs whose JSON body to load).
+ * Runner for the Guides section (/guides/ and every /guides/<slug>/ page).
+ *
+ * Paste everything below the docblock into Novamira execute-php (no <?php tag), with $vv_base set to
+ * https://raw.githubusercontent.com/aivineetvijay/vineetonmarketing/<commit>/wordpress/.
+ * Every include runs at the top level of the call: on this host an include made inside a closure or
+ * inside an included file returned 1 without running the file (8 December 2026).
+ *
+ * Diagrams are uploaded separately with assets/essays/upload-image.php (one include per image, at the
+ * top level; it overwrites $out, so keep results in other variables). This runner looks them up by name.
+ *
+ * Steps: gd-* global classes (build/classes/guide-blocks.php), rebuild + publish the hub and guides
+ * (build/pages/guides.php), Rank Math meta, header menu (Experience, Writing, Guides, AI Tools), cache purge.
  */
-$get = function ( $path ) use ( $vv_base ) {
-	$r = wp_remote_get( $vv_base . $path . '?t=' . time(), array( 'timeout' => 30 ) );
-	if ( 200 !== wp_remote_retrieve_response_code( $r ) ) { throw new Exception( 'fetch failed: ' . $path ); }
-	return wp_remote_retrieve_body( $r );
-};
-$load = function ( $path, $vars = array() ) use ( $get ) {
-	/* A unique file per load, never served from the opcode cache (a reused temp name returned the previous file). */
-	$tmp = wp_tempnam( 'vv-' . md5( $path . microtime() ) );
-	file_put_contents( $tmp, $get( $path ) );
-	if ( function_exists( 'opcache_invalidate' ) ) { opcache_invalidate( $tmp, true ); }
-	extract( $vars );
-	$res = include $tmp;
-	unlink( $tmp );
-	return array( 'res' => $res, 'vars' => get_defined_vars() );
-};
-if ( ! function_exists( 'vv_build' ) ) { $load( 'build/vv-builder.php' ); }
-$out = array();
-
-/* 1. Diagrams. */
-$images = array(
-	'claude-code-github-vercel-flow'    => 'How Claude Code, GitHub and Vercel pass your website along',
-	'github-new-repository-steps'       => 'GitHub new repository page, steps 1.2 to 1.5',
-	'claude-code-new-task-steps'        => 'Claude Code new task, steps 3.1, 3.2 and 4.1',
-	'vercel-import-project-steps'       => 'Vercel import page, step 5.4',
-	'claude-code-change-loop'           => 'The ask, preview, merge loop for every change',
-	'github-pull-request-preview-steps' => 'GitHub pull request with the Vercel preview, steps 6.3 and 6.5',
+$vv_guides = array( 'deploy-website-claude-code-github-vercel' );
+$vv_guide_meta = array(
+	'guides' => array( 'Step-by-Step Marketing & AI Setup Guides | Vineet Vijay', 'Tested, beginner-friendly setup guides for marketers: AI tools, analytics and ad platforms, with numbered steps, checkpoints and a fix-it table.', 'marketing setup guides' ),
+	'deploy-website-claude-code-github-vercel' => array( 'How to Put Your Website Online with Claude Code, GitHub & Vercel', 'Put your website online with Claude Code, GitHub and Vercel in about 45 minutes, entirely in your browser. A beginner guide with checkpoints after every step.', 'Claude Code GitHub Vercel' ),
 );
-$vv_guide_images = array();
-foreach ( $images as $name => $title ) {
-	$have = get_posts( array( 'post_type' => 'attachment', 'name' => $name, 'numberposts' => 1, 'post_status' => 'inherit' ) );
-	if ( $have && empty( $vv_reupload ) ) { $vv_guide_images[ $name ] = $have[0]->ID; continue; }
-	$r = $load( 'assets/essays/upload-image.php', array( 'vv_src' => $get( 'assets/guides/' . $name . '.webp' ), 'vv_name' => $name, 'vv_alt' => $title, 'vv_title' => $title, 'vv_desc' => 'Diagram from the guide: How to put your website online with Claude Code, GitHub and Vercel.' ) )['res'];
-	if ( empty( $r['id'] ) ) { return array( 'error' => 'upload failed', 'name' => $name, 'r' => $r ); }
-	$vv_guide_images[ $name ] = $r['id'];
-}
-$out['images'] = $vv_guide_images;
+$vv_image_names = array( 'claude-code-github-vercel-flow', 'github-new-repository-steps', 'claude-code-new-task-steps', 'vercel-import-project-steps', 'claude-code-change-loop', 'github-pull-request-preview-steps' );
 
-/* 2. Global classes, in batches of 50 (the ability's limit). */
-$vv_guide_classes = $load( 'build/classes/guide-blocks.php' )['vars']['vv_guide_classes'];
-$existing = array();
-foreach ( \Elementor\Modules\GlobalClasses\Global_Classes_Repository::make()->all()->get_items()->all() as $c ) { $existing[ $c['label'] ] = $c['id']; }
-$ops = array();
-foreach ( $vv_guide_classes as $label => $css ) {
-	$ops[] = isset( $existing[ $label ] ) ? array( 'action' => 'update', 'id' => $existing[ $label ], 'css' => $css, 'mode' => 'replace' ) : array( 'action' => 'create', 'label' => $label, 'css' => $css );
+$vv_fetch = array();
+$vv_files = array( 'build/vv-builder.php', 'build/classes/guide-blocks.php', 'build/pages/guides.php' );
+foreach ( $vv_guides as $vv_s ) { $vv_files[] = 'content/guides/' . $vv_s . '.json'; }
+foreach ( $vv_files as $vv_p ) {
+	$vv_r = wp_remote_get( $vv_base . $vv_p, array( 'timeout' => 30 ) );
+	if ( 200 !== wp_remote_retrieve_response_code( $vv_r ) ) { return 'fetch failed: ' . $vv_p; }
+	$vv_fetch[ $vv_p ] = wp_remote_retrieve_body( $vv_r );
 }
-$out['classes'] = array();
-foreach ( array_chunk( $ops, 50 ) as $chunk ) {
-	$res = wp_get_ability( 'elementor/manage-classes' )->execute( array( 'operations' => $chunk ) );
-	if ( is_wp_error( $res ) ) { return array( 'error' => 'classes: ' . $res->get_error_message() ); }
-	foreach ( $res['results'] as $x ) { if ( ! empty( $x['warnings'] ) || ( isset( $x['status'] ) && 'ok' !== $x['status'] && 'success' !== $x['status'] ) ) { $out['classes'][] = $x; } }
-	$out['class_status'][] = $res['status'];
+$vv_tmp1 = wp_tempnam( 'vv-b-' . md5( microtime() ) ); file_put_contents( $vv_tmp1, $vv_fetch['build/vv-builder.php'] );
+$vv_tmp2 = wp_tempnam( 'vv-c-' . md5( microtime() ) ); file_put_contents( $vv_tmp2, $vv_fetch['build/classes/guide-blocks.php'] );
+$vv_tmp3 = wp_tempnam( 'vv-g-' . md5( microtime() ) ); file_put_contents( $vv_tmp3, $vv_fetch['build/pages/guides.php'] );
+if ( ! function_exists( 'vv_build' ) ) { include $vv_tmp1; }
+include $vv_tmp2;
+if ( empty( $vv_guide_classes ) ) { return 'no classes'; }
+
+/* 1. Global classes, in batches of 50 (the ability's limit). */
+$vv_existing = array();
+foreach ( \Elementor\Modules\GlobalClasses\Global_Classes_Repository::make()->all()->get_items()->all() as $vv_c ) { $vv_existing[ $vv_c['label'] ] = $vv_c['id']; }
+$vv_ops = array();
+foreach ( $vv_guide_classes as $vv_label => $vv_css ) {
+	$vv_ops[] = isset( $vv_existing[ $vv_label ] ) ? array( 'action' => 'update', 'id' => $vv_existing[ $vv_label ], 'css' => $vv_css, 'mode' => 'replace' ) : array( 'action' => 'create', 'label' => $vv_label, 'css' => $vv_css );
+}
+$vv_class_res = array();
+foreach ( array_chunk( $vv_ops, 50 ) as $vv_chunk ) {
+	$vv_cr = wp_get_ability( 'elementor/manage-classes' )->execute( array( 'operations' => $vv_chunk ) );
+	if ( is_wp_error( $vv_cr ) ) { return 'classes: ' . $vv_cr->get_error_message(); }
+	$vv_class_res[] = $vv_cr['status'];
 }
 
-/* 3. Build + publish. */
+/* 2. Build + publish. */
 $vv_guide_bodies = array();
-foreach ( $vv_guides as $slug ) { $vv_guide_bodies[ $slug ] = json_decode( $get( 'content/guides/' . $slug . '.json' ), true ); }
-$built = $load( 'build/pages/guides.php', array( 'vv_guide_bodies' => $vv_guide_bodies, 'vv_guide_images' => $vv_guide_images ) )['res'];
-if ( isset( $built['error'] ) ) { return $built; }
-foreach ( $built as $slug => $b ) { vv_publish( $b['id'] ); }
-$out['built'] = $built;
+foreach ( $vv_guides as $vv_s ) { $vv_guide_bodies[ $vv_s ] = json_decode( $vv_fetch[ 'content/guides/' . $vv_s . '.json' ], true ); }
+$vv_guide_images = array();
+foreach ( $vv_image_names as $vv_n ) {
+	$vv_a = get_posts( array( 'post_type' => 'attachment', 'name' => $vv_n, 'numberposts' => 1, 'post_status' => 'inherit' ) );
+	if ( ! $vv_a ) { return 'missing image ' . $vv_n; }
+	$vv_guide_images[ $vv_n ] = $vv_a[0]->ID;
+}
+$vv_built = include $vv_tmp3;
+unlink( $vv_tmp1 ); unlink( $vv_tmp2 ); unlink( $vv_tmp3 );
+if ( ! is_array( $vv_built ) || isset( $vv_built['error'] ) ) { return array( 'build' => $vv_built ); }
+foreach ( $vv_built as $vv_b ) { vv_publish( $vv_b['id'] ); }
 
-/* 4. Rank Math meta. */
-foreach ( $vv_guide_meta ?? array() as $slug => $m ) {
-	if ( ! isset( $built[ $slug ] ) ) { continue; }
-	$id = $built[ $slug ]['id'];
-	update_post_meta( $id, 'rank_math_title', $m[0] );
-	update_post_meta( $id, 'rank_math_description', $m[1] );
-	update_post_meta( $id, 'rank_math_focus_keyword', $m[2] );
-	update_post_meta( $id, 'rank_math_facebook_title', $m[0] );
-	update_post_meta( $id, 'rank_math_facebook_description', $m[1] );
+/* 3. Rank Math meta. */
+foreach ( $vv_guide_meta as $vv_s => $vv_m ) {
+	if ( ! isset( $vv_built[ $vv_s ] ) ) { continue; }
+	$vv_id = $vv_built[ $vv_s ]['id'];
+	update_post_meta( $vv_id, 'rank_math_title', $vv_m[0] );
+	update_post_meta( $vv_id, 'rank_math_description', $vv_m[1] );
+	update_post_meta( $vv_id, 'rank_math_focus_keyword', $vv_m[2] );
+	update_post_meta( $vv_id, 'rank_math_facebook_title', $vv_m[0] );
+	update_post_meta( $vv_id, 'rank_math_facebook_description', $vv_m[1] );
 }
 
-/* 5. Header menu: Experience, Writing, Guides, AI Tools. */
-$menu = (int) ( get_nav_menu_locations()['primary'] ?? 0 );
-$hub  = $built['guides']['id'];
-$have = array_map( 'strval', wp_list_pluck( (array) wp_get_nav_menu_items( $menu ), 'object_id' ) );
-if ( $menu && ! in_array( (string) $hub, $have, true ) ) {
-	wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'Guides', 'menu-item-object' => 'page', 'menu-item-object-id' => $hub, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+/* 4. Header menu: Experience, Writing, Guides, AI Tools. */
+$vv_menu = (int) ( get_nav_menu_locations()['primary'] ?? 0 );
+$vv_hub  = (int) $vv_built['guides']['id'];
+/* Remove any "Guides" item that does not point at the hub (a failed first run left one with no page). */
+foreach ( get_posts( array( 'post_type' => 'nav_menu_item', 'numberposts' => -1, 'post_status' => 'any', 'tax_query' => array( array( 'taxonomy' => 'nav_menu', 'field' => 'term_id', 'terms' => $vv_menu ) ) ) ) as $vv_mi ) {
+	if ( 'Guides' === $vv_mi->post_title && (int) get_post_meta( $vv_mi->ID, '_menu_item_object_id', true ) !== $vv_hub ) { wp_delete_post( $vv_mi->ID, true ); }
 }
-$order = array( 'experience' => 1, 'writing' => 2, 'guides' => 3, 'ai-tools' => 4 );
-foreach ( (array) wp_get_nav_menu_items( $menu ) as $item ) {
-	$slug = get_post_field( 'post_name', $item->object_id );
-	if ( isset( $order[ $slug ] ) && (int) $item->menu_order !== $order[ $slug ] ) { wp_update_post( array( 'ID' => $item->ID, 'menu_order' => $order[ $slug ] ) ); }
+$vv_have = array_map( 'intval', wp_list_pluck( (array) wp_get_nav_menu_items( $vv_menu ), 'object_id' ) );
+if ( $vv_menu && ! in_array( $vv_hub, $vv_have, true ) ) {
+	wp_update_nav_menu_item( $vv_menu, 0, array( 'menu-item-title' => 'Guides', 'menu-item-object' => 'page', 'menu-item-object-id' => $vv_hub, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
 }
-$out['menu'] = array_map( function ( $i ) { return $i->title; }, (array) wp_get_nav_menu_items( $menu ) );
+$vv_order = array( 'experience' => 1, 'writing' => 2, 'guides' => 3, 'ai-tools' => 4 );
+foreach ( (array) wp_get_nav_menu_items( $vv_menu ) as $vv_item ) {
+	$vv_slug = get_post_field( 'post_name', $vv_item->object_id );
+	if ( isset( $vv_order[ $vv_slug ] ) && (int) $vv_item->menu_order !== $vv_order[ $vv_slug ] ) { wp_update_post( array( 'ID' => $vv_item->ID, 'menu_order' => $vv_order[ $vv_slug ] ) ); }
+}
 
 if ( class_exists( '\RankMath\Sitemap\Cache' ) ) { \RankMath\Sitemap\Cache::invalidate_storage(); }
 \Elementor\Plugin::$instance->files_manager->clear_cache();
 do_action( 'litespeed_purge_all' );
-$out['templates'] = array_map( function ( $b ) { return get_post_meta( $b['id'], '_wp_page_template', true ); }, $built );
-$out['urls'] = array_map( function ( $b ) { return get_permalink( $b['id'] ); }, $built );
-return $out;
+return array(
+	'classes' => $vv_class_res,
+	'built'   => array_map( function ( $b ) { return array( $b['id'], get_permalink( $b['id'] ), get_post_meta( $b['id'], '_wp_page_template', true ) ); }, $vv_built ),
+	'menu'    => array_map( function ( $i ) { return $i->title . ' ' . $i->menu_order; }, (array) wp_get_nav_menu_items( $vv_menu ) ),
+);

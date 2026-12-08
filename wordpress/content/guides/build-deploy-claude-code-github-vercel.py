@@ -11,8 +11,7 @@ VG = 'https://vercel.com/docs/git'
 R = '<strong>my-site</strong>'
 
 b = [
- ['intro', "Claude writes your website, GitHub stores it, and Vercel puts it online. You set this up once, in about 45 minutes. After that, every change goes live in a few clicks."],
- ['p', "<em>Written for complete beginners. No terminal and no coding: you work entirely in your web browser.</em>"],
+ ['intro', "Written for complete beginners. No terminal and no coding: you work entirely in your web browser, and nothing goes live until you say so."],
 
  ['part', '', 'At a glance', 'at-a-glance'],
  ['figure', 'claude-code-github-vercel-flow'],
