@@ -32,6 +32,11 @@
 - [Schema markup is your website's resume](https://vineetonmarketing.com/schema-markup-ai-visibility/): A five-line framework for schema markup that helps search engines and AI tools identify a person or business correctly.
 - [Customer Match IP address matching: Google Ads just learned to read your server logs](https://vineetonmarketing.com/customer-match-ip-timestamp/): What Google Ads Customer Match matching on IP address and timestamp means for match rates, and the consent steps to take first.
 
+## Guides
+
+- [Guides](https://vineetonmarketing.com/guides/): Step-by-step setup guides for marketers, tested end to end and written for beginners.
+- [How to put your website online with Claude Code, GitHub and Vercel](https://vineetonmarketing.com/guides/deploy-website-claude-code-github-vercel/): A beginner guide in six parts and 26 steps, entirely in the browser: create a GitHub repository, connect Claude Code, have Claude build a plain HTML site, merge the pull request, deploy it on Vercel, then make every later change through an ask, preview, merge loop. Includes a troubleshooting table and a final check.
+
 ## Free tools
 
 - [AI Tools](https://vineetonmarketing.com/ai-tools/): Free tools for marketers that run in the browser.
