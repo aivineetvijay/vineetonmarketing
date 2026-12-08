@@ -148,7 +148,7 @@ $vv_guide_classes = array(
 	'gh-card-body'  => 'display: flex; flex-direction: column; flex-grow: 1; gap: 8px; min-width: 0px; padding: 18px 20px 20px 20px; @media(--mobile){ gap: 6px; padding: 0px; }',
 	'gh-card-title' => 'margin: 0px; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.22; letter-spacing: -0.015em; color: var(--color-ink); @media(--mobile){ font-size: 16px; }',
 	'gh-card-meta'  => 'margin: 0px; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--color-ink-muted-48);',
-	'gh-card-go'    => 'margin: 6px 0px 0px 0px; font-family: var(--font-text); font-weight: 600; font-size: 14px; line-height: 1.4; color: var(--color-primary); @media(--mobile){ display: none; }',
+	'gh-card-go'    => 'display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin: 10px 0px 0px 0px; padding: 11px 18px 11px 18px; border-radius: 999px; background-color: var(--color-surface-black); font-family: var(--font-text); font-weight: 600; font-size: 14px; line-height: 1.2; color: var(--color-on-dark); transition: background-color 0.2s; &:hover { background-color: var(--color-primary); } @media(--mobile){ display: none; }',
 
 	/* "Next guide" card: fills the empty slot in every topic and links to the request form. */
 	'gh-card-soon'  => 'display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0px; min-height: 260px; padding: 24px; border-width: 1px; border-style: dashed; border-color: var(--color-ink-muted-48); border-radius: 16px; transition: border-color 0.2s; &:hover { border-color: var(--color-ink); } @media(--mobile){ min-height: 0px; padding: 18px; border-radius: 14px; }',

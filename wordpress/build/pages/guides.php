@@ -25,7 +25,8 @@ $guides = array(
 		'iso'     => '2026-12-08 09:00:00',
 		'date'    => 'December 8, 2026',
 		'checked' => 'Dec 8, 2026',
-		'thumb'   => 'banner-claude-code-github-vercel',
+		'thumb'   => 'card-claude-code-website', /* 16:10 crop of the hero banner: hub card and social image. */
+		'cta'     => 'Build your website',
 		'banner'  => 'hero-claude-code-website', /* 2400x1050; keep the focus in the right half (x 1200-2400). */
 		'banner_alt' => 'Vineet Vijay next to a laptop running Claude with the prompt Build my website, beside a checklist of code, cloud hosting and launch, each ticked off',
 		/* Diagram images (wordpress/assets/guides): name => caption, alt. Each has a portrait <name>-mobile version
@@ -103,7 +104,7 @@ $card = function ( $p, $g ) use ( $topics, $e, $vv_guide_images ) {
 		vv_p( "$p Track", $e( $topics[ $g['topics'][0] ] ) . ' · ' . $e( $g['level'] ), array( 'eyebrow-accent' ), 'span' ),
 		vv_h( "$p Title", $e( $g['card_t'] ), array( 'gh-card-title' ), 'h2' ),
 		vv_p( "$p Meta", $g['time'] . ' · ' . $g['steps'] . ' steps', array( 'gh-card-meta' ) ),
-		vv_p( "$p Go", 'Start the guide →', array( 'gh-card-go' ), 'span' ),
+		vv_p( "$p Go", $e( $g['cta'] ?? 'Start the guide' ) . ' →', array( 'gh-card-go' ), 'span' ),
 	) );
 	return vv_link( "$p Card", array( 'gh-card' ), $g['url'], $body );
 };
