@@ -1,5 +1,5 @@
-"""Builds content/guides/deploy-website-claude-code-github-vercel.json from the approved Word draft (8 Dec 2026).
-Usage: python3 build-deploy-claude-code-github-vercel.py <out.json>
+"""Builds content/guides/claude-code-website.json from the approved Word draft (8 Dec 2026).
+Usage: python3 build-claude-code-website.py <out.json>
 Block types are rendered by wordpress/build/pages/guides.php."""
 import json, sys
 

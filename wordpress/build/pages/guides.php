@@ -11,7 +11,7 @@ $e = function ( $s ) { return htmlspecialchars( $s, ENT_NOQUOTES ); };
 
 $guides = array(
 	array(
-		'slug'    => 'deploy-website-claude-code-github-vercel',
+		'slug'    => 'claude-code-website',
 		'num'     => '01',
 		't'       => 'How to build a Claude Code website and put it online with GitHub and Vercel',
 		'card_t'  => 'Build a Claude Code website and put it online with GitHub and Vercel',

@@ -2,14 +2,27 @@
 /**
  * Plugin Name: VV Guides
  * Description: Front-end extras for the guide pages (/guides/<slug>/, pages with the vv_guide meta):
- *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section being read, and a fast first fold (the hero banner is
+ *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section being read, a fast first fold and 301 redirects for guides that moved (the hero banner is
  *              preloaded and never lazy-loaded).
- * Version:     1.1.0
+ * Version:     1.2.0
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/* Permanent redirects for guides whose address changed (old path => new path). */
+const VV_GUIDES_MOVED = array(
+	'/guides/deploy-website-claude-code-github-vercel/' => '/guides/claude-code-website/', // 8 Dec 2026, keyword "Claude Code website".
+);
+add_action( 'template_redirect', function () {
+	$path = trailingslashit( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) );
+	if ( isset( VV_GUIDES_MOVED[ $path ] ) ) {
+		$query = (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY );
+		wp_safe_redirect( home_url( VV_GUIDES_MOVED[ $path ] ) . ( $query ? '?' . $query : '' ), 301, 'vv-guides' );
+		exit;
+	}
+}, 1 );
 
 function vv_guides_is_guide() {
 	return is_page() && get_post_meta( get_queried_object_id(), 'vv_guide', true );
