@@ -46,7 +46,7 @@ $guides = array(
 $hub_id = vv_new( 'Guides', 'guides' );
 wp_update_post( array( 'ID' => $hub_id, 'post_status' => 'publish', 'post_title' => 'Guides' ) );
 update_post_meta( $hub_id, 'vv_guides_hub', 1 );
-if ( ! empty( $vv_guide_images['hub-hero-vineet-office'] ) ) { update_post_meta( $hub_id, 'vv_guide_banner', (int) $vv_guide_images['hub-hero-vineet-office'] ); }
+if ( ! empty( $vv_guide_images['hub-hero-vineet-window'] ) ) { update_post_meta( $hub_id, 'vv_guide_banner', (int) $vv_guide_images['hub-hero-vineet-window'] ); }
 
 foreach ( $guides as $k => $g ) {
 	if ( empty( $vv_guide_bodies[ $g['slug'] ] ) ) { return array( 'error' => 'Missing guide body: ' . $g['slug'] ); }
@@ -161,7 +161,7 @@ $hub_nodes = array(
 	/* Hub hero: Vineet's portrait as the background (right half), headline and lead on the left; spec row below. */
 	vv_f( 'Hub Hero', array( 'gd-hero' ), array(
 		vv_f( 'Hub Hero Stage', array( 'gd-hero-stage' ), array(
-			vv_img( 'Hub Hero Photo', (int) $vv_guide_images['hub-hero-vineet-office'], 'Vineet Vijay, digital marketing manager, in a grey blazer and striped shirt, seated in a black office chair', array( 'gd-hero-bg' ) ),
+			vv_img( 'Hub Hero Photo', (int) $vv_guide_images['hub-hero-vineet-window'], 'Vineet Vijay, digital marketing manager, in a black suit and paisley tie, standing by an office window', array( 'gd-hero-bg' ) ),
 			vv_f( 'Hub Hero Shade', array( 'gd-hero-shade' ) ),
 			vv_f( 'Hub Hero Over', array( 'wrap', 'gd-hero-over' ), array( vv_f( 'Hub Hero Text', array( 'gd-hub-text' ), array(
 				vv_f( 'Hub Headline', array( 'hero-title' ), array(
