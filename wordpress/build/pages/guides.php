@@ -155,13 +155,8 @@ foreach ( $rules as $r ) {
 	), array(), vv_ix( 'scrollIn', 'slide', ( $i - 1 ) * 80 ) );
 }
 
-$total_steps = array_sum( array_column( $guides, 'steps' ) );
 $hub_nodes = array(
 	vv_f( 'Hub Hero', array( 'gd-hero' ), array( vv_f( 'Hub Hero Inner', array( 'wrap' ), array(
-		vv_f( 'Hub Kicker', array( 'gd-kicker' ), array(
-			vv_p( 'Hub Kicker Label', 'Guides', array( 'gd-tag-solid' ), 'span' ),
-			vv_p( 'Hub Kicker Count', count( $guides ) . ' published · ' . $total_steps . ' steps', array( 'gd-tag' ), 'span' ),
-		), array(), vv_ix( 'load', 'fade' ) ),
 		vv_f( 'Hub Headline', array( 'hero-title' ), array(
 			vv_h( 'Hub Title', 'Do it once.', array( 'gd-hub-title' ), 'h1' ),
 			vv_p( 'Hub Title Aside', 'Do it right.', array( 'gd-hub-aside' ), 'span' ),
