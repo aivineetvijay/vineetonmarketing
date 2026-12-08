@@ -16,8 +16,10 @@ $get = function ( $path ) use ( $vv_base ) {
 	return wp_remote_retrieve_body( $r );
 };
 $load = function ( $path, $vars = array() ) use ( $get ) {
-	$tmp = wp_tempnam( 'vv' );
+	/* A unique file per load, never served from the opcode cache (a reused temp name returned the previous file). */
+	$tmp = wp_tempnam( 'vv-' . md5( $path . microtime() ) );
 	file_put_contents( $tmp, $get( $path ) );
+	if ( function_exists( 'opcache_invalidate' ) ) { opcache_invalidate( $tmp, true ); }
 	extract( $vars );
 	$res = include $tmp;
 	unlink( $tmp );
