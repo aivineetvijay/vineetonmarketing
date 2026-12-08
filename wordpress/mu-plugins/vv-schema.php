@@ -2,7 +2,7 @@
 /**
  * Plugin Name: VV Schema
  * Description: Enriches the Rank Math JSON-LD graph with Vineet Vijay's author (Person) profile, merges the post author into the site Person, and sets ProfilePage / CollectionPage types.
- * Version:     1.5.0
+ * Version:     1.6.0
  *
  * Install: copy to wp-content/mu-plugins/vv-schema.php (must-use plugins load automatically).
  * Requires Rank Math SEO with the Schema (rich-snippet) module active.
@@ -165,16 +165,41 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld ) {
 			$data[ $webpage ]['@type']      = 'ProfilePage';
 			$data[ $webpage ]['mainEntity'] = array( '@id' => vv_schema_person_id() );
 			$data[ $webpage ]['about']      = array( '@id' => vv_schema_person_id() );
-		} elseif ( in_array( $post_id, VV_SCHEMA_COLLECTION_PAGES, true ) ) {
+		} elseif ( in_array( $post_id, VV_SCHEMA_COLLECTION_PAGES, true ) || get_post_meta( $post_id, 'vv_guides_hub', true ) ) {
 			$data[ $webpage ]['@type'] = 'CollectionPage';
 			$data[ $webpage ]['about'] = array( '@id' => vv_schema_person_id() );
 		}
 	}
 
-	// Essays: author = the site Person; headline without the " - Vineet Vijay" title suffix.
+	// Guides (pages with vv_guide meta): a TechArticle by the site Person, part of the guide's WebPage.
+	if ( is_page() && get_post_meta( get_queried_object_id(), 'vv_guide', true ) ) {
+		$gid   = get_queried_object_id();
+		$gurl  = get_permalink( $gid );
+		$title = wp_strip_all_tags( html_entity_decode( get_the_title( $gid ), ENT_QUOTES, 'UTF-8' ) );
+		$data['TechArticle'] = array(
+			'@type'            => 'TechArticle',
+			'@id'              => $gurl . '#article',
+			'headline'         => $title,
+			'name'             => $title,
+			'description'      => wp_strip_all_tags( get_the_excerpt( $gid ) ),
+			'url'              => $gurl,
+			'datePublished'    => get_post_time( 'c', true, $gid ),
+			'dateModified'     => get_post_modified_time( 'c', true, $gid ),
+			'proficiencyLevel' => 'Beginner',
+			'inLanguage'       => get_bloginfo( 'language' ),
+			'isPartOf'         => array( '@id' => $gurl . '#webpage' ),
+			'mainEntityOfPage' => array( '@id' => $gurl . '#webpage' ),
+		);
+		$thumb = get_post_thumbnail_id( $gid );
+		if ( $thumb && ( $img = wp_get_attachment_image_src( $thumb, 'full' ) ) ) {
+			$data['TechArticle']['image'] = array( '@type' => 'ImageObject', 'url' => $img[0], 'width' => $img[1], 'height' => $img[2] );
+		}
+	}
+
+	// Essays and guides: author = the site Person; headline without the " - Vineet Vijay" title suffix.
 	foreach ( $data as $k => $node ) {
 		$type = isset( $node['@type'] ) ? (array) $node['@type'] : array();
-		if ( array_intersect( array( 'BlogPosting', 'Article', 'NewsArticle' ), $type ) ) {
+		if ( array_intersect( array( 'BlogPosting', 'Article', 'NewsArticle', 'TechArticle' ), $type ) ) {
 			$title                    = wp_strip_all_tags( html_entity_decode( get_the_title(), ENT_QUOTES, 'UTF-8' ) );
 			$data[ $k ]['headline']   = $title;
 			$data[ $k ]['name']       = $title;

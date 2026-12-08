@@ -1,0 +1,337 @@
+<?php
+/**
+ * Guides: the hub (/guides/) and one child page per guide (/guides/<slug>/).
+ * Guides are pages, not posts, so they stay out of the Writing feed and the RSS feed, and inherit
+ * page breadcrumbs (Home / Guides / guide). Bodies live in wordpress/content/guides/<slug>.json;
+ * the runner (build/run-guides.php) passes them in $vv_guide_bodies and the image ids in $vv_guide_images.
+ * Block types: intro, p, part, sub, step (children: p, rec, check, prompt, figure), figure, kit,
+ * glossary, trouble, checklist, next.
+ */
+$e = function ( $s ) { return htmlspecialchars( $s, ENT_NOQUOTES ); };
+
+$guides = array(
+	array(
+		'slug'    => 'deploy-website-claude-code-github-vercel',
+		'num'     => '01',
+		't'       => 'How to put your website online with Claude Code, GitHub and Vercel',
+		'card_t'  => 'Put your website online with Claude Code, GitHub and Vercel',
+		'dek'     => 'Claude writes your website, GitHub stores it, and Vercel puts it online. Set it up once in about 45 minutes, entirely in your browser, then every change goes live in a few clicks.',
+		'outcome' => 'A live website on a .vercel.app address, and a safe ask → preview → merge loop for every change after that.',
+		'track'   => 'AI tools',
+		'level'   => 'Beginner',
+		'time'    => '45 min',
+		'tools'   => array( 'Claude Code', 'GitHub', 'Vercel' ),
+		'iso'     => '2026-12-08 09:00:00',
+		'date'    => 'December 8, 2026',
+		'checked' => 'Dec 8, 2026',
+		'thumb'   => 'claude-code-github-vercel-flow',
+		/* Diagram images (wordpress/assets/guides): name => caption, alt. */
+		'figures' => array(
+			'claude-code-github-vercel-flow'    => array( 'How the three tools pass your website along.', 'Flow diagram: you describe the change, Claude Code writes the files on a new branch, GitHub keeps every version and pull request, and Vercel builds a preview link for every branch and the live website after you merge' ),
+			'github-new-repository-steps'       => array( 'Simplified drawing of GitHub’s new repository page. Numbers match the steps.', 'Simplified GitHub new repository page with the name my-site (step 1.2), Private visibility (1.3), Add a README file switched on (1.4) and the Create repository button (1.5)' ),
+			'claude-code-new-task-steps'        => array( 'Simplified drawing of Claude Code at claude.ai/code. Numbers match the steps.', 'Simplified Claude Code screen at claude.ai/code with a website prompt, the my-site repository selector (step 3.1), the Accept edits mode (3.2) and the Create PR button on the Changes card (4.1)' ),
+			'vercel-import-project-steps'       => array( 'Simplified drawing of Vercel’s import page. Numbers match the steps.', 'Simplified Vercel import page at vercel.com/new listing my-site with its Import button highlighted (step 5.4)' ),
+			'claude-code-change-loop'           => array( 'The everyday loop for every change.', 'Loop diagram: ask Claude, open the preview, check if it looks right; if not, tell Claude the fix for a new preview; if yes, merge the pull request and Vercel updates the live site' ),
+			'github-pull-request-preview-steps' => array( 'Simplified drawing of a pull request on GitHub. Numbers match the steps.', 'Simplified GitHub pull request with the Vercel bot comment and its Visit Preview button (step 6.3) and the Merge pull request button (step 6.5)' ),
+		),
+	),
+);
+
+/* ---------- Pages: hub, then one child page per guide ---------- */
+$hub_id = vv_new( 'Guides', 'guides' );
+wp_update_post( array( 'ID' => $hub_id, 'post_status' => 'publish', 'post_title' => 'Guides' ) );
+update_post_meta( $hub_id, 'vv_guides_hub', 1 );
+
+foreach ( $guides as $k => $g ) {
+	if ( empty( $vv_guide_bodies[ $g['slug'] ] ) ) { return array( 'error' => 'Missing guide body: ' . $g['slug'] ); }
+	$pid = vv_new( $g['t'], $g['slug'], $hub_id, 'page', array( 'post_date' => $g['iso'], 'post_date_gmt' => get_gmt_from_date( $g['iso'] ), 'edit_date' => true, 'post_excerpt' => $g['dek'] ) );
+	$cur = get_post( $pid );
+	if ( $cur->post_title !== $g['t'] || $cur->post_excerpt !== $g['dek'] || $cur->post_date !== $g['iso'] || 'publish' !== $cur->post_status ) {
+		wp_update_post( array( 'ID' => $pid, 'post_title' => $g['t'], 'post_excerpt' => $g['dek'], 'post_status' => 'publish', 'post_date' => $g['iso'], 'post_date_gmt' => get_gmt_from_date( $g['iso'] ), 'edit_date' => true ) );
+	}
+	update_post_meta( $pid, 'vv_guide', 1 );
+	if ( ! empty( $vv_guide_images[ $g['thumb'] ] ) ) { set_post_thumbnail( $pid, $vv_guide_images[ $g['thumb'] ] ); }
+	$guides[ $k ]['id']    = $pid;
+	$guides[ $k ]['url']   = get_permalink( $pid );
+	$guides[ $k ]['body']  = $vv_guide_bodies[ $g['slug'] ];
+	$guides[ $k ]['steps'] = count( array_filter( $guides[ $k ]['body'], function ( $b ) { return 'step' === $b[0]; } ) );
+	$guides[ $k ]['parts'] = count( array_filter( $guides[ $k ]['body'], function ( $b ) { return 'part' === $b[0] && '' !== $b[1]; } ) );
+}
+
+$spec_cell = function ( $l, $k, $v ) {
+	return vv_f( $l, array( 'gd-spec-cell' ), array( vv_p( "$l Label", $k, array( 'gd-spec-k' ), 'span' ), vv_p( "$l Value", $v, array( 'gd-spec-v' ), 'span' ) ) );
+};
+$chips = function ( $l, $tools ) {
+	$c = array(); $i = 0;
+	foreach ( $tools as $t ) { $i++; $c[] = vv_p( "$l Chip $i", $t, array( 'gd-chip' ), 'span' ); }
+	return vv_f( "$l Chips", array( 'gd-chips' ), $c );
+};
+$closing = function ( $p ) {
+	return vv_f( "$p Close", array( 'section', 'bg-ink' ), array( vv_f( "$p Close Inner", array( 'wrap' ), array(
+		vv_f( "$p Close Split", array( 'split' ), array(
+			vv_f( "$p Close Copy", array( 'col-6w' ), array(
+				vv_p( "$p Close Eyebrow", 'Stuck on a setup?', array( 't-mono', 'muted-on-dark' ) ),
+				vv_title_block( "$p Close", 'Ask for', 'the next guide.', true, 't-display', 'h2', array( 'mt-24' ) ),
+			), array(), vv_ix() ),
+			vv_f( "$p Close Action", array( 'col-5w' ), array(
+				vv_p( "$p Close Text", 'Tell me the marketing or AI setup you keep putting off. The most requested ones get a tested, step-by-step guide next.', array( 't-body', 'muted-on-dark', 'measure-440' ) ),
+				vv_f( "$p Close Buttons", array( 'btn-row', 'mt-32' ), array(
+					vv_btn_dark( "$p Close Request Button", 'Request a guide', vv_url( '/contact/' ), true ),
+					vv_btn_dark( "$p Close Subscribe Button", 'Get new guides', vv_url( '/writing/#subscribe' ) ),
+				) ),
+			), array(), vv_ix( 'scrollIn', 'slide', 120 ) ),
+		) ),
+	) ) ), array( 'tag' => 'section' ) );
+};
+
+/* ---------- Hub ---------- */
+$cards = array();
+foreach ( $guides as $g ) {
+	$l = 'Guide ' . $g['num'];
+	$cards[] = vv_link( "$l Card", array( 'gd-card' ), $g['url'], array(
+		vv_p( "$l Number", $g['num'], array( 'gd-card-num' ), 'span' ),
+		vv_f( "$l Body", array( 'gd-card-body' ), array(
+			vv_p( "$l Track", $e( $g['track'] ) . ' · ' . $e( $g['level'] ), array( 'eyebrow-accent' ), 'span' ),
+			vv_h( "$l Title", $e( $g['card_t'] ), array( 'gd-card-title' ), 'h2' ),
+			vv_p( "$l Outcome", '<strong>You finish with:</strong> ' . $e( $g['outcome'] ), array( 'gd-card-text' ) ),
+			$chips( $l, $g['tools'] ),
+		) ),
+		vv_f( "$l Spec", array( 'gd-card-spec' ), array(
+			vv_f( "$l Spec List", array( 'gd-kv-list' ), array(
+				vv_f( "$l Spec Time", array( 'gd-kv' ), array( vv_p( "$l Spec Time Label", 'Time', array( 'gd-kv-k' ), 'span' ), vv_p( "$l Spec Time Value", $g['time'], array( 'gd-kv-v' ), 'span' ) ) ),
+				vv_f( "$l Spec Steps", array( 'gd-kv' ), array( vv_p( "$l Spec Steps Label", 'Steps', array( 'gd-kv-k' ), 'span' ), vv_p( "$l Spec Steps Value", $g['parts'] . ' parts · ' . $g['steps'] . ' steps', array( 'gd-kv-v' ), 'span' ) ) ),
+				vv_f( "$l Spec Checked", array( 'gd-kv' ), array( vv_p( "$l Spec Checked Label", 'Last checked', array( 'gd-kv-k' ), 'span' ), vv_p( "$l Spec Checked Value", $g['checked'], array( 'gd-kv-v' ), 'span' ) ) ),
+			) ),
+			vv_p( "$l Go", 'Start the guide →', array( 'gd-go' ), 'span' ),
+		) ),
+	) );
+}
+$cards[] = vv_link( 'Guide Request Card', array( 'gd-card-soon' ), vv_url( '/contact/' ), array(
+	vv_p( 'Guide Request Number', sprintf( '%02d', count( $guides ) + 1 ), array( 'gd-card-num-soon' ), 'span' ),
+	vv_f( 'Guide Request Body', array( 'gd-card-body' ), array(
+		vv_p( 'Guide Request Track', 'Next up', array( 'gd-kv-k' ), 'span' ),
+		vv_h( 'Guide Request Title', 'Your setup could be the next guide.', array( 'gd-card-title' ), 'h2' ),
+		vv_p( 'Guide Request Text', 'Analytics, ads platforms, AI tools: tell me what you keep putting off.', array( 'gd-card-text' ) ),
+	) ),
+	vv_f( 'Guide Request Spec', array( 'gd-card-spec' ), array( vv_p( 'Guide Request Go', 'Request a guide →', array( 'gd-go' ), 'span' ) ) ),
+) );
+
+$rules = array(
+	array( 'Steps', 'gd-mark-1', '', 'One action per step', 'Numbered steps you can follow with the guide open in one tab and the tool in the other. No theory in the way.' ),
+	array( '✓ Checkpoint', 'gd-mark-2', '', 'Proof it worked', 'Every part ends with what you should see on screen, so you know you’re on track before moving on.' ),
+	array( 'Do this, not that', 'gd-mark-3', '', 'The trap, named', 'Where beginners usually go wrong, called out at the step where it happens.' ),
+	array( 'Fix-it table', 'gd-mark-4', '', 'What to do when it breaks', 'What you see, why it happens, and the fix. Then a final check to confirm everything works.' ),
+);
+$rule_nodes = array(); $i = 0;
+foreach ( $rules as $r ) {
+	$i++;
+	$rule_nodes[] = vv_f( "Rule $i", array( 'gd-rule' ), array(
+		vv_p( "Rule $i Mark", $r[0], array( 'gd-rule-mark', $r[1] ), 'span' ),
+		vv_h( "Rule $i Title", $r[3], array( 'gd-rule-title' ), 'h3' ),
+		vv_p( "Rule $i Text", $r[4], array( 't-body' ) ),
+	), array(), vv_ix( 'scrollIn', 'slide', ( $i - 1 ) * 80 ) );
+}
+
+$total_steps = array_sum( array_column( $guides, 'steps' ) );
+$hub_nodes = array(
+	vv_f( 'Hub Hero', array( 'gd-hero' ), array( vv_f( 'Hub Hero Inner', array( 'wrap' ), array(
+		vv_f( 'Hub Kicker', array( 'gd-kicker' ), array(
+			vv_p( 'Hub Kicker Label', 'Guides', array( 'gd-tag-solid' ), 'span' ),
+			vv_p( 'Hub Kicker Count', count( $guides ) . ' published · ' . $total_steps . ' steps', array( 'gd-tag' ), 'span' ),
+		), array(), vv_ix( 'load', 'fade' ) ),
+		vv_f( 'Hub Headline', array( 'hero-title' ), array(
+			vv_h( 'Hub Title', 'Do it once.', array( 'gd-hub-title' ), 'h1' ),
+			vv_p( 'Hub Title Aside', 'Do it right.', array( 'gd-hub-aside' ), 'span' ),
+		), array(), vv_ix( 'load', 'slide', 80 ) ),
+		vv_p( 'Hub Lead', 'Step-by-step setup guides for marketers: AI tools, analytics and ad platforms. Each one is tested end to end, written for beginners, and checked again when the tools change.', array( 'gd-dek' ), 'p' ),
+		vv_g( 'Hub Spec', array( 'gd-spec-4' ), array(
+			$spec_cell( 'Hub Spec Format', 'Format', 'Numbered steps + checkpoints' ),
+			$spec_cell( 'Hub Spec Level', 'Written for', 'Beginners first' ),
+			$spec_cell( 'Hub Spec Tested', 'Tested', 'Every step, end to end' ),
+			$spec_cell( 'Hub Spec Updated', 'Kept current', 'Rechecked when tools change' ),
+		), vv_ix( 'load', 'fade', 300 ) ),
+	) ) ), array( 'tag' => 'section' ) ),
+	vv_f( 'Library', array( 'section', 'bg-parchment' ), array( vv_f( 'Library Inner', array( 'wrap' ), array(
+		vv_sec_head( 'Library', '01', 'The library', 'Newest first' ),
+		vv_f( 'Library List', array( 'gd-list' ), $cards ),
+	) ) ), array( 'tag' => 'section' ), null, 'library' ),
+	vv_f( 'Method', array( 'section', 'bg-canvas' ), array( vv_f( 'Method Inner', array( 'wrap' ), array(
+		vv_sec_head( 'Method', '02', 'How every guide works', 'Same structure, every time' ),
+		vv_title_block( 'Method', 'Built to follow,', 'not just to read.', false, 't-display', 'h2' ),
+		vv_g( 'Method Rules', array( 'gd-rules', 'mt-64' ), $rule_nodes ),
+	) ) ), array( 'tag' => 'section' ) ),
+	$closing( 'Hub' ),
+);
+$out = array();
+$out['guides'] = array( 'id' => $hub_id, 'result' => vv_build( $hub_id, $hub_nodes, 'document', 'replace_children' ) );
+
+/* ---------- Guide pages ---------- */
+foreach ( $guides as $g ) {
+	/* Inline links: keep them visibly underlined (Elementor resets <a> inside text). */
+	array_walk_recursive( $g['body'], function ( &$v ) { if ( is_string( $v ) ) { $v = preg_replace( '#<a ([^>]*)>(?!<u>)(.*?)</a>#s', '<a $1><u>$2</u></a>', $v ); } } );
+	$fig = function ( $l, $key ) use ( $g, $vv_guide_images, $e ) {
+		$f = $g['figures'][ $key ];
+		return vv_f( "$l Figure", array( 'art-figure' ), array(
+			vv_img( "$l Figure Image", (int) $vv_guide_images[ $key ], $f[1], array( 'art-shot' ) ),
+			vv_p( "$l Figure Caption", $e( $f[0] ), array( 'art-cite' ) ),
+		) );
+	};
+	$box = function ( $l, $kind, $label, $html ) {
+		$map = array( 'rec' => array( 'gd-rec', 'gd-rec-k' ), 'dont' => array( 'gd-dont', 'gd-dont-k' ), 'check' => array( 'gd-check', 'gd-check-k' ) );
+		return vv_f( "$l Box", array( $map[ $kind ][0] ), array( vv_p( "$l Box Label", $label, array( $map[ $kind ][1] ), 'span' ), vv_p( "$l Box Text", $html, array( 'gd-box-p' ) ) ) );
+	};
+	$prompt = function ( $l, $text ) use ( $e ) {
+		return vv_f( "$l Prompt", array( 'gd-prompt' ), array( vv_p( "$l Prompt Label", 'Copy this message', array( 'gd-prompt-k' ), 'span' ), vv_p( "$l Prompt Text", $e( $text ), array( 'gd-prompt-text' ) ) ) );
+	};
+	$body = array(); $rail = array(); $i = 0; $r = 0;
+	foreach ( $g['body'] as $b ) {
+		$i++; $l = "Block $i";
+		switch ( $b[0] ) {
+			case 'intro': $body[] = vv_p( "$l Intro", $b[1], array( 'gd-intro' ) ); break;
+			case 'p':     $body[] = vv_p( "$l Paragraph", $b[1], array( 'gd-p' ) ); break;
+			case 'sub':   $body[] = vv_h( "$l Subheading", $e( $b[1] ), array( 'gd-sub' ), 'h3' ); break;
+			case 'figure': $body[] = $fig( $l, $b[1] ); break;
+			case 'part':
+				$label = '' !== $b[1] ? 'Part ' . $b[1] . ' of ' . $g['parts'] : ( in_array( $b[3], array( 'troubleshooting', 'check-its-working', 'level-up' ), true ) ? 'After setup' : 'Overview' );
+				$body[] = vv_f( "$l Part", array( 'gd-part' ), array(
+					vv_p( "$l Part Label", $label, array( 'gd-part-label' ), 'span' ),
+					vv_n( 'e-heading', "$l Part Title", array( 'gd-part-title' ), array( 'tag' => 'h2', 'title' => $e( $b[2] ) ), array(), null, $b[3] ),
+				) );
+				$r++;
+				$rail[] = vv_f( "Rail Item $r", array( 'gd-rail-item' ), array(
+					vv_p( "Rail Item $r Number", '' !== $b[1] ? sprintf( '%02d', (int) $b[1] ) : '—', array( 'gd-rail-num' ), 'span' ),
+					vv_p( "Rail Item $r Link", $e( $b[2] ), array( 'gd-rail-link' ), 'p', '#' . $b[3] ),
+				) );
+				break;
+			case 'step':
+				$kids = array( vv_h( "$l Step Title", $e( $b[2] ), array( 'gd-step-title' ), 'h3' ) ); $j = 0;
+				foreach ( $b[3] as $c ) {
+					$j++; $cl = "$l Step Item $j";
+					switch ( $c[0] ) {
+						case 'p':      $kids[] = vv_p( "$cl Text", $c[1], array( 'gd-step-p' ) ); break;
+						case 'check':  $kids[] = $box( $cl, 'check', '✓ Checkpoint', $c[1] ); break;
+						case 'rec':    $kids[] = $box( $cl, 'Recommended' === $c[1] ? 'rec' : 'dont', $c[1], $c[2] ); break;
+						case 'prompt': $kids[] = $prompt( $cl, $c[1] ); break;
+						case 'figure': $kids[] = $fig( $cl, $c[1] ); break;
+					}
+				}
+				$body[] = vv_f( "$l Step", array( 'gd-step' ), array(
+					vv_p( "$l Step Badge", $b[1], array( 'gd-step-badge' ), 'span' ),
+					vv_f( "$l Step Body", array( 'gd-step-body' ), $kids ),
+				) );
+				break;
+			case 'kit':
+				$items = array(); $j = 0;
+				foreach ( $b[1] as $it ) {
+					$j++;
+					$items[] = vv_f( "$l Kit $j", array( 'gd-kit-item' ), array(
+						vv_p( "$l Kit $j Mark", '✓', array( 'gd-kit-mark' ), 'span' ),
+						vv_f( "$l Kit $j Body", array( 'gd-kit-body' ), array( vv_p( "$l Kit $j Title", $e( $it[0] ), array( 'gd-kit-title' ) ), vv_p( "$l Kit $j Text", $it[1], array( 'gd-kit-text' ) ) ) ),
+					) );
+				}
+				$body[] = vv_g( "$l Kit", array( 'gd-kit' ), $items );
+				break;
+			case 'glossary':
+				$rows = array( vv_f( "$l Table Head", array( 'art-thr' ), array( vv_p( "$l Table Head 1", $b[1][0], array( 'art-th' ) ), vv_p( "$l Table Head 2", $b[1][1], array( 'art-th' ) ) ) ) );
+				foreach ( $b[2] as $j => $tr ) {
+					$rows[] = vv_f( "$l Row $j", array( 'art-tr' ), array( vv_p( "$l Row $j Cell 1", $tr[0], array( 'art-td' ) ), vv_p( "$l Row $j Cell 2", $tr[1], array( 'art-td' ) ) ) );
+				}
+				$body[] = vv_f( "$l Table", array( 'art-table' ), $rows );
+				break;
+			case 'trouble':
+				$cols = array();
+				foreach ( $b[1] as $c => $th ) { $cols[] = vv_p( "$l Table Head $c", $th, array( 'art-th' ) ); }
+				$rows = array( vv_f( "$l Table Head", array( 'gd-thr-3' ), $cols ) );
+				foreach ( $b[2] as $j => $tr ) {
+					$cols = array();
+					foreach ( $tr as $c => $td ) {
+						$cols[] = vv_f( "$l Row $j Cell $c", array( 'art-cell' ), array( vv_p( "$l Row $j Cell $c Label", $b[1][ $c ], array( 'art-td-label' ) ), vv_p( "$l Row $j Cell $c Text", $td, array( 0 === $c ? 'art-th' : 'art-td' ) ) ) );
+					}
+					$rows[] = vv_f( "$l Row $j", array( 'gd-tr-3' ), $cols );
+				}
+				$body[] = vv_f( "$l Table", array( 'art-table' ), $rows );
+				break;
+			case 'checklist':
+				$items = array(); $j = 0;
+				foreach ( $b[1] as $it ) {
+					$j++;
+					$items[] = vv_f( "$l Tick $j", array( 'gd-tick' ), array( vv_f( "$l Tick $j Box", array( 'gd-tick-box' ) ), vv_p( "$l Tick $j Text", $it, array( 'gd-step-p' ) ) ) );
+				}
+				$body[] = vv_f( "$l Checklist", array( 'gd-checklist' ), $items );
+				break;
+			case 'next':
+				$items = array(); $j = 0;
+				foreach ( $b[1] as $it ) {
+					$j++;
+					$items[] = vv_f( "$l Next $j", array( 'gd-next-card' ), array(
+						vv_p( "$l Next $j Number", sprintf( '%02d', $j ), array( 'gd-next-num' ), 'span' ),
+						vv_h( "$l Next $j Title", $e( $it[0] ), array( 'gd-next-title' ), 'h3' ),
+						vv_p( "$l Next $j Text", $it[1], array( 'gd-kit-text' ) ),
+					) );
+				}
+				$body[] = vv_g( "$l Next", array( 'gd-next' ), $items );
+				break;
+		}
+	}
+	/* End of guide: done band + author. */
+	$body[] = vv_f( 'Done', array( 'gd-done' ), array(
+		vv_p( 'Done Label', 'You’re live', array( 'gd-part-label' ), 'span' ),
+		vv_h( 'Done Title', 'Found a step that looks different on your screen?', array( 'gd-done-title' ), 'h2' ),
+		vv_p( 'Done Text', 'Tools change their buttons often. Tell me which step, and I’ll recheck and update the guide.', array( 'gd-step-p' ) ),
+		vv_f( 'Done Links', array( 'gd-done-links' ), array(
+			vv_p( 'Done Report Link', 'Report a changed step →', array( 'art-cta-link' ), 'p', vv_url( '/contact/' ) ),
+			vv_p( 'Done Guides Link', 'All guides →', array( 'art-cta-link' ), 'p', vv_url( '/guides/' ) ),
+		) ),
+	) );
+	$body[] = vv_g( 'Author Card', array( 'author-card' ), array(
+		vv_img( 'Author Card Photo', 8, 'Vineet Vijay', array( 'avatar-lg' ) ),
+		vv_f( 'Author Card Text', array( 'stack' ), array(
+			vv_p( 'Author Card Name', 'Vineet Vijay', array( 'author-name' ) ),
+			vv_p( 'Author Card Role', 'Digital Marketing Manager · Abu Dhabi', array( 'author-role' ) ),
+			vv_p( 'Author Card Bio', 'Ten years across healthcare, e-commerce, FMCG, luxury and fintech. Currently Digital Marketing Manager at Yas Clinic, Abu Dhabi. I test every guide end to end before it goes up.', array( 'author-bio' ) ),
+		) ),
+	) );
+
+	$tool_list = implode( ', ', $g['tools'] );
+	$nodes = array(
+		vv_f( 'Guide Hero', array( 'gd-hero' ), array( vv_f( 'Guide Hero Inner', array( 'wrap' ), array(
+			vv_p( 'Back To Guides', '← All guides', array( 'gd-back' ), 'p', vv_url( '/guides/' ) ),
+			vv_f( 'Guide Kicker', array( 'gd-kicker' ), array(
+				vv_p( 'Guide Kicker Number', 'Guide ' . $g['num'], array( 'gd-tag-solid' ), 'span' ),
+				vv_p( 'Guide Kicker Track', $e( $g['track'] ), array( 'gd-tag' ), 'span' ),
+				vv_p( 'Guide Kicker Level', $e( $g['level'] ), array( 'gd-tag' ), 'span' ),
+			), array(), vv_ix( 'load', 'fade' ) ),
+			vv_n( 'e-heading', 'Guide Title', array( 'gd-title' ), array( 'tag' => 'h1', 'title' => $e( $g['t'] ) ), array(), vv_ix( 'load', 'slide', 80 ) ),
+			vv_p( 'Guide Dek', $e( $g['dek'] ), array( 'gd-dek' ) ),
+			vv_g( 'Guide Spec', array( 'gd-spec' ), array(
+				$spec_cell( 'Guide Spec Time', 'Time', $g['time'] ),
+				$spec_cell( 'Guide Spec Steps', 'Steps', $g['parts'] . ' parts · ' . $g['steps'] . ' steps' ),
+				$spec_cell( 'Guide Spec Level', 'Level', $e( $g['level'] ) . ', no code' ),
+				$spec_cell( 'Guide Spec Tools', 'Tools', $e( $tool_list ) ),
+				$spec_cell( 'Guide Spec Checked', 'Last checked', $g['checked'] ),
+			), vv_ix( 'load', 'fade', 300 ) ),
+			vv_f( 'Guide Outcome', array( 'gd-outcome' ), array(
+				vv_p( 'Guide Outcome Label', 'You finish with', array( 'gd-outcome-k' ), 'span' ),
+				vv_p( 'Guide Outcome Text', $e( $g['outcome'] ), array( 'gd-outcome-v' ) ),
+			) ),
+			vv_f( 'Guide Byline', array( 'gd-byline' ), array(
+				vv_img( 'Guide Byline Photo', 8, 'Vineet Vijay', array( 'avatar-sm' ) ),
+				vv_p( 'Guide Byline Text', 'By Vineet Vijay · Published ' . $g['date'], array( 'gd-byline-text' ), 'span' ),
+			) ),
+		) ) ), array( 'tag' => 'section' ) ),
+		vv_f( 'Guide Body', array( 'section', 'bg-canvas' ), array( vv_f( 'Guide Body Inner', array( 'wrap' ), array(
+			vv_f( 'Guide Layout', array( 'gd-layout' ), array(
+				vv_f( 'Route', array( 'gd-rail' ), array_merge( array(
+					vv_f( 'Route Head', array( 'gd-rail-head' ), array(
+						vv_p( 'Route Label', 'Route', array( 't-mono' ), 'span' ),
+						vv_p( 'Route Count', $g['steps'] . ' steps', array( 't-mono' ), 'span' ),
+					) ),
+				), $rail ), array( 'tag' => 'nav' ) ),
+				vv_f( 'Guide Main', array( 'gd-main' ), $body, array( 'tag' => 'article' ) ),
+			) ),
+		) ) ), array( 'tag' => 'section' ) ),
+		$closing( 'Guide' ),
+	);
+	$out[ $g['slug'] ] = array( 'id' => $g['id'], 'steps' => $g['steps'], 'result' => vv_build( $g['id'], $nodes, 'document', 'replace_children' ) );
+}
+return $out;
