@@ -2,9 +2,9 @@
 /**
  * Plugin Name: VV Guides
  * Description: Front-end extras for the guide pages (/guides/<slug>/, pages with the vv_guide meta):
- *              a Copy button on every "Copy this message" prompt box, and a fast first fold (the hero banner is
+ *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section being read, and a fast first fold (the hero banner is
  *              preloaded and never lazy-loaded).
- * Version:     1.0.3
+ * Version:     1.1.0
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -53,6 +53,10 @@ add_action( 'wp_footer', function () {
 .gd-prompt .vv-copy:focus-visible{outline:2px solid #2997ff;outline-offset:2px}
 .gd-prompt .vv-copy.is-done{background:#34c759;border-color:#34c759;color:#04220d}
 .gd-prompt .vv-copy svg{width:14px;height:14px;flex:0 0 auto}
+.gd-rail-link a{color:inherit;transition:color .15s}
+.gd-rail-item .gd-rail-num{transition:color .15s}
+.gd-rail-item.is-active .gd-rail-link,.gd-rail-item.is-active .gd-rail-num{color:var(--color-primary,#0071e3)}
+.gd-rail-item.is-active .gd-rail-link{font-weight:600}
 </style>
 <script id="vv-guides-copy-js">
 (function () {
@@ -94,7 +98,34 @@ add_action( 'wp_footer', function () {
 			head.appendChild(b);
 		});
 	}
-	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+	/* Route rail: highlight the section being read. A section is current once its top passes 35% of the
+	   viewport height; at the very bottom of the page the last section wins. */
+	function spy() {
+		var items = [];
+		document.querySelectorAll('.gd-rail-item').forEach(function (item) {
+			var a = item.querySelector('a[href^="#"]');
+			var t = a && document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+			if (t) { items.push({ item: item, a: a, t: t }); }
+		});
+		if (!items.length) { return; }
+		var current = null, ticking = false;
+		function update() {
+			ticking = false;
+			var line = window.innerHeight * 0.35, next = null;
+			items.forEach(function (x) { if (x.t.getBoundingClientRect().top <= line) { next = x; } });
+			if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { next = items[items.length - 1]; }
+			if (next === current) { return; }
+			if (current) { current.item.classList.remove('is-active'); current.a.removeAttribute('aria-current'); }
+			if (next) { next.item.classList.add('is-active'); next.a.setAttribute('aria-current', 'location'); }
+			current = next;
+		}
+		function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		update();
+	}
+	function start() { init(); spy(); }
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();
 </script>
 	<?php
