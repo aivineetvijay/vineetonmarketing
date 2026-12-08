@@ -4,7 +4,7 @@
  * Description: Front-end extras for the guide pages (/guides/<slug>/, pages with the vv_guide meta):
  *              a Copy button on every "Copy this message" prompt box, and a fast first fold (the hero banner is
  *              preloaded and never lazy-loaded).
- * Version:     1.0.2
+ * Version:     1.0.3
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -31,14 +31,15 @@ add_action( 'wp_head', function () {
 		. ' fetchpriority="high">' . "\n";
 }, 2 );
 
-/* The banner is in the first fold: never lazy-load it. Runs before Elementor's own loading logic (priority 10). */
+/* The banner is in the first fold: never lazy-load it. Runs after every other filter. */
 add_filter( 'wp_content_img_tag', function ( $img ) {
 	if ( ! preg_match( '/class="[^"]*\bgd-banner\b/', $img ) ) {
 		return $img;
 	}
-	/* WordPress adds fetchpriority="high" to the first large image itself (later), so only loading is set here. */
-	return false === strpos( $img, ' loading=' ) ? preg_replace( '/^<img/', '<img loading="eager"', $img ) : $img;
-}, 5 );
+	/* Runs last: drop whatever loading/fetchpriority other filters set, then set each exactly once. */
+	$img = preg_replace( '/\s(?:loading|fetchpriority)="[^"]*"/', '', $img );
+	return preg_replace( '/^<img/', '<img loading="eager" fetchpriority="high"', $img );
+}, 999 );
 
 /* Copy button on each prompt box. The button is added by script, so pages without JavaScript show no dead button. */
 add_action( 'wp_footer', function () {
