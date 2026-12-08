@@ -5,7 +5,7 @@
  *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
  *              being read, a hero with the banner as its background on guides and the hub (preloaded, never lazy-loaded), and 301
  *              redirects for guides whose address changed.
- * Version:     1.4.2
+ * Version:     1.4.3
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -110,6 +110,18 @@ add_filter( 'wp_content_img_tag', function ( $img ) {
 		$img = preg_replace( '/^<img/', '<img sizes="' . esc_attr( vv_guides_hero_sizes( (int) ( $m[1] ?: $m[2] ) ) ) . '"', $img );
 	}
 	return preg_replace( '/^<img/', '<img loading="eager" fetchpriority="high"', $img );
+}, 999 );
+
+/* Hub guide cards: the thumbnail is about 440px wide on desktop, half the screen on tablets and a 104px square
+   on phones (a 16:10 image cropped to a square renders 1.6x as wide: about 170px). Without a sizes hint the
+   browser assumes the full screen width and downloads the largest file. On phones the square keeps the right
+   side of the image, so card thumbnails should have the face or main subject on the right. */
+add_filter( 'wp_content_img_tag', function ( $img ) {
+	if ( ! preg_match( '/class="[^"]*\bgh-card-img\b/', $img ) ) {
+		return $img;
+	}
+	$img = preg_replace( '/\ssizes="[^"]*"/', '', $img );
+	return preg_replace( '/^<img/', '<img sizes="(max-width:767px) 170px, (max-width:1024px) 50vw, 440px"', $img );
 }, 999 );
 
 /* Copy button on each prompt box. The button is added by script, so pages without JavaScript show no dead button. */
