@@ -26,7 +26,7 @@ $guides = array(
 		'checked' => 'Dec 8, 2026',
 		'thumb'   => 'banner-claude-code-github-vercel',
 		'banner'  => 'hero-claude-code-website', /* 2400x1050; keep the focus in the right half (x 1200-2400). */
-		'banner_alt' => 'How a Claude Code website goes live in three steps: ask Claude Code to build a one-page website, merge the pull request on GitHub once the Vercel preview is ready, and the site goes live at my-site.vercel.app',
+		'banner_alt' => 'Vineet Vijay next to a laptop running Claude with the prompt Build my website, beside a checklist of code, cloud hosting and launch, each ticked off',
 		/* Diagram images (wordpress/assets/guides): name => caption, alt. Each has a portrait <name>-mobile version
 		   with larger text, shown on phones instead of the wide diagram. */
 		'figures' => array(
