@@ -145,7 +145,7 @@ $set = array(
 	'footer-copyright-color' => 'rgba(255,255,255,0.55)', // 6.3:1 on black (WCAG AA needs 4.5:1)
 	'font-size-section-footer-copyright' => $size( 12 ),
 	'footer-copyright-alignment' => array( 'desktop' => 'left', 'tablet' => 'left', 'mobile' => 'left' ),
-	'footer-html-1' => '<a href="' . esc_url( home_url( '/privacy-policy/' ) ) . '">Privacy policy</a> · Built with restraint in Dubai.',
+	'footer-html-1' => '<a href="' . esc_url( home_url( '/privacy-policy/' ) ) . '">Privacy policy</a> · Built with restraint in Abu Dhabi.',
 	'footer-html-1color' => $resp( 'rgba(255,255,255,0.55)' ),
 	'footer-html-1link-color' => $resp( 'rgba(255,255,255,0.8)' ),
 	'footer-html-1link-h-color' => $resp( $blue_dark ),
@@ -179,7 +179,7 @@ $social = '<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0","bottom":"
 	. '</p><!-- /wp:paragraph -->';
 
 $mega = '<!-- wp:paragraph {"style":{"typography":{"fontSize":"12px","letterSpacing":"0.12em","textTransform":"uppercase"},"color":{"text":"rgba(255,255,255,0.55)"},"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->'
-	. '<p class="has-text-color" style="color:rgba(255,255,255,0.55);margin-top:0;margin-bottom:0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase">Get in touch · Dubai, GST</p><!-- /wp:paragraph -->'
+	. '<p class="has-text-color" style="color:rgba(255,255,255,0.55);margin-top:0;margin-bottom:0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase">Get in touch · Abu Dhabi, GST</p><!-- /wp:paragraph -->'
 	. '<!-- wp:heading {"style":{"typography":{"fontSize":"clamp(28px, 4.4vw, 72px)","fontStyle":"normal","fontWeight":"600","letterSpacing":"-0.03em","lineHeight":"1.05"},"spacing":{"margin":{"top":"24px","bottom":"0"}}}} -->'
 	. '<h2 class="wp-block-heading" style="margin-top:24px;margin-bottom:0;font-size:clamp(28px, 4.4vw, 72px);font-style:normal;font-weight:600;letter-spacing:-0.03em;line-height:1.05"><a href="mailto:vineetvijay88@gmail.com">vineetvijay88@gmail.com</a></h2><!-- /wp:heading -->';
 
