@@ -21,7 +21,7 @@ $a = function ( $text, $href ) { return '<a href="' . esc_url( $href ) . '"><u>'
 /* Sections: [heading, anchor, blocks]. Blocks: ['p', html] or ['ul', [html, ...]]. */
 $sections = array(
 	array( 'Who I am', 'who', array(
-		array( 'p', 'This website, vineetonmarketing.com, is run by me, Vineet Vijay, an individual based in Dubai, United Arab Emirates. I decide how the personal information described here is used, which makes me responsible for it.' ),
+		array( 'p', 'This website, vineetonmarketing.com, is run by me, Vineet Vijay, an individual based in Abu Dhabi, United Arab Emirates. I decide how the personal information described here is used, which makes me responsible for it.' ),
 		array( 'p', 'Questions about this policy or your information: ' . $a( $email, 'mailto:' . $email ) . '.' ),
 	) ),
 	array( 'What I collect and why', 'collect', array(

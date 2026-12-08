@@ -461,8 +461,8 @@ foreach ( $posts as $k => $p ) {
 							vv_img( 'Author Card Photo', 8, 'Vineet Vijay', array( 'avatar-lg' ) ),
 							vv_f( 'Author Card Text', array( 'stack' ), array(
 								vv_p( 'Author Card Name', 'Vineet Vijay', array( 'author-name' ) ),
-								vv_p( 'Author Card Role', 'Digital Marketing Strategist · UAE', array( 'author-role' ) ),
-								vv_p( 'Author Card Bio', 'Ten years across healthcare, e-commerce, FMCG, luxury and fintech. Currently at House of Comms. Previously at Reem Hospital, Wavemaker (WPP), and Interactive Avenues (IPG).', array( 'author-bio' ) ),
+								vv_p( 'Author Card Role', 'Digital Marketing Manager · Abu Dhabi', array( 'author-role' ) ),
+								vv_p( 'Author Card Bio', 'Ten years across healthcare, e-commerce, FMCG, luxury and fintech. Currently Digital Marketing Manager at Yas Clinic, Abu Dhabi. Previously at House of Comms, Reem Hospital, Wavemaker (WPP) and Interactive Avenues (IPG).', array( 'author-bio' ) ),
 							) ),
 						) ),
 					) ),

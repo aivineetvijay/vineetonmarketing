@@ -1,25 +1,31 @@
 # Vineet Vijay
 
-> Vineet Vijay is a digital marketing strategist based in Dubai, United Arab Emirates, with ten years in healthcare, e-commerce, FMCG and luxury marketing across the UAE and India. This site publishes his practitioner essays on AI search visibility, schema markup, SEO and paid media, and free llms.txt generators and UTM builders for marketers.
+> Vineet Vijay is a digital marketing manager based in Abu Dhabi, United Arab Emirates, with ten years in healthcare, e-commerce, FMCG and luxury marketing across the UAE and India. This site publishes his practitioner essays on AI search visibility, schema markup, SEO and paid media, and free llms.txt generators and UTM builders for marketers.
 
 - Type: Personal website and publication
-- Based: Dubai, United Arab Emirates
+- Based: Abu Dhabi, United Arab Emirates
 - Markets: UAE, Saudi Arabia, India and the wider GCC
-- Current role: Digital marketing at House of Comms
-- Previously: Reem Hospital, Wavemaker (WPP), Interactive Avenues (IPG)
+- Current role: Digital Marketing Manager at Yas Clinic, Khalifa City, Abu Dhabi (since November 2026)
+- Previously: House of Comms (Cleveland Clinic Abu Dhabi account), Reem Hospital, Wavemaker (WPP), Interactive Avenues (IPG)
 - Topics: AI search visibility (AEO and GEO), schema markup, SEO, paid media, measurement
 - Quoting: welcome with attribution and a link to the original essay
 
 ## About
 
-- [Experience](https://vineetonmarketing.com/experience/): Roles, results, education and skills from ten years in digital marketing across the UAE and India.
+- [Experience](https://vineetonmarketing.com/experience/): Vineet Vijay, digital marketing manager in Abu Dhabi: roles, results, education, skills and the work he takes on, from ten years in digital marketing across the UAE and India.
 - [Contact](https://vineetonmarketing.com/contact/): Email, phone and a contact form for advisory, speaking and podcast enquiries.
 
 ## Essays
 
+- [Stop defining your target audience by age and gender](https://vineetonmarketing.com/target-audience/): What a target audience is and how it differs from a target market, why age and gender aren't enough, the Five-Question Audience Brief (who decides, what triggers it, what they ask, where they ask it, what stops them), and how it played out for plastic surgery and diabetes care at a UAE hospital.
+- [How to run paid social ads: the seven decisions that actually matter](https://vineetonmarketing.com/run-social-media-ads/): How to run Meta (Facebook, Instagram) and TikTok ads that bring customers, not just cheap leads: the Seven-Decision Launch Sheet, a step-by-step first campaign, learning-phase budgets, tracking with the Pixel and Conversions or Events API, and a hospital lead-quality story.
+- [On-page SEO for AI search: what to keep, what to skip](https://vineetonmarketing.com/on-page-seo-ai-search/): What Google's May 2026 guide to generative AI features says not to do, a scorecard of 12 common AI search tactics (keep, skip or depends), where ChatGPT and Perplexity differ, and the Rename Test for judging new AI tactics.
+- [ChatGPT business profiles: what they mean for marketers](https://vineetonmarketing.com/businesses-in-chatgpt/): OpenAI's Businesses in ChatGPT beta (10 November 2026): what claiming a ChatGPT business profile does, how it compares with Google Business Profile, why it does not change ChatGPT's recommendations, how it differs from the ChatGPT Business plan for teams, five steps to take now and its limits, including the UAE.
+- [On-page SEO: what it is, the key elements and how to do it](https://vineetonmarketing.com/on-page-seo/): What on-page SEO is and how it differs from technical and off-page SEO, the eleven key on-page elements with a best practice for each, a seven-step process, what Google says not to worry about, the Rank, Click, Quote framework, advanced topics such as keyword cannibalisation, and a twelve-question checklist.
+- [What is SEO? A simple guide for everyone](https://vineetonmarketing.com/what-is-seo/): What SEO is in plain language, how crawling, indexing and ranking work, the Four-Question Test (Find, Understand, Trust, Choose), SEO versus paid ads, how long SEO takes, and where to start this week.
 - [What is an AI visibility score? And what's actually worth measuring](https://vineetonmarketing.com/ai-visibility-score/): What an AI visibility score measures, why three tools gave one hospital three different scores, why scores change from run to run, and the PACE check (Presence, Accuracy, Citations, Effect).
 - [Snapchat advertising in the UAE works for some brands. Here's how to tell if it's yours](https://vineetonmarketing.com/snapchat-advertising-uae/): Snapchat advertising in the UAE: what the public evidence shows for Sponsored Snaps, takeovers, lead forms, automation and Lenses, how to read a platform case study, and a five-point fit test.
-- [How I'd build a doctor's marketing plan from zero](https://vineetonmarketing.com/digital-marketing-for-doctors/): A five-step plan for digital marketing for surgeons and doctors that starts at the booked appointment, with a plastic surgery department case from Reem Hospital.
+- [Digital marketing for doctors: how I built the plan from zero](https://vineetonmarketing.com/digital-marketing-for-doctors/): A five-step plan for digital marketing for surgeons and doctors that starts at the booked appointment, with a plastic surgery department case from Reem Hospital.
 - [What is sameAs schema? A plain-English guide for marketers](https://vineetonmarketing.com/sameas-schema/): What sameAs markup is, who needs it, when to use it and how to add it without writing code.
 - [How to rank in AI Overviews: what I learned getting cited](https://vineetonmarketing.com/rank-in-ai-overviews/): How a hospital website with a domain authority of 17 was cited in Google AI Overviews, and the LIFT test for writing passages AI answers can quote.
 - [Schema markup for real estate: seven schemas every property site needs](https://vineetonmarketing.com/schema-markup-for-real-estate/): The seven Schema.org types a real estate developer website needs, villa category page schema, a worked example and a brief for the development team.
