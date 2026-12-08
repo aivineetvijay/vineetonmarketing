@@ -7,26 +7,34 @@
  */
 $vv_guide_classes = array(
 	/* ---------- Shared: dark hero ---------- */
-	'gd-hero'        => 'position: relative; display: flex; flex-direction: column; padding: 72px 0px 72px 0px; background-color: var(--color-surface-black); @media(--mobile){ padding: 40px 0px 48px 0px; }',
+	'gd-hero'        => 'position: relative; display: flex; flex-direction: column; padding: 48px 0px 56px 0px; background-color: var(--color-surface-black); @media(--mobile){ padding: 24px 0px 40px 0px; }',
 	'gd-back'        => 'font-family: var(--font-text); font-size: 13px; color: var(--color-body-muted); letter-spacing: -0.01em; line-height: 1.3; margin: 0px 0px 40px 0px; align-self: flex-start; &:hover { color: var(--color-on-dark); } @media(--mobile){ margin: 0px 0px 24px 0px; }',
-	'gd-kicker'      => 'display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0px; margin: 0px 0px 28px 0px; @media(--mobile){ margin: 0px 0px 18px 0px; }',
+	'gd-kicker'      => 'display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0px; margin: 0px 0px 24px 0px; @media(--mobile){ margin: 0px 0px 14px 0px; }',
 	'gd-tag'         => 'width: auto; font-family: var(--font-text); font-size: 11px; color: var(--color-on-dark); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; padding: 6px 12px 6px 12px; border-width: 1px; border-style: solid; border-color: var(--color-on-dark-border); border-radius: 999px;',
 	'gd-tag-solid'   => 'width: auto; font-family: var(--font-text); font-size: 11px; font-weight: 600; color: var(--color-surface-black); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; padding: 7px 12px 7px 12px; background-color: var(--color-on-dark); border-radius: 999px;',
 	'gd-hub-title'   => 'font-family: var(--font-display); font-weight: 600; font-size: clamp(56px, 10vw, 168px); color: var(--color-on-dark); letter-spacing: -0.045em; line-height: 0.92; margin: 0px; @media(--mobile){ font-size: clamp(48px, 14vw, 72px); }',
 	'gd-hub-aside'   => 'font-family: var(--font-display); font-weight: 300; font-style: italic; font-size: clamp(56px, 10vw, 168px); color: var(--color-body-muted); letter-spacing: -0.045em; line-height: 0.92; margin: 0px; @media(--mobile){ font-size: clamp(48px, 14vw, 72px); }',
-	'gd-title'       => 'max-width: 1100px; font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 5.6vw, 88px); color: var(--color-on-dark); letter-spacing: -0.035em; line-height: 0.98; margin: 0px; @media(--mobile){ font-size: clamp(32px, 9vw, 48px); }',
-	'gd-dek'         => 'max-width: 720px; font-family: var(--font-display); font-weight: 300; font-size: clamp(20px, 1.7vw, 26px); color: var(--color-body-muted); letter-spacing: -0.01em; line-height: 1.4; margin: 28px 0px 0px 0px; @media(--mobile){ font-size: 18px; margin: 18px 0px 0px 0px; }',
+	'gd-title'       => 'max-width: 760px; font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 3.7vw, 60px); color: var(--color-on-dark); letter-spacing: -0.03em; line-height: 1.02; margin: 0px; @media(--mobile){ font-size: clamp(28px, 8vw, 38px); line-height: 1.06; }',
+	'gd-dek'         => 'max-width: 620px; font-family: var(--font-display); font-weight: 300; font-size: clamp(18px, 1.5vw, 22px); color: var(--color-body-muted); letter-spacing: -0.01em; line-height: 1.45; margin: 22px 0px 0px 0px; @media(--mobile){ font-size: 17px; margin: 14px 0px 0px 0px; }',
 	/* Spec sheet: label / value cells divided by hairlines. */
-	'gd-spec'        => 'display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto; padding: 0px; margin: 56px 0px 0px 0px; border-width: 1px 0px 1px 0px; border-style: solid; border-color: var(--color-on-dark-border); @media(--tablet){ grid-template-columns: repeat(3, 1fr); } @media(--mobile){ grid-template-columns: repeat(2, 1fr); margin: 32px 0px 0px 0px; }',
+	'gd-spec'        => 'display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto; padding: 0px; margin: 48px 0px 0px 0px; border-width: 1px 0px 1px 0px; border-style: solid; border-color: var(--color-on-dark-border); @media(--tablet){ grid-template-columns: repeat(3, 1fr); } @media(--mobile){ grid-template-columns: repeat(2, 1fr); margin: 28px 0px 0px 0px; }',
 	'gd-spec-4'      => 'display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto; padding: 0px; margin: 64px 0px 0px 0px; border-width: 1px 0px 1px 0px; border-style: solid; border-color: var(--color-on-dark-border); @media(--tablet){ grid-template-columns: repeat(2, 1fr); } @media(--mobile){ grid-template-columns: 1fr; margin: 40px 0px 0px 0px; }',
-	'gd-spec-cell'   => 'display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 20px 0px; min-width: 0px; @media(--mobile){ padding: 14px 12px 14px 0px; }',
+	'gd-spec-cell'   => 'display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 20px 0px; min-width: 0px; @media(--mobile){ gap: 4px; padding: 10px 12px 10px 0px; }',
 	'gd-spec-k'      => 'font-family: var(--font-text); font-size: 11px; color: var(--color-body-muted); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2;',
 	'gd-spec-v'      => 'font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--color-on-dark); letter-spacing: -0.01em; line-height: 1.3; @media(--mobile){ font-size: 15px; }',
 	'gd-outcome'     => 'display: flex; flex-direction: row; gap: 20px; align-items: flex-start; padding: 22px 24px 22px 24px; margin: 32px 0px 0px 0px; max-width: 900px; border-width: 1px; border-style: solid; border-color: var(--color-on-dark-border); border-radius: 14px; @media(--mobile){ flex-direction: column; gap: 8px; padding: 18px 18px 18px 18px; margin: 24px 0px 0px 0px; }',
 	'gd-outcome-k'   => 'flex: 0 0 auto; font-family: var(--font-text); font-size: 11px; color: var(--color-status-live); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.9;',
 	'gd-outcome-v'   => 'font-family: var(--font-text); font-size: 17px; color: var(--color-on-dark); letter-spacing: -0.01em; line-height: 1.5; @media(--mobile){ font-size: 16px; }',
-	'gd-byline'      => 'display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 0px; margin: 32px 0px 0px 0px;',
+	'gd-byline'      => 'display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 0px; margin: 28px 0px 0px 0px; @media(--mobile){ margin: 18px 0px 0px 0px; }',
 	'gd-byline-text' => 'font-family: var(--font-text); font-size: 14px; color: var(--color-body-muted); letter-spacing: -0.01em; line-height: 1.4;',
+
+	/* Guide first fold: tighter hero, text + banner split, banner and phone/desktop figure swaps. */
+	'gd-hero-split'  => 'display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: auto; gap: 56px; align-items: center; padding: 0px; @media(--tablet){ grid-template-columns: 1fr; gap: 32px; } @media(--mobile){ grid-template-columns: 1fr; gap: 24px; }',
+	'gd-hero-text'   => 'display: flex; flex-direction: column; min-width: 0px; padding: 0px;',
+	'gd-banner'      => 'display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px;',
+	'gd-fig-desktop' => 'display: block; width: 100%; height: auto; border-radius: 10px; border-width: 1px; border-style: solid; border-color: var(--color-hairline); @media(--mobile){ display: none; }',
+	'gd-fig-mobile'  => 'display: none; width: 100%; height: auto; border-radius: 10px; border-width: 1px; border-style: solid; border-color: var(--color-hairline); @media(--mobile){ display: block; }',
+	'gd-prompt-head' => 'display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 0px; min-height: 36px;',
 
 	/* ---------- Hub: guide index ---------- */
 	'gd-list'        => 'display: flex; flex-direction: column; gap: 20px; padding: 0px;',

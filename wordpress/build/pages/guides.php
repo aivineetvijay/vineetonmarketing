@@ -24,8 +24,11 @@ $guides = array(
 		'iso'     => '2026-12-08 09:00:00',
 		'date'    => 'December 8, 2026',
 		'checked' => 'Dec 8, 2026',
-		'thumb'   => 'claude-code-github-vercel-flow',
-		/* Diagram images (wordpress/assets/guides): name => caption, alt. */
+		'thumb'   => 'banner-claude-code-github-vercel',
+		'banner'  => 'banner-claude-code-github-vercel',
+		'banner_alt' => 'Three steps illustrated: ask Claude Code to build a one-page website, merge the pull request on GitHub once the Vercel preview is ready, and the site goes live at my-site.vercel.app',
+		/* Diagram images (wordpress/assets/guides): name => caption, alt. Each has a portrait <name>-mobile version
+		   with larger text, shown on phones instead of the wide diagram. */
 		'figures' => array(
 			'claude-code-github-vercel-flow'    => array( 'How the three tools pass your website along.', 'Flow diagram: you describe the change, Claude Code writes the files on a new branch, GitHub keeps every version and pull request, and Vercel builds a preview link for every branch and the live website after you merge' ),
 			'github-new-repository-steps'       => array( 'Simplified drawing of GitHub’s new repository page. Numbers match the steps.', 'Simplified GitHub new repository page with the name my-site (step 1.2), Private visibility (1.3), Add a README file switched on (1.4) and the Create repository button (1.5)' ),
@@ -50,6 +53,7 @@ foreach ( $guides as $k => $g ) {
 		wp_update_post( array( 'ID' => $pid, 'post_title' => $g['t'], 'post_excerpt' => $g['dek'], 'post_status' => 'publish', 'post_date' => $g['iso'], 'post_date_gmt' => get_gmt_from_date( $g['iso'] ), 'edit_date' => true ) );
 	}
 	update_post_meta( $pid, 'vv_guide', 1 );
+	if ( ! empty( $vv_guide_images[ $g['banner'] ] ) ) { update_post_meta( $pid, 'vv_guide_banner', (int) $vv_guide_images[ $g['banner'] ] ); }
 	if ( ! empty( $vv_guide_images[ $g['thumb'] ] ) ) { set_post_thumbnail( $pid, $vv_guide_images[ $g['thumb'] ] ); }
 	$guides[ $k ]['id']    = $pid;
 	$guides[ $k ]['url']   = get_permalink( $pid );
@@ -171,17 +175,19 @@ foreach ( $guides as $g ) {
 	array_walk_recursive( $g['body'], function ( &$v ) { if ( is_string( $v ) ) { $v = preg_replace( '#<a ([^>]*)>(?!<u>)(.*?)</a>#s', '<a $1><u>$2</u></a>', $v ); } } );
 	$fig = function ( $l, $key ) use ( $g, $vv_guide_images, $e ) {
 		$f = $g['figures'][ $key ];
-		return vv_f( "$l Figure", array( 'art-figure' ), array(
-			vv_img( "$l Figure Image", (int) $vv_guide_images[ $key ], $f[1], array( 'art-shot' ) ),
-			vv_p( "$l Figure Caption", $e( $f[0] ), array( 'art-cite' ) ),
-		) );
+		$imgs = array( vv_img( "$l Figure Image", (int) $vv_guide_images[ $key ], $f[1], array( isset( $vv_guide_images[ $key . '-mobile' ] ) ? 'gd-fig-desktop' : 'art-shot' ) ) );
+		if ( isset( $vv_guide_images[ $key . '-mobile' ] ) ) { $imgs[] = vv_img( "$l Figure Image Mobile", (int) $vv_guide_images[ $key . '-mobile' ], $f[1], array( 'gd-fig-mobile' ) ); }
+		return vv_f( "$l Figure", array( 'art-figure' ), array_merge( $imgs, array( vv_p( "$l Figure Caption", $e( $f[0] ), array( 'art-cite' ) ) ) ) );
 	};
 	$box = function ( $l, $kind, $label, $html ) {
 		$map = array( 'rec' => array( 'gd-rec', 'gd-rec-k' ), 'dont' => array( 'gd-dont', 'gd-dont-k' ), 'check' => array( 'gd-check', 'gd-check-k' ) );
 		return vv_f( "$l Box", array( $map[ $kind ][0] ), array( vv_p( "$l Box Label", $label, array( $map[ $kind ][1] ), 'span' ), vv_p( "$l Box Text", $html, array( 'gd-box-p' ) ) ) );
 	};
 	$prompt = function ( $l, $text ) use ( $e ) {
-		return vv_f( "$l Prompt", array( 'gd-prompt' ), array( vv_p( "$l Prompt Label", 'Copy this message', array( 'gd-prompt-k' ), 'span' ), vv_p( "$l Prompt Text", $e( $text ), array( 'gd-prompt-text' ) ) ) );
+		return vv_f( "$l Prompt", array( 'gd-prompt' ), array(
+			vv_f( "$l Prompt Head", array( 'gd-prompt-head' ), array( vv_p( "$l Prompt Label", 'Copy this message', array( 'gd-prompt-k' ), 'span' ) ) ),
+			vv_p( "$l Prompt Text", $e( $text ), array( 'gd-prompt-text' ) ),
+		) );
 	};
 	$body = array(); $rail = array(); $i = 0; $r = 0;
 	foreach ( $g['body'] as $b ) {
@@ -294,29 +300,34 @@ foreach ( $guides as $g ) {
 
 	$tool_list = implode( ', ', $g['tools'] );
 	$nodes = array(
+		/* First fold: text and banner side by side on desktop (banner under the summary on phones), spec sheet below. */
 		vv_f( 'Guide Hero', array( 'gd-hero' ), array( vv_f( 'Guide Hero Inner', array( 'wrap' ), array(
-			vv_p( 'Back To Guides', '← All guides', array( 'gd-back' ), 'p', vv_url( '/guides/' ) ),
-			vv_f( 'Guide Kicker', array( 'gd-kicker' ), array(
-				vv_p( 'Guide Kicker Number', 'Guide ' . $g['num'], array( 'gd-tag-solid' ), 'span' ),
-				vv_p( 'Guide Kicker Track', $e( $g['track'] ), array( 'gd-tag' ), 'span' ),
-				vv_p( 'Guide Kicker Level', $e( $g['level'] ), array( 'gd-tag' ), 'span' ),
-			), array(), vv_ix( 'load', 'fade' ) ),
-			vv_n( 'e-heading', 'Guide Title', array( 'gd-title' ), array( 'tag' => 'h1', 'title' => $e( $g['t'] ) ), array(), vv_ix( 'load', 'slide', 80 ) ),
-			vv_p( 'Guide Dek', $e( $g['dek'] ), array( 'gd-dek' ) ),
+			vv_f( 'Guide Hero Split', array( 'gd-hero-split' ), array(
+				vv_f( 'Guide Hero Text', array( 'gd-hero-text' ), array(
+					vv_f( 'Guide Kicker', array( 'gd-kicker' ), array(
+						vv_p( 'Guide Kicker Number', 'Guide ' . $g['num'], array( 'gd-tag-solid' ), 'span' ),
+						vv_p( 'Guide Kicker Track', $e( $g['track'] ), array( 'gd-tag' ), 'span' ),
+						vv_p( 'Guide Kicker Level', $e( $g['level'] ), array( 'gd-tag' ), 'span' ),
+					) ),
+					vv_n( 'e-heading', 'Guide Title', array( 'gd-title' ), array( 'tag' => 'h1', 'title' => $e( $g['t'] ) ) ),
+					vv_p( 'Guide Dek', $e( $g['dek'] ), array( 'gd-dek' ) ),
+					vv_f( 'Guide Byline', array( 'gd-byline' ), array(
+						vv_img( 'Guide Byline Photo', 8, 'Vineet Vijay', array( 'avatar-sm' ) ),
+						vv_p( 'Guide Byline Text', 'By Vineet Vijay · Published ' . $g['date'], array( 'gd-byline-text' ), 'span' ),
+					) ),
+				) ),
+				vv_img( 'Guide Banner', (int) $vv_guide_images[ $g['banner'] ], $g['banner_alt'], array( 'gd-banner' ) ),
+			) ),
 			vv_g( 'Guide Spec', array( 'gd-spec' ), array(
 				$spec_cell( 'Guide Spec Time', 'Time', $g['time'] ),
 				$spec_cell( 'Guide Spec Steps', 'Steps', $g['parts'] . ' parts · ' . $g['steps'] . ' steps' ),
 				$spec_cell( 'Guide Spec Level', 'Level', $e( $g['level'] ) . ', no code' ),
 				$spec_cell( 'Guide Spec Tools', 'Tools', $e( $tool_list ) ),
 				$spec_cell( 'Guide Spec Checked', 'Last checked', $g['checked'] ),
-			), vv_ix( 'load', 'fade', 300 ) ),
+			) ),
 			vv_f( 'Guide Outcome', array( 'gd-outcome' ), array(
 				vv_p( 'Guide Outcome Label', 'You finish with', array( 'gd-outcome-k' ), 'span' ),
 				vv_p( 'Guide Outcome Text', $e( $g['outcome'] ), array( 'gd-outcome-v' ) ),
-			) ),
-			vv_f( 'Guide Byline', array( 'gd-byline' ), array(
-				vv_img( 'Guide Byline Photo', 8, 'Vineet Vijay', array( 'avatar-sm' ) ),
-				vv_p( 'Guide Byline Text', 'By Vineet Vijay · Published ' . $g['date'], array( 'gd-byline-text' ), 'span' ),
 			) ),
 		) ) ), array( 'tag' => 'section' ) ),
 		vv_f( 'Guide Body', array( 'section', 'bg-canvas' ), array( vv_f( 'Guide Body Inner', array( 'wrap' ), array(

@@ -1,0 +1,118 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#fff;color:#1d1d1f;width:800px}
+.d{width:800px;padding:44px 40px 48px;background:#fff}
+h2{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:34px}
+.box{border:2.5px solid #cfcabe;border-radius:18px;padding:22px 26px;text-align:center;background:#fff}
+.box b{display:block;font-size:30px;font-weight:700;margin-bottom:4px}
+.box span{font-size:25px;color:#55534e;line-height:1.35}
+.hl{border-color:#2a7ae2;background:#e8f1fc}
+.arrow{width:2.5px;height:44px;background:#bdb8ab;margin:0 auto;position:relative}
+.arrow:after{content:"";position:absolute;left:-9px;bottom:-2px;border:10px solid transparent;border-top:14px solid #bdb8ab;border-bottom:0}
+.lbl{font-size:22px;color:#6e6b64;text-align:center;margin:6px 0}
+.row{display:flex;gap:22px}
+.row>*{flex:1}
+.frame{border:2.5px solid #cfcabe;border-radius:22px;overflow:hidden}
+.bar{background:#fff;border-bottom:2px solid #e6e2d8;padding:18px 22px;display:flex;align-items:center;gap:14px}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#d9d5cb;display:block}
+.url{flex:1;background:#eeece6;border-radius:999px;padding:9px 20px;font-size:22px;color:#55534e}
+.in{padding:30px 30px 34px}
+.ttl{font-size:30px;font-weight:700;margin-bottom:24px}
+.fl{font-size:23px;color:#55534e;margin:22px 0 10px}
+.inp{border:2.5px solid #2a7ae2;border-radius:12px;padding:16px 20px;font-size:27px}
+.n{flex:0 0 auto;width:58px;height:58px;border-radius:50%;border:2.5px solid #2a7ae2;background:#e8f1fc;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.line{display:flex;align-items:center;gap:18px}
+.line>.grow{flex:1}
+.btn{border:2.5px solid #2a7ae2;background:#e8f1fc;border-radius:12px;padding:16px 22px;font-size:27px;font-weight:700;text-align:center}
+.btn.plain{border-color:#cfcabe;background:#fff;font-weight:500;color:#55534e}
+.radio{display:flex;gap:30px;font-size:27px;align-items:center}
+.radio i{display:inline-block;width:26px;height:26px;border-radius:50%;border:2.5px solid #bdb8ab;vertical-align:-4px;margin-right:10px}
+.radio .on i{border-color:#2a7ae2;box-shadow:inset 0 0 0 5px #fff;background:#2a7ae2}
+.tog{display:inline-block;width:62px;height:34px;border-radius:999px;background:#e8f1fc;border:2.5px solid #2a7ae2;position:relative;vertical-align:-8px;margin-right:14px}
+.tog:after{content:"";position:absolute;right:5px;top:4px;width:22px;height:22px;border-radius:50%;background:#2a7ae2}
+.card{border:2.5px solid #cfcabe;border-radius:16px;padding:22px 24px}
+.chip{border:2.5px solid #2a7ae2;background:#e8f1fc;border-radius:999px;padding:12px 24px;font-size:26px;font-weight:700;display:inline-block}
+.chip.plain{border-color:#cfcabe;background:#fff;font-weight:500;color:#55534e}
+.prompt{border:2.5px solid #cfcabe;border-radius:16px;padding:22px 24px;font-size:26px;line-height:1.4}
+.prompt small{display:block;color:#6e6b64;font-size:22px;margin-top:8px}
+.diamond{width:250px;height:150px;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:600}
+.diamond:before{content:"";position:absolute;inset:0;border:2.5px solid #bdb8ab;transform:rotate(0);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#bdb8ab}
+.diamond:after{content:"";position:absolute;inset:3px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#fff}
+.diamond em{position:relative;z-index:1;font-style:normal}
+.yn{font-size:22px;color:#6e6b64;font-weight:600}
+</style></head><body>
+
+<div class="d" id="claude-code-github-vercel-flow-mobile">
+<h2>Claude builds it, GitHub stores it, Vercel publishes it</h2>
+<div class="box"><b>You</b><span>describe the change in plain English</span></div>
+<div class="arrow"></div>
+<div class="box"><b>Claude Code</b><span>writes the files on a new branch</span></div>
+<div class="arrow"></div>
+<div class="box"><b>GitHub</b><span>keeps every version and pull requests</span></div>
+<div class="arrow"></div><div class="lbl">every change</div><div class="arrow" style="height:30px"></div>
+<div class="box"><b>Vercel</b><span>builds your site from GitHub</span></div>
+<div class="arrow"></div>
+<div class="row"><div class="box"><b>Preview link</b><span>for every branch</span></div><div class="box hl"><b>Live website</b><span>after you merge</span></div></div>
+</div>
+
+<div class="d" id="github-new-repository-steps-mobile">
+<h2>Four things to set on the new repository page</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">github.com/new</div></div><div class="in">
+<div class="ttl">Create a new repository</div>
+<div class="fl" style="margin-top:0">Repository name</div>
+<div class="line"><div class="inp grow">my-site</div><div class="n">1.2</div></div>
+<div class="fl">Visibility</div>
+<div class="line"><div class="radio grow"><span><i></i>Public</span><span class="on"><i></i><b>Private</b></span></div><div class="n">1.3</div></div>
+<div class="line" style="margin-top:28px"><div class="grow" style="font-size:27px"><span class="tog"></span>Add a README file</div><div class="n">1.4</div></div>
+<div class="line" style="margin-top:30px"><div class="btn grow">Create repository</div><div class="n">1.5</div></div>
+</div></div></div>
+
+<div class="d" id="claude-code-new-task-steps-mobile">
+<h2>Pick the repository and mode, describe your site, then create the PR</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">claude.ai/code</div></div><div class="in">
+<div class="prompt">Build a simple one-page website for Bright Smile Dental.<small>Use plain HTML and CSS only, with no frameworks and no build step.</small></div>
+<div class="line" style="margin-top:26px"><span class="chip">my-site ▾</span><div class="n">3.1</div><span class="chip plain">main ▾</span></div>
+<div class="line" style="margin-top:18px"><span class="chip">Accept edits ▾</span><div class="n">3.2</div></div>
+<div class="card" style="margin-top:28px"><div style="font-size:27px;font-weight:700">Changes</div><div style="font-size:23px;color:#55534e;margin:4px 0 18px">lines added and removed</div>
+<div class="line"><div class="btn grow">Create PR</div><div class="n">4.1</div></div></div>
+</div></div></div>
+
+<div class="d" id="vercel-import-project-steps-mobile">
+<h2>Click Import next to your repository</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">vercel.com/new</div></div><div class="in">
+<div class="ttl">Import Git Repository</div>
+<div class="card" style="padding:0">
+<div class="line" style="padding:22px 24px;border-bottom:2px solid #e6e2d8"><b class="grow" style="font-size:27px">my-site</b><div class="btn" style="padding:12px 26px">Import</div><div class="n">5.4</div></div>
+<div class="line" style="padding:22px 24px"><span class="grow" style="font-size:26px;color:#55534e">another-project</span><div class="btn plain" style="padding:12px 26px">Import</div><div style="width:58px"></div></div>
+</div></div></div></div>
+
+<div class="d" id="claude-code-change-loop-mobile">
+<h2>Nothing goes live until you merge</h2>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960" style="display:block">
+<style>.b{font:700 30px Inter;fill:#1d1d1f;text-anchor:middle} .s{font:400 24px Inter;fill:#55534e;text-anchor:middle} .m{font:500 23px Inter;fill:#6e6b64;text-anchor:middle} .l{stroke:#bdb8ab;stroke-width:2.5;fill:none}</style>
+<rect x="40" y="10" width="440" height="80" rx="18" fill="#fff" stroke="#cfcabe" stroke-width="2.5"/><text x="260.0" y="61.0" class="b">Ask Claude</text>
+<line x1="260" y1="90" x2="260" y2="118" class="l"/><path d="M250 116 L270 116 L260 130 Z" fill="#bdb8ab"/><text x="260" y="158" class="m">Create PR</text><line x1="260" y1="170" x2="260" y2="194" class="l"/><path d="M250 192 L270 192 L260 206 Z" fill="#bdb8ab"/>
+<rect x="40" y="206" width="440" height="80" rx="18" fill="#fff" stroke="#cfcabe" stroke-width="2.5"/><text x="260.0" y="257.0" class="b">Open the preview</text>
+<line x1="260" y1="286" x2="260" y2="318" class="l"/><path d="M250 316 L270 316 L260 330 Z" fill="#bdb8ab"/>
+<path d="M260 330 L430 410 L260 490 L90 410 Z" fill="#fff" stroke="#bdb8ab" stroke-width="2.5"/>
+<text x="260" y="421" class="b" style="font-weight:600">Looks right?</text>
+<line x1="430" y1="410" x2="508" y2="410" class="l"/><path d="M506 400 L506 420 L520 410 Z" fill="#bdb8ab"/><text x="470" y="396" class="m">no</text>
+<rect x="520" y="350" width="190" height="120" rx="18" fill="#fff" stroke="#cfcabe" stroke-width="2.5"/><text x="615.0" y="404.0" class="b">Tell Claude</text><text x="615.0" y="436.0" class="s">the fix</text>
+<path d="M615 350 L615 246 L494 246" class="l"/><path d="M496 236 L496 256 L482 246 Z" fill="#bdb8ab"/>
+<text x="628" y="290" class="m" style="text-anchor:start">new</text><text x="628" y="318" class="m" style="text-anchor:start">preview</text>
+<line x1="260" y1="490" x2="260" y2="524" class="l"/><path d="M250 522 L270 522 L260 536 Z" fill="#bdb8ab"/><text x="260" y="566" class="m">yes</text><line x1="260" y1="578" x2="260" y2="604" class="l"/><path d="M250 602 L270 602 L260 616 Z" fill="#bdb8ab"/>
+<rect x="40" y="616" width="440" height="80" rx="18" fill="#fff" stroke="#cfcabe" stroke-width="2.5"/><text x="260.0" y="667.0" class="b">Merge the PR</text>
+<line x1="260" y1="696" x2="260" y2="724" class="l"/><path d="M250 722 L270 722 L260 736 Z" fill="#bdb8ab"/><text x="260" y="764" class="m">Vercel publishes</text><line x1="260" y1="776" x2="260" y2="800" class="l"/><path d="M250 798 L270 798 L260 812 Z" fill="#bdb8ab"/>
+<rect x="40" y="812" width="440" height="80" rx="18" fill="#e8f1fc" stroke="#2a7ae2" stroke-width="2.5"/><text x="260.0" y="863.0" class="b">Live site updates</text>
+</svg>
+</div>
+
+<div class="d" id="github-pull-request-preview-steps-mobile">
+<h2>Check the preview link, then merge</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">github.com/you/my-site/pull/2</div></div><div class="in">
+<div class="ttl">Change the headline</div>
+<div class="card" style="padding:0"><div style="padding:18px 24px;border-bottom:2px solid #e6e2d8;font-size:25px"><b>Vercel bot</b> <span style="color:#6e6b64">commented</span></div>
+<div style="padding:20px 24px 24px"><div style="font-size:26px;margin-bottom:16px">Your preview is ready</div><div class="line"><div class="btn grow">Visit Preview</div><div class="n">6.3</div></div></div></div>
+<div class="card" style="margin-top:22px"><div style="font-size:23px;color:#55534e;margin-bottom:14px">Ready to merge</div><div class="line"><div class="btn grow">Merge pull request</div><div class="n">6.5</div></div></div>
+</div></div></div>
+</body></html>
