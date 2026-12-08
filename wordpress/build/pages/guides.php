@@ -25,7 +25,7 @@ $guides = array(
 		'date'    => 'December 8, 2026',
 		'checked' => 'Dec 8, 2026',
 		'thumb'   => 'banner-claude-code-github-vercel',
-		'banner'  => 'banner-claude-code-github-vercel',
+		'banner'  => 'hero-claude-code-website', /* 2400x1050; keep the focus in the right half (x 1200-2400). */
 		'banner_alt' => 'How a Claude Code website goes live in three steps: ask Claude Code to build a one-page website, merge the pull request on GitHub once the Vercel preview is ready, and the site goes live at my-site.vercel.app',
 		/* Diagram images (wordpress/assets/guides): name => caption, alt. Each has a portrait <name>-mobile version
 		   with larger text, shown on phones instead of the wide diagram. */
@@ -313,24 +313,29 @@ foreach ( $guides as $g ) {
 
 	$tool_list = implode( ', ', $g['tools'] );
 	$nodes = array(
-		/* First fold: text and banner side by side on desktop (banner under the summary on phones), spec sheet below. */
-		vv_f( 'Guide Hero', array( 'gd-hero' ), array( vv_f( 'Guide Hero Inner', array( 'wrap' ), array(
-			vv_f( 'Guide Hero Split', array( 'gd-hero-split' ), array(
-				vv_f( 'Guide Hero Text', array( 'gd-hero-text' ), array(
-					vv_f( 'Guide Kicker', array( 'gd-kicker' ), array(
-						vv_p( 'Guide Kicker Number', 'Guide ' . $g['num'], array( 'gd-tag-solid' ), 'span' ),
-						vv_p( 'Guide Kicker Track', $e( $g['track'] ), array( 'gd-tag' ), 'span' ),
-						vv_p( 'Guide Kicker Level', $e( $g['level'] ), array( 'gd-tag' ), 'span' ),
-					) ),
-					vv_n( 'e-heading', 'Guide Title', array( 'gd-title' ), array( 'tag' => 'h1', 'title' => $e( $g['t'] ) ) ),
-					vv_p( 'Guide Dek', $e( $g['dek'] ), array( 'gd-dek' ) ),
-					vv_f( 'Guide Byline', array( 'gd-byline' ), array(
-						vv_img( 'Guide Byline Photo', 8, 'Vineet Vijay', array( 'avatar-sm' ) ),
-						vv_p( 'Guide Byline Text', 'By Vineet Vijay · Published ' . $g['date'], array( 'gd-byline-text' ), 'span' ),
+		/* First fold: the banner fills the hero behind the headline (text on the left, the image's focus area on
+		   the right); on tablets and phones it becomes a band above the text. Spec sheet below. */
+		vv_f( 'Guide Hero', array( 'gd-hero' ), array(
+			vv_f( 'Guide Hero Stage', array( 'gd-hero-stage' ), array(
+				vv_img( 'Guide Banner', (int) $vv_guide_images[ $g['banner'] ], $g['banner_alt'], array( 'gd-hero-bg' ) ),
+				vv_f( 'Guide Hero Shade', array( 'gd-hero-shade' ) ),
+				vv_f( 'Guide Hero Over', array( 'wrap', 'gd-hero-over' ), array(
+					vv_f( 'Guide Hero Text', array( 'gd-hero-text' ), array(
+						vv_f( 'Guide Kicker', array( 'gd-kicker' ), array(
+							vv_p( 'Guide Kicker Number', 'Guide ' . $g['num'], array( 'gd-tag-solid' ), 'span' ),
+							vv_p( 'Guide Kicker Track', $e( $g['track'] ), array( 'gd-tag' ), 'span' ),
+							vv_p( 'Guide Kicker Level', $e( $g['level'] ), array( 'gd-tag' ), 'span' ),
+						) ),
+						vv_n( 'e-heading', 'Guide Title', array( 'gd-title' ), array( 'tag' => 'h1', 'title' => $e( $g['t'] ) ) ),
+						vv_p( 'Guide Dek', $e( $g['dek'] ), array( 'gd-dek' ) ),
+						vv_f( 'Guide Byline', array( 'gd-byline' ), array(
+							vv_img( 'Guide Byline Photo', 8, 'Vineet Vijay', array( 'avatar-sm' ) ),
+							vv_p( 'Guide Byline Text', 'By Vineet Vijay · Published ' . $g['date'], array( 'gd-byline-text' ), 'span' ),
+						) ),
 					) ),
 				) ),
-				vv_img( 'Guide Banner', (int) $vv_guide_images[ $g['banner'] ], $g['banner_alt'], array( 'gd-banner' ) ),
 			) ),
+			vv_f( 'Guide Hero Inner', array( 'wrap' ), array(
 			vv_g( 'Guide Spec', array( 'gd-spec' ), array(
 				$spec_cell( 'Guide Spec Time', 'Time', $g['time'] ),
 				$spec_cell( 'Guide Spec Steps', 'Steps', $g['parts'] . ' parts · ' . $g['steps'] . ' steps' ),

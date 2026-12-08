@@ -7,7 +7,13 @@
  */
 $vv_guide_classes = array(
 	/* ---------- Shared: dark hero ---------- */
-	'gd-hero'        => 'position: relative; display: flex; flex-direction: column; padding: 48px 0px 56px 0px; background-color: var(--color-surface-black); @media(--mobile){ padding: 24px 0px 40px 0px; }',
+	'gd-hero'        => 'position: relative; display: flex; flex-direction: column; padding: 0px 0px 56px 0px; background-color: var(--color-surface-black); @media(--mobile){ padding: 0px 0px 40px 0px; }',
+	/* Background-image stage of the guide hero. Layout lives in mu-plugins/vv-guides.php (vv_guides_hero_css): */
+	/* absolute positioning, object-position and gradients are written there so they render in the first paint. */
+	'gd-hero-stage'  => 'position: relative; display: flex; flex-direction: column; justify-content: center; padding: 0px;',
+	'gd-hero-bg'     => 'display: block; width: 100%;',
+	'gd-hero-shade'  => 'display: block;',
+	'gd-hero-over'   => 'position: relative;',
 	'gd-back'        => 'font-family: var(--font-text); font-size: 13px; color: var(--color-body-muted); letter-spacing: -0.01em; line-height: 1.3; margin: 0px 0px 40px 0px; align-self: flex-start; &:hover { color: var(--color-on-dark); } @media(--mobile){ margin: 0px 0px 24px 0px; }',
 	'gd-kicker'      => 'display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0px; margin: 0px 0px 24px 0px; @media(--mobile){ margin: 0px 0px 14px 0px; }',
 	'gd-tag'         => 'width: auto; font-family: var(--font-text); font-size: 11px; color: var(--color-on-dark); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; padding: 6px 12px 6px 12px; border-width: 1px; border-style: solid; border-color: var(--color-on-dark-border); border-radius: 999px;',
@@ -17,7 +23,7 @@ $vv_guide_classes = array(
 	'gd-title'       => 'max-width: 760px; font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 3.7vw, 60px); color: var(--color-on-dark); letter-spacing: -0.03em; line-height: 1.02; margin: 0px; @media(--mobile){ font-size: clamp(28px, 8vw, 38px); line-height: 1.06; }',
 	'gd-dek'         => 'max-width: 620px; font-family: var(--font-display); font-weight: 300; font-size: clamp(18px, 1.5vw, 22px); color: var(--color-body-muted); letter-spacing: -0.01em; line-height: 1.45; margin: 22px 0px 0px 0px; @media(--mobile){ font-size: 17px; margin: 14px 0px 0px 0px; }',
 	/* Spec sheet: label / value cells divided by hairlines. */
-	'gd-spec'        => 'display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto; padding: 0px; margin: 48px 0px 0px 0px; border-width: 1px 0px 1px 0px; border-style: solid; border-color: var(--color-on-dark-border); @media(--tablet){ grid-template-columns: repeat(3, 1fr); } @media(--mobile){ grid-template-columns: repeat(2, 1fr); margin: 28px 0px 0px 0px; }',
+	'gd-spec'        => 'display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto; padding: 0px; margin: 0px 0px 0px 0px; border-width: 1px 0px 1px 0px; border-style: solid; border-color: var(--color-on-dark-border); @media(--tablet){ grid-template-columns: repeat(3, 1fr); } @media(--mobile){ grid-template-columns: repeat(2, 1fr); margin: 28px 0px 0px 0px; }',
 	'gd-spec-4'      => 'display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto; padding: 0px; margin: 64px 0px 0px 0px; border-width: 1px 0px 1px 0px; border-style: solid; border-color: var(--color-on-dark-border); @media(--tablet){ grid-template-columns: repeat(2, 1fr); } @media(--mobile){ grid-template-columns: 1fr; margin: 40px 0px 0px 0px; }',
 	'gd-spec-cell'   => 'display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 20px 0px; min-width: 0px; @media(--mobile){ gap: 4px; padding: 10px 12px 10px 0px; }',
 	'gd-spec-k'      => 'font-family: var(--font-text); font-size: 11px; color: var(--color-body-muted); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2;',

@@ -3,9 +3,9 @@
  * Plugin Name: VV Guides
  * Description: Front-end extras for the guide pages (/guides/<slug>/, pages with the vv_guide meta):
  *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
- *              being read, a fast first fold (the hero banner is preloaded and never lazy-loaded), and 301
+ *              being read, a hero with the banner as its background (preloaded, never lazy-loaded), and 301
  *              redirects for guides whose address changed.
- * Version:     1.2.0
+ * Version:     1.3.0
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -41,13 +41,45 @@ add_action( 'wp_head', function () {
 	}
 	$set = wp_get_attachment_image_srcset( $id, 'full' );
 	echo '<link rel="preload" as="image" href="' . esc_url( $src ) . '"'
-		. ( $set ? ' imagesrcset="' . esc_attr( $set ) . '" imagesizes="(max-width: 1024px) 100vw, 50vw"' : '' )
+		. ( $set ? ' imagesrcset="' . esc_attr( $set ) . '" imagesizes="100vw"' : '' )
 		. ' fetchpriority="high">' . "\n";
 }, 2 );
 
+/* Hero with the banner as its background, printed in <head> so the first paint is already laid out.
+   Desktop: the image covers the whole stage, anchored right; the headline column takes at most 46% of the
+   content width (620px max) on the left, over a black-to-clear fade. So a background image needs its focus
+   in the right half: 2400x1050 with the left 1200px kept plain.
+   Tablet and phone (1024px and below): the image is a band above the text (2:1 on tablets, 16:10 on phones,
+   still anchored right, so x 300/720-2400 shows), fading into black where the headline starts. */
+add_action( 'wp_head', function () {
+	if ( ! vv_guides_is_guide() ) {
+		return;
+	}
+	?>
+<style id="vv-guides-hero">
+.elementor .gd-hero .gd-hero-stage{min-height:clamp(560px,46vw,720px);padding:56px 0 72px;overflow:hidden;background:#000}
+.elementor .gd-hero .gd-hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:right center;border-radius:0;z-index:0}
+.elementor .gd-hero .gd-hero-shade{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 30%,rgba(0,0,0,.5) 47%,rgba(0,0,0,0) 60%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 18%)}
+.elementor .gd-hero .gd-hero-over{position:relative;z-index:2;width:100%}
+.elementor .gd-hero .gd-hero-text{width:min(620px,46%)}
+@media (max-width:1024px){
+.elementor .gd-hero .gd-hero-stage{display:block;min-height:0;padding:0 0 8px}
+.elementor .gd-hero .gd-hero-bg{position:relative;height:auto;aspect-ratio:2/1}
+.elementor .gd-hero .gd-hero-shade{bottom:auto;width:100%;aspect-ratio:2/1;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 45%)}
+.elementor .gd-hero .gd-hero-over{margin-top:-64px}
+.elementor .gd-hero .gd-hero-text{width:100%}
+}
+@media (max-width:767px){
+.elementor .gd-hero .gd-hero-bg,.elementor .gd-hero .gd-hero-shade{aspect-ratio:16/10}
+.elementor .gd-hero .gd-hero-over{margin-top:-40px}
+}
+</style>
+	<?php
+}, 3 );
+
 /* The banner is in the first fold: never lazy-load it. Runs after every other filter. */
 add_filter( 'wp_content_img_tag', function ( $img ) {
-	if ( ! preg_match( '/class="[^"]*\bgd-banner\b/', $img ) ) {
+	if ( ! preg_match( '/class="[^"]*\b(?:gd-banner|gd-hero-bg)\b/', $img ) ) {
 		return $img;
 	}
 	/* Runs last: drop whatever loading/fetchpriority other filters set, then set each exactly once. */

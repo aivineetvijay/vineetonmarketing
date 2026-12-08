@@ -1,12 +1,12 @@
 <?php
 /**
- * Server-side: adds one image to the media library. Resizes to at most 1600px on the longest edge (GD), saves
+ * Server-side: adds one image to the media library. Resizes to at most $vv_max px (default 1600) on the longest edge (GD), saves
  * WebP as $vv_name.webp, sets alt text, title and description, generates srcset sizes. Re-running replaces the
  * attachment with the same name. Expects $vv_src (bytes), $vv_name, $vv_alt, $vv_title, $vv_desc.
  */
 $src = imagecreatefromstring( $vv_src );
 if ( ! $src ) { return array( 'error' => 'unreadable source' ); }
-$sw = imagesx( $src ); $sh = imagesy( $src ); $k = min( 1, 1600 / max( $sw, $sh ) );
+$sw = imagesx( $src ); $sh = imagesy( $src ); $k = min( 1, ( isset( $vv_max ) ? (int) $vv_max : 1600 ) / max( $sw, $sh ) );
 $w = (int) round( $sw * $k ); $h = (int) round( $sh * $k );
 $out = imagecreatetruecolor( $w, $h );
 imagecopyresampled( $out, $src, 0, 0, 0, 0, $w, $h, $sw, $sh );
