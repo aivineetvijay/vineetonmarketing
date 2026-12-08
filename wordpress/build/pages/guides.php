@@ -18,6 +18,7 @@ $guides = array(
 		'dek'     => 'Claude Code builds your website, GitHub stores it, and Vercel puts it online. Set it up once in about 45 minutes, entirely in your browser, then every change goes live in a few clicks.',
 		'outcome' => 'A live website on a .vercel.app address, and a safe ask → preview → merge loop for every change after that.',
 		'track'   => 'AI tools',
+		'topics'  => array( 'website', 'claude' ), /* hub topic cards; the first one labels the card */
 		'level'   => 'Beginner',
 		'time'    => '45 min',
 		'tools'   => array( 'Claude Code', 'GitHub', 'Vercel' ),
@@ -89,35 +90,53 @@ $closing = function ( $p ) {
 };
 
 /* ---------- Hub ---------- */
-$cards = array();
-foreach ( $guides as $g ) {
-	$l = 'Guide ' . $g['num'];
-	$cards[] = vv_link( "$l Card", array( 'gd-card' ), $g['url'], array(
-		vv_p( "$l Number", $g['num'], array( 'gd-card-num' ), 'span' ),
-		vv_f( "$l Body", array( 'gd-card-body' ), array(
-			vv_p( "$l Track", $e( $g['track'] ) . ' · ' . $e( $g['level'] ), array( 'eyebrow-accent' ), 'span' ),
-			vv_h( "$l Title", $e( $g['card_t'] ), array( 'gd-card-title' ), 'h2' ),
-			vv_p( "$l Outcome", '<strong>You finish with:</strong> ' . $e( $g['outcome'] ), array( 'gd-card-text' ) ),
-			$chips( $l, $g['tools'] ),
-		) ),
-		vv_f( "$l Spec", array( 'gd-card-spec' ), array(
-			vv_f( "$l Spec List", array( 'gd-kv-list' ), array(
-				vv_f( "$l Spec Time", array( 'gd-kv' ), array( vv_p( "$l Spec Time Label", 'Time', array( 'gd-kv-k' ), 'span' ), vv_p( "$l Spec Time Value", $g['time'], array( 'gd-kv-v' ), 'span' ) ) ),
-				vv_f( "$l Spec Steps", array( 'gd-kv' ), array( vv_p( "$l Spec Steps Label", 'Steps', array( 'gd-kv-k' ), 'span' ), vv_p( "$l Spec Steps Value", $g['parts'] . ' parts · ' . $g['steps'] . ' steps', array( 'gd-kv-v' ), 'span' ) ) ),
-				vv_f( "$l Spec Checked", array( 'gd-kv' ), array( vv_p( "$l Spec Checked Label", 'Last checked', array( 'gd-kv-k' ), 'span' ), vv_p( "$l Spec Checked Value", $g['checked'], array( 'gd-kv-v' ), 'span' ) ) ),
-			) ),
-			vv_p( "$l Go", 'Start the guide →', array( 'gd-go' ), 'span' ),
-		) ),
+/* Library: topic cards (native v4 tabs, "All guides" first) select a topic; each panel is a three-across grid of
+   guide cards with the guide's 16:10 thumbnail on top, ending with a "next guide" request card. */
+$topics = array( 'website' => 'Website', 'paid' => 'Paid', 'seo' => 'SEO', 'claude' => 'Claude' );
+$count  = function ( $n ) { return 0 === $n ? 'Coming soon' : ( 1 === $n ? '1 guide' : "$n guides" ); };
+$card = function ( $p, $g ) use ( $topics, $e, $vv_guide_images ) {
+	$body = array();
+	if ( ! empty( $vv_guide_images[ $g['thumb'] ] ) ) {
+		$body[] = vv_n( 'e-image', "$p Banner", array( 'gh-card-img' ), array( 'image' => array( 'src' => array( 'id' => (int) $vv_guide_images[ $g['thumb'] ] ), 'size' => 'large' ) ) );
+	}
+	$body[] = vv_f( "$p Body", array( 'gh-card-body' ), array(
+		vv_p( "$p Track", $e( $topics[ $g['topics'][0] ] ) . ' · ' . $e( $g['level'] ), array( 'eyebrow-accent' ), 'span' ),
+		vv_h( "$p Title", $e( $g['card_t'] ), array( 'gh-card-title' ), 'h2' ),
+		vv_p( "$p Meta", $g['time'] . ' · ' . $g['steps'] . ' steps', array( 'gh-card-meta' ) ),
+		vv_p( "$p Go", 'Start the guide →', array( 'gh-card-go' ), 'span' ),
 	) );
+	return vv_link( "$p Card", array( 'gh-card' ), $g['url'], $body );
+};
+$soon = function ( $p, $topic, $empty ) {
+	$text = $empty
+		? "No $topic guide yet. Tell me the setup you keep putting off and it could be the first."
+		: 'Websites, paid ads, SEO, Claude: tell me what you keep putting off.';
+	return vv_link( "$p Request", array( 'gh-card-soon' ), vv_url( '/contact/' ), array(
+		vv_p( "$p Request Track", 'Next up', array( 'eyebrow-accent' ), 'span' ),
+		vv_h( "$p Request Title", 'Your setup could be the next guide.', array( 'gh-soon-title' ), 'h3' ),
+		vv_p( "$p Request Text", $text, array( 'gh-soon-text' ) ),
+		vv_p( "$p Request Go", 'Request a guide →', array( 'gd-go' ), 'span' ),
+	) );
+};
+$panels = array( 'All guides' => array( null, $guides ) );
+foreach ( $topics as $key => $name ) {
+	$panels[ $name ] = array( $name, array_values( array_filter( $guides, function ( $g ) use ( $key ) { return in_array( $key, $g['topics'], true ); } ) ) );
 }
-$cards[] = vv_link( 'Guide Request Card', array( 'gd-card-soon' ), vv_url( '/contact/' ), array(
-	vv_p( 'Guide Request Number', sprintf( '%02d', count( $guides ) + 1 ), array( 'gd-card-num-soon' ), 'span' ),
-	vv_f( 'Guide Request Body', array( 'gd-card-body' ), array(
-		vv_p( 'Guide Request Track', 'Next up', array( 'gd-kv-k' ), 'span' ),
-		vv_h( 'Guide Request Title', 'Your setup could be the next guide.', array( 'gd-card-title' ), 'h2' ),
-		vv_p( 'Guide Request Text', 'Analytics, ads platforms, AI tools: tell me what you keep putting off.', array( 'gd-card-text' ) ),
-	) ),
-	vv_f( 'Guide Request Spec', array( 'gd-card-spec' ), array( vv_p( 'Guide Request Go', 'Request a guide →', array( 'gd-go' ), 'span' ) ) ),
+$topic_tabs = array(); $topic_panels = array(); $i = 0;
+foreach ( $panels as $label => $panel ) {
+	$i++;
+	list( $topic, $list ) = $panel;
+	$topic_tabs[] = vv_n( 'e-tab', "Topic $i", array( 'gh-topic' ), array(), array(
+		vv_p( "Topic $i Label", '<strong>' . $e( $label ) . '</strong><br>' . $count( count( $list ) ), array( 'gh-topic-label' ), 'span' ),
+	) );
+	$tiles = array(); $j = 0;
+	foreach ( $list as $g ) { $j++; $tiles[] = $card( "Topic $i Guide $j", $g ); }
+	$tiles[] = $soon( "Topic $i", $topic, ! $list );
+	$topic_panels[] = vv_n( 'e-tab-content', "Topic $i Panel", array( 'tab-panel' ), array(), array( vv_g( "Topic $i Grid", array( 'gh-grid' ), $tiles ) ) );
+}
+$library_tabs = vv_n( 'e-tabs', 'Library Tabs', array( 'gh-tabs' ), array( 'default-active-tab' => 0 ), array(
+	vv_n( 'e-tabs-menu', 'Library Topics', array( 'gh-topics' ), array(), $topic_tabs ),
+	vv_n( 'e-tabs-content-area', 'Library Panels', array( 'tab-panels' ), array(), $topic_panels ),
 ) );
 
 $rules = array(
@@ -156,8 +175,8 @@ $hub_nodes = array(
 		), vv_ix( 'load', 'fade', 300 ) ),
 	) ) ), array( 'tag' => 'section' ) ),
 	vv_f( 'Library', array( 'section', 'bg-parchment' ), array( vv_f( 'Library Inner', array( 'wrap' ), array(
-		vv_sec_head( 'Library', '01', 'The library', 'Newest first' ),
-		vv_f( 'Library List', array( 'gd-list' ), $cards ),
+		vv_sec_head( 'Library', '01', 'The library', 'Pick a topic · newest first' ),
+		$library_tabs,
 	) ) ), array( 'tag' => 'section' ), null, 'library' ),
 	vv_f( 'Method', array( 'section', 'bg-canvas' ), array( vv_f( 'Method Inner', array( 'wrap' ), array(
 		vv_sec_head( 'Method', '02', 'How every guide works', 'Same structure, every time' ),
