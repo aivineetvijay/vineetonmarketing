@@ -3,9 +3,9 @@
  * Plugin Name: VV Guides
  * Description: Front-end extras for the guide pages (/guides/<slug>/, pages with the vv_guide meta):
  *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
- *              being read, a hero with the banner as its background (preloaded, never lazy-loaded), and 301
+ *              being read, a hero with the banner as its background on guides and the hub (preloaded, never lazy-loaded), and 301
  *              redirects for guides whose address changed.
- * Version:     1.3.1
+ * Version:     1.4.0
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -29,9 +29,14 @@ function vv_guides_is_guide() {
 	return is_page() && get_post_meta( get_queried_object_id(), 'vv_guide', true );
 }
 
+/* Pages with a background-image hero: every guide, and the Guides hub. */
+function vv_guides_has_hero() {
+	return is_page() && ( vv_guides_is_guide() || get_post_meta( get_queried_object_id(), 'vv_guides_hub', true ) );
+}
+
 /* Banner: preload it (with its srcset) so the first fold paints with the image. */
 add_action( 'wp_head', function () {
-	if ( ! vv_guides_is_guide() ) {
+	if ( ! vv_guides_has_hero() ) {
 		return;
 	}
 	$id  = (int) get_post_meta( get_queried_object_id(), 'vv_guide_banner', true );
@@ -52,7 +57,7 @@ add_action( 'wp_head', function () {
    Tablet and phone (1024px and below): the image is a band above the text (2:1 on tablets, 16:10 on phones,
    still anchored right, so x 300/720-2400 shows), fading into black where the headline starts. */
 add_action( 'wp_head', function () {
-	if ( ! vv_guides_is_guide() ) {
+	if ( ! vv_guides_has_hero() ) {
 		return;
 	}
 	?>
@@ -62,12 +67,13 @@ add_action( 'wp_head', function () {
 .elementor .gd-hero .gd-hero-shade{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 30%,rgba(0,0,0,.5) 47%,rgba(0,0,0,0) 60%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 18%)}
 .elementor .gd-hero .gd-hero-over{position:relative;z-index:2;width:100%}
 .elementor .gd-hero .gd-hero-text{width:min(620px,46%)}
+.elementor .gd-hero .gd-hub-text{width:min(760px,52%)}
 @media (max-width:1024px){
 .elementor .gd-hero .gd-hero-stage{display:block;min-height:0;padding:0 0 36px}
 .elementor .gd-hero .gd-hero-bg{position:relative;height:auto;aspect-ratio:2/1}
 .elementor .gd-hero .gd-hero-shade{bottom:auto;width:100%;aspect-ratio:2/1;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 45%)}
 .elementor .gd-hero .gd-hero-over{margin-top:-64px}
-.elementor .gd-hero .gd-hero-text{width:100%}
+.elementor .gd-hero .gd-hero-text,.elementor .gd-hero .gd-hub-text{width:100%}
 }
 @media (max-width:767px){
 .elementor .gd-hero .gd-hero-bg,.elementor .gd-hero .gd-hero-shade{aspect-ratio:16/10}

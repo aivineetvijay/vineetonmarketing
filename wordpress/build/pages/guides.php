@@ -46,6 +46,7 @@ $guides = array(
 $hub_id = vv_new( 'Guides', 'guides' );
 wp_update_post( array( 'ID' => $hub_id, 'post_status' => 'publish', 'post_title' => 'Guides' ) );
 update_post_meta( $hub_id, 'vv_guides_hub', 1 );
+if ( ! empty( $vv_guide_images['hub-hero-vineet'] ) ) { update_post_meta( $hub_id, 'vv_guide_banner', (int) $vv_guide_images['hub-hero-vineet'] ); }
 
 foreach ( $guides as $k => $g ) {
 	if ( empty( $vv_guide_bodies[ $g['slug'] ] ) ) { return array( 'error' => 'Missing guide body: ' . $g['slug'] ); }
@@ -157,12 +158,20 @@ foreach ( $rules as $r ) {
 }
 
 $hub_nodes = array(
-	vv_f( 'Hub Hero', array( 'gd-hero' ), array( vv_f( 'Hub Hero Inner', array( 'wrap' ), array(
-		vv_f( 'Hub Headline', array( 'hero-title' ), array(
-			vv_h( 'Hub Title', 'Do it once.', array( 'gd-hub-title' ), 'h1' ),
-			vv_p( 'Hub Title Aside', 'Do it right.', array( 'gd-hub-aside' ), 'span' ),
-		), array(), vv_ix( 'load', 'slide', 80 ) ),
-		vv_p( 'Hub Lead', 'Step-by-step setup guides for marketers: AI tools, analytics and ad platforms. Each one is tested end to end, written for beginners, and checked again when the tools change.', array( 'gd-dek' ), 'p' ),
+	/* Hub hero: Vineet's portrait as the background (right half), headline and lead on the left; spec row below. */
+	vv_f( 'Hub Hero', array( 'gd-hero' ), array(
+		vv_f( 'Hub Hero Stage', array( 'gd-hero-stage' ), array(
+			vv_img( 'Hub Hero Photo', (int) $vv_guide_images['hub-hero-vineet'], 'Vineet Vijay, digital marketing manager, in a grey blazer, black and white portrait', array( 'gd-hero-bg' ) ),
+			vv_f( 'Hub Hero Shade', array( 'gd-hero-shade' ) ),
+			vv_f( 'Hub Hero Over', array( 'wrap', 'gd-hero-over' ), array( vv_f( 'Hub Hero Text', array( 'gd-hub-text' ), array(
+				vv_f( 'Hub Headline', array( 'hero-title' ), array(
+					vv_h( 'Hub Title', 'Do it once.', array( 'gd-hub-title' ), 'h1' ),
+					vv_p( 'Hub Title Aside', 'Do it right.', array( 'gd-hub-aside' ), 'span' ),
+				), array(), vv_ix( 'load', 'slide', 80 ) ),
+				vv_p( 'Hub Lead', 'Step-by-step setup guides for marketers: AI tools, analytics and ad platforms. Each one is tested end to end, written for beginners, and checked again when the tools change.', array( 'gd-dek' ), 'p' ),
+			) ) ) ),
+		) ),
+		vv_f( 'Hub Hero Inner', array( 'wrap' ), array(
 		vv_g( 'Hub Spec', array( 'gd-spec-4' ), array(
 			$spec_cell( 'Hub Spec Format', 'Format', 'Numbered steps + checkpoints' ),
 			$spec_cell( 'Hub Spec Level', 'Written for', 'Beginners first' ),
