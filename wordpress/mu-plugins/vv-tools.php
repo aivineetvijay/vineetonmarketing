@@ -165,7 +165,7 @@ function vv_tools_render( $id, $c ) {
 			<div class="vvg-card">
 				<span class="vvg-eyebrow">About the author</span>
 				<h2>Built by Vineet Vijay.</h2>
-				<p>Digital marketing strategist based in the UAE, writing about AI in marketing, search, paid media and measurement.</p>
+				<p>Digital marketing manager based in Abu Dhabi, writing about AI in marketing, search, paid media and measurement.</p>
 				<div class="vvg-more-links">
 					<a href="<?php echo esc_url( home_url( $related[0] ) ); ?>"><?php $e( $related[1] ); ?><span aria-hidden="true"> ›</span></a>
 					<a href="<?php echo esc_url( home_url( '/writing/' ) ); ?>">Read the writing<span aria-hidden="true"> ›</span></a>

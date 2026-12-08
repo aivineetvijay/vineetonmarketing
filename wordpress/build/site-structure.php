@@ -7,7 +7,7 @@
  *  - Category archives are switched off: noindex and out of the sitemap (vv-redirects sends them to /writing/).
  *  - Header menu: AI in Marketing out, AI Tools in (after Writing).
  *  - Home "Read the POV" and Experience "AI in Marketing" buttons now point to /ai-tools/ as "Free AI tools".
- *  - Footer: "Privacy policy" link before "Built with restraint in Dubai." (also in build/theme/header-footer.php).
+ *  - Footer: "Privacy policy" link before "Built with restraint in Abu Dhabi." (also in build/theme/header-footer.php).
  *  - Contact: a short privacy note under the form.
  */
 $out = array();
@@ -79,7 +79,7 @@ foreach ( $buttons as $page => $title ) {
 
 /* 5. Footer privacy link (Astra footer HTML element 1). */
 $astra = get_option( 'astra-settings', array() );
-$astra['footer-html-1'] = '<a href="' . esc_url( home_url( '/privacy-policy/' ) ) . '">Privacy policy</a> · Built with restraint in Dubai.';
+$astra['footer-html-1'] = '<a href="' . esc_url( home_url( '/privacy-policy/' ) ) . '">Privacy policy</a> · Built with restraint in Abu Dhabi.';
 $astra['footer-html-1link-color']   = array( 'desktop' => 'rgba(255,255,255,0.8)', 'tablet' => 'rgba(255,255,255,0.8)', 'mobile' => 'rgba(255,255,255,0.8)' );
 $astra['footer-html-1link-h-color'] = array( 'desktop' => '#2997ff', 'tablet' => '#2997ff', 'mobile' => '#2997ff' );
 update_option( 'astra-settings', $astra );

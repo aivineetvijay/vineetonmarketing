@@ -2,7 +2,7 @@
 /**
  * Plugin Name: VV Schema
  * Description: Enriches the Rank Math JSON-LD graph with Vineet Vijay's author (Person) profile, merges the post author into the site Person, and sets ProfilePage / CollectionPage types.
- * Version:     1.4.0
+ * Version:     1.5.0
  *
  * Install: copy to wp-content/mu-plugins/vv-schema.php (must-use plugins load automatically).
  * Requires Rank Math SEO with the Schema (rich-snippet) module active.
@@ -16,7 +16,7 @@ add_filter( 'astra_schema_enabled', '__return_false' );
 /** Page IDs that describe the person (ProfilePage) and the essay index (CollectionPage). */
 const VV_SCHEMA_PROFILE_PAGES    = array( 101, 253 ); // Home, Experience.
 const VV_SCHEMA_COLLECTION_PAGES = array( 296 );      // Blog.
-const VV_SCHEMA_HEADSHOT_ID      = 1192; // Vineet Vijay headshot 2026 (was 8 until 4 Dec 2026)
+const VV_SCHEMA_HEADSHOT_ID      = 1192;
 const VV_SCHEMA_BLOG_PAGE        = 296;
 const VV_SCHEMA_LLMS_HUB         = 626;      // llms.txt Generator hub: also a free WebApplication.
 
@@ -42,10 +42,10 @@ function vv_schema_person_id() {
 }
 
 function vv_schema_person() {
-	$bio   = 'Dubai-based digital marketing specialist and strategist with ten years across healthcare, e-commerce, FMCG and luxury. Writes about AI in marketing, search, paid media and measurement.';
+	$bio   = 'Abu Dhabi-based digital marketing manager with ten years across healthcare, e-commerce, FMCG and luxury. Writes about AI in marketing, search, paid media and measurement.';
 	$place = array(
 		'@type'           => 'PostalAddress',
-		'addressLocality' => 'Dubai',
+		'addressLocality' => 'Abu Dhabi',
 		'addressCountry'  => 'AE',
 	);
 	$person = array(
@@ -53,13 +53,13 @@ function vv_schema_person() {
 		'@id'         => vv_schema_person_id(),
 		'name'        => 'Vineet Vijay',
 		'url'         => home_url( '/' ),
-		'jobTitle'    => 'Senior Digital Marketing Manager',
-		'worksFor'    => array( '@type' => 'Organization', 'name' => 'House of Comms', 'address' => $place ),
+		'jobTitle'    => 'Digital Marketing Manager',
+		'worksFor'    => array( '@type' => 'Organization', 'name' => 'Yas Clinic', 'address' => $place ),
 		'description' => $bio,
 		'address'     => $place,
 		'homeLocation' => array(
 			'@type'   => 'Place',
-			'name'    => 'Dubai, United Arab Emirates',
+			'name'    => 'Abu Dhabi, United Arab Emirates',
 			'address' => $place,
 		),
 		'alumniOf'    => array(
@@ -185,7 +185,7 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld ) {
 				'@id'      => vv_schema_person_id(),
 				'name'     => 'Vineet Vijay',
 				'url'      => home_url( '/' ),
-				'jobTitle' => 'Senior Digital Marketing Manager',
+				'jobTitle' => 'Digital Marketing Manager',
 				'sameAs'   => array( 'https://www.linkedin.com/in/vineetvijay', 'https://www.instagram.com/vineet_vijay/' ),
 			);
 			$data[ $k ]['author']     = $author;

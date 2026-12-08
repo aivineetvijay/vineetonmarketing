@@ -11,7 +11,9 @@ $posts = array(
 		't' => 'Stop defining your target audience by age and gender.',
 		'dek' => 'A target audience isn’t an age band. It’s a decision: who makes it, what triggers it, what they ask and where they ask it. Here’s how that played out for plastic surgery and diabetes care.',
 		'min' => 8, 'tone' => 'warm', 'fmt' => 'Framework', 'body_src' => 'target-audience',
-		/* No banner yet (Vineet will supply it): the card and post use the 'warm' tile until then. */
+		/* Banners (uploaded 8 Dec 2026; sources assets/essays/target-audience-banner-*.webp): 1208 = 1600x534 desktop, 1209 = 1586x992 mobile + featured. */
+		'banner' => array( 1208, 1209 ), 'thumb' => 1209,
+		'banner_alt' => 'Target audience illustrated: Vineet Vijay beside the words Target Audience, reach the right people with the right message, with icons for audience groups, targeting and results',
 		'related' => array( 'digital-marketing-for-doctors', 'run-social-media-ads', 'customer-match-ip-timestamp', 'snapchat-advertising-uae' ),
 		'promo' => array( 'url' => '/ai-tools/utm-builder/healthcare/', 'title' => 'Healthcare UTM Builder', 'text' => 'Tag every channel by service line, so you can see which audience actually booked.', 'cta' => 'Build a link →' ) ),
 	array( 'slug' => 'run-social-media-ads', 'y' => 'Nov ’26', 'date' => 'November 25, 2026', 'iso' => '2026-11-25 05:00:00', 'cat' => 'Paid Media',
@@ -525,8 +527,8 @@ foreach ( $posts as $k => $p ) {
 							vv_img( 'Author Card Photo', 1192, 'Vineet Vijay', array( 'avatar-lg' ) ),
 							vv_f( 'Author Card Text', array( 'stack' ), array(
 								vv_p( 'Author Card Name', 'Vineet Vijay', array( 'author-name' ) ),
-								vv_p( 'Author Card Role', 'Digital Marketing Strategist · UAE', array( 'author-role' ) ),
-								vv_p( 'Author Card Bio', 'Ten years across healthcare, e-commerce, FMCG, luxury and fintech. Currently at House of Comms. Previously at Reem Hospital, Wavemaker (WPP), and Interactive Avenues (IPG).', array( 'author-bio' ) ),
+								vv_p( 'Author Card Role', 'Digital Marketing Manager · Abu Dhabi', array( 'author-role' ) ),
+								vv_p( 'Author Card Bio', 'Ten years across healthcare, e-commerce, FMCG, luxury and fintech. Currently Digital Marketing Manager at Yas Clinic, Abu Dhabi. Previously at House of Comms, Reem Hospital, Wavemaker (WPP) and Interactive Avenues (IPG).', array( 'author-bio' ) ),
 							) ),
 						) ),
 					) ),
