@@ -2,7 +2,7 @@
 /**
  * Plugin Name: VV Schema
  * Description: Enriches the Rank Math JSON-LD graph with Vineet Vijay's author (Person) profile, merges the post author into the site Person, and sets ProfilePage / CollectionPage types.
- * Version:     1.6.0
+ * Version:     1.7.0
  *
  * Install: copy to wp-content/mu-plugins/vv-schema.php (must-use plugins load automatically).
  * Requires Rank Math SEO with the Schema (rich-snippet) module active.
@@ -190,6 +190,8 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld ) {
 			'isPartOf'         => array( '@id' => $gurl . '#webpage' ),
 			'mainEntityOfPage' => array( '@id' => $gurl . '#webpage' ),
 		);
+		$kw = get_post_meta( $gid, 'rank_math_focus_keyword', true );
+		if ( $kw ) { $data['TechArticle']['keywords'] = array_values( array_filter( array_map( 'trim', explode( ',', $kw ) ) ) ); }
 		$thumb = get_post_thumbnail_id( $gid );
 		if ( $thumb && ( $img = wp_get_attachment_image_src( $thumb, 'full' ) ) ) {
 			$data['TechArticle']['image'] = array( '@type' => 'ImageObject', 'url' => $img[0], 'width' => $img[1], 'height' => $img[2] );

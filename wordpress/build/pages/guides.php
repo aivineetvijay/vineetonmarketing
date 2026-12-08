@@ -13,9 +13,9 @@ $guides = array(
 	array(
 		'slug'    => 'deploy-website-claude-code-github-vercel',
 		'num'     => '01',
-		't'       => 'How to put your website online with Claude Code, GitHub and Vercel',
-		'card_t'  => 'Put your website online with Claude Code, GitHub and Vercel',
-		'dek'     => 'Claude writes your website, GitHub stores it, and Vercel puts it online. Set it up once in about 45 minutes, entirely in your browser, then every change goes live in a few clicks.',
+		't'       => 'How to build a Claude Code website and put it online with GitHub and Vercel',
+		'card_t'  => 'Build a Claude Code website and put it online with GitHub and Vercel',
+		'dek'     => 'Claude Code builds your website, GitHub stores it, and Vercel puts it online. Set it up once in about 45 minutes, entirely in your browser, then every change goes live in a few clicks.',
 		'outcome' => 'A live website on a .vercel.app address, and a safe ask → preview → merge loop for every change after that.',
 		'track'   => 'AI tools',
 		'level'   => 'Beginner',
@@ -26,7 +26,7 @@ $guides = array(
 		'checked' => 'Dec 8, 2026',
 		'thumb'   => 'banner-claude-code-github-vercel',
 		'banner'  => 'banner-claude-code-github-vercel',
-		'banner_alt' => 'Three steps illustrated: ask Claude Code to build a one-page website, merge the pull request on GitHub once the Vercel preview is ready, and the site goes live at my-site.vercel.app',
+		'banner_alt' => 'How a Claude Code website goes live in three steps: ask Claude Code to build a one-page website, merge the pull request on GitHub once the Vercel preview is ready, and the site goes live at my-site.vercel.app',
 		/* Diagram images (wordpress/assets/guides): name => caption, alt. Each has a portrait <name>-mobile version
 		   with larger text, shown on phones instead of the wide diagram. */
 		'figures' => array(
@@ -189,7 +189,7 @@ foreach ( $guides as $g ) {
 			vv_p( "$l Prompt Text", $e( $text ), array( 'gd-prompt-text' ) ),
 		) );
 	};
-	$body = array(); $rail = array(); $i = 0; $r = 0;
+	$body = array(); $rail = array(); $faq = array(); $i = 0; $r = 0;
 	foreach ( $g['body'] as $b ) {
 		$i++; $l = "Block $i";
 		switch ( $b[0] ) {
@@ -198,7 +198,7 @@ foreach ( $guides as $g ) {
 			case 'sub':   $body[] = vv_h( "$l Subheading", $e( $b[1] ), array( 'gd-sub' ), 'h3' ); break;
 			case 'figure': $body[] = $fig( $l, $b[1] ); break;
 			case 'part':
-				$label = '' !== $b[1] ? 'Part ' . $b[1] . ' of ' . $g['parts'] : ( in_array( $b[3], array( 'troubleshooting', 'check-its-working', 'level-up' ), true ) ? 'After setup' : 'Overview' );
+				$label = '' !== $b[1] ? 'Part ' . $b[1] . ' of ' . $g['parts'] : ( ( 'faq' === $b[3] ? 'FAQ' : ( in_array( $b[3], array( 'troubleshooting', 'check-its-working', 'level-up' ), true ) ? 'After setup' : 'Overview' ) ) );
 				$body[] = vv_f( "$l Part", array( 'gd-part' ), array(
 					vv_p( "$l Part Label", $label, array( 'gd-part-label' ), 'span' ),
 					vv_n( 'e-heading', "$l Part Title", array( 'gd-part-title' ), array( 'tag' => 'h2', 'title' => $e( $b[2] ) ), array(), null, $b[3] ),
@@ -277,6 +277,19 @@ foreach ( $guides as $g ) {
 				}
 				$body[] = vv_g( "$l Next", array( 'gd-next' ), $items );
 				break;
+			case 'faq':
+				/* Visible questions and answers; the same pairs go to post meta vv_faq for the FAQPage schema. */
+				$items = array(); $j = 0;
+				foreach ( $b[1] as $qa ) {
+					$j++;
+					$items[]  = vv_f( "$l Question $j", array( 'gd-faq-item' ), array(
+						vv_h( "$l Question $j Title", $e( $qa[0] ), array( 'gd-faq-q' ), 'h3' ),
+						vv_p( "$l Question $j Answer", $qa[1], array( 'gd-step-p' ) ),
+					) );
+					$faq[] = array( $qa[0], wp_strip_all_tags( $qa[1] ) );
+				}
+				$body[] = vv_f( "$l FAQ", array( 'gd-faq' ), $items );
+				break;
 		}
 	}
 	/* End of guide: done band + author. */
@@ -343,6 +356,7 @@ foreach ( $guides as $g ) {
 		) ) ), array( 'tag' => 'section' ) ),
 		$closing( 'Guide' ),
 	);
+	if ( $faq ) { update_post_meta( $g['id'], 'vv_faq', $faq ); } else { delete_post_meta( $g['id'], 'vv_faq' ); }
 	$out[ $g['slug'] ] = array( 'id' => $g['id'], 'steps' => $g['steps'], 'result' => vv_build( $g['id'], $nodes, 'document', 'replace_children' ) );
 }
 return $out;

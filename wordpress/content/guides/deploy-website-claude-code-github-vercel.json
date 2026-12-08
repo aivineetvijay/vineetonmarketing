@@ -1,7 +1,7 @@
 [
 [
 "intro",
-"Written for complete beginners. No terminal and no coding: you work entirely in your web browser, and nothing goes live until you say so."
+"This guide takes you from an empty GitHub account to a live Claude Code website on its own web address. It's written for complete beginners: no terminal and no coding, you work entirely in your web browser, and nothing goes live until you say so."
 ],
 [
 "part",
@@ -15,7 +15,7 @@
 ],
 [
 "p",
-"Claude never changes your live site directly. Every change passes through GitHub, and only a merge makes it live."
+"Your Claude Code website passes through three tools. Claude never changes your live site directly: every change passes through GitHub, and only a merge makes it live."
 ],
 [
 "part",
@@ -213,7 +213,7 @@
 [
 "part",
 "3",
-"Ask Claude to build the first version",
+"Ask Claude Code to build your website",
 "part-3"
 ],
 [
@@ -333,7 +333,7 @@
 [
 "part",
 "5",
-"Put it online with Vercel",
+"Put your website online with Vercel",
 "part-5"
 ],
 [
@@ -577,6 +577,41 @@
 [
 "Work on your own computer",
 "When you're comfortable, <a href=\"https://code.claude.com/docs/en/install\">install Claude Code in the terminal</a>. The same GitHub and Vercel setup keeps working."
+]
+]
+],
+[
+"part",
+"",
+"Questions about Claude Code websites",
+"faq"
+],
+[
+"faq",
+[
+[
+"Can Claude Code build a website?",
+"Yes. Describe the site in plain English at <a href=\"https://claude.ai/code\">claude.ai/code</a> and Claude Code writes the files, saves them to a new branch in your GitHub repository and prepares a pull request for you to review. This guide builds a one-page site in plain HTML and CSS, and you can ask for more pages later."
+],
+[
+"Do I need to know how to code to make a website with Claude Code?",
+"No. You describe what you want and check the result on a preview link. Every step in this guide happens in your web browser, with no terminal and nothing to install."
+],
+[
+"What does a Claude Code website cost?",
+"You need a Claude plan that includes Claude Code: Pro, Max, Ultra or Team. GitHub is free, and Vercel's Hobby plan hosts <a href=\"https://vercel.com/docs/limits/fair-use-guidelines\">personal, non-commercial sites</a> for free. A business or client site needs Vercel Pro, and a custom domain is bought separately."
+],
+[
+"Where is my Claude Code website hosted?",
+"On Vercel. Your files live in your GitHub repository, and Vercel builds the site and serves it at a <strong>.vercel.app</strong> address. Every merge into the main branch updates the live site."
+],
+[
+"Can I use my own domain?",
+"Yes. Add it in your Vercel project's <strong>Domains</strong> settings and follow Vercel's DNS instructions. After that, every merge goes live on your domain."
+],
+[
+"Can I change the website later without breaking it?",
+"Yes. Each change goes to its own branch with its own Vercel preview link. Your live site changes only when you merge the pull request, and GitHub keeps every earlier version if you need to go back."
 ]
 ]
 ]

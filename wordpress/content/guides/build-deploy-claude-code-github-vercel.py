@@ -11,11 +11,11 @@ VG = 'https://vercel.com/docs/git'
 R = '<strong>my-site</strong>'
 
 b = [
- ['intro', "Written for complete beginners. No terminal and no coding: you work entirely in your web browser, and nothing goes live until you say so."],
+ ['intro', "This guide takes you from an empty GitHub account to a live Claude Code website on its own web address. It's written for complete beginners: no terminal and no coding, you work entirely in your web browser, and nothing goes live until you say so."],
 
  ['part', '', 'At a glance', 'at-a-glance'],
  ['figure', 'claude-code-github-vercel-flow'],
- ['p', "Claude never changes your live site directly. Every change passes through GitHub, and only a merge makes it live."],
+ ['p', "Your Claude Code website passes through three tools. Claude never changes your live site directly: every change passes through GitHub, and only a merge makes it live."],
 
  ['part', '', 'Before you start', 'before-you-start'],
  ['kit', [
@@ -60,7 +60,7 @@ b = [
    ['p', "On Pro, Max and Ultra plans, Claude creates an environment called <strong>Default</strong> for you, and it works as is for a first project. On a Team plan you may see a form instead: keep the filled-in values and click <strong>Create &amp; finish</strong>."],
    ['check', "Click the repository selector below the message box. " + R + " is in the list."]]],
 
- ['part', '3', 'Ask Claude to build the first version', 'part-3'],
+ ['part', '3', 'Ask Claude Code to build your website', 'part-3'],
  ['figure', 'claude-code-new-task-steps'],
  ['step', '3.1', 'Pick your repository', [
    ['p', "At " + a('claude.ai/code', 'https://claude.ai/code') + ", click the repository selector below the message box and choose " + R + "."]]],
@@ -85,7 +85,7 @@ b = [
    ['rec', 'Recommended', "Merge the first version straight away. From Part 6 on, you check a preview before every merge."],
    ['check', "Your repository's main page now lists <strong>index.html</strong> next to <strong>README.md</strong>."]]],
 
- ['part', '5', 'Put it online with Vercel', 'part-5'],
+ ['part', '5', 'Put your website online with Vercel', 'part-5'],
  ['step', '5.1', 'Sign up for Vercel with GitHub', [
    ['p', "Go to " + a('vercel.com', 'https://vercel.com') + ", click <strong>Sign Up</strong>, pick the Hobby plan for a personal site, and continue with GitHub."],
    ['rec', 'Do this, not that', "Sign up with your GitHub login, not an email and password. Vercel " + a('checks that the person behind each change is the account owner', VG) + ", and your GitHub login makes that match automatic."]]],
@@ -142,6 +142,16 @@ b = [
    ['Let Claude read your Vercel builds', "In Claude, open <strong>Settings → Connectors → Add custom connector</strong>, name it Vercel and use the URL https://mcp.vercel.com. Claude can then " + a('check deployments and read build logs', 'https://vercel.com/docs/agent-resources/vercel-mcp') + " when something breaks."],
    ['Add a database or logins', "Ask Claude to rebuild the site with Next.js when you need them. Vercel detects it and builds it for you."],
    ['Work on your own computer', "When you're comfortable, " + a('install Claude Code in the terminal', 'https://code.claude.com/docs/en/install') + ". The same GitHub and Vercel setup keeps working."],
+ ]],
+
+ ['part', '', 'Questions about Claude Code websites', 'faq'],
+ ['faq', [
+   ['Can Claude Code build a website?', "Yes. Describe the site in plain English at " + a('claude.ai/code', 'https://claude.ai/code') + " and Claude Code writes the files, saves them to a new branch in your GitHub repository and prepares a pull request for you to review. This guide builds a one-page site in plain HTML and CSS, and you can ask for more pages later."],
+   ['Do I need to know how to code to make a website with Claude Code?', "No. You describe what you want and check the result on a preview link. Every step in this guide happens in your web browser, with no terminal and nothing to install."],
+   ['What does a Claude Code website cost?', "You need a Claude plan that includes Claude Code: Pro, Max, Ultra or Team. GitHub is free, and Vercel's Hobby plan hosts " + a('personal, non-commercial sites', 'https://vercel.com/docs/limits/fair-use-guidelines') + " for free. A business or client site needs Vercel Pro, and a custom domain is bought separately."],
+   ['Where is my Claude Code website hosted?', "On Vercel. Your files live in your GitHub repository, and Vercel builds the site and serves it at a <strong>.vercel.app</strong> address. Every merge into the main branch updates the live site."],
+   ['Can I use my own domain?', "Yes. Add it in your Vercel project's <strong>Domains</strong> settings and follow Vercel's DNS instructions. After that, every merge goes live on your domain."],
+   ['Can I change the website later without breaking it?', "Yes. Each change goes to its own branch with its own Vercel preview link. Your live site changes only when you merge the pull request, and GitHub keeps every earlier version if you need to go back."],
  ]],
 ]
 

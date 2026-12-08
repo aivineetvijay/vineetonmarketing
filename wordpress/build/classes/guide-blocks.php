@@ -65,6 +65,9 @@ $vv_guide_classes = array(
 
 	/* ---------- Guide page: route rail + main column ---------- */
 	'gd-layout'      => 'display: flex; flex-direction: row; gap: 72px; align-items: flex-start; padding: 0px; @media(--tablet){ gap: 40px; } @media(--mobile){ flex-direction: column; gap: 40px; }',
+	'gd-faq'         => 'display: flex; flex-direction: column; padding: 0px; border-width: 1px 0px 0px 0px; border-style: solid; border-color: var(--color-hairline);',
+	'gd-faq-item'    => 'display: flex; flex-direction: column; gap: 8px; padding: 22px 0px 22px 0px; border-width: 0px 0px 1px 0px; border-style: solid; border-color: var(--color-hairline);',
+	'gd-faq-q'       => 'font-family: var(--font-display); font-weight: 600; font-size: 20px; color: var(--color-ink); letter-spacing: -0.015em; line-height: 1.3; margin: 0px;',
 	'gd-rail'        => 'position: sticky; top: 110px; width: 260px; flex: 0 0 260px; display: flex; flex-direction: column; gap: 4px; padding: 0px; @media(--tablet){ width: 220px; flex: 0 0 220px; } @media(--mobile){ position: static; width: 100%; flex: 0 0 auto; padding: 20px 20px 16px 20px; background-color: var(--color-canvas-parchment); border-radius: 14px; }',
 	'gd-rail-head'   => 'display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 0px 0px 14px 0px; margin: 0px 0px 6px 0px; border-width: 0px 0px 2px 0px; border-style: solid; border-color: var(--color-ink);',
 	'gd-rail-item'   => 'display: flex; flex-direction: row; gap: 12px; align-items: baseline; padding: 7px 0px 7px 0px;',

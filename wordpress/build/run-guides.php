@@ -16,7 +16,7 @@
 $vv_guides = array( 'deploy-website-claude-code-github-vercel' );
 $vv_guide_meta = array(
 	'guides' => array( 'Step-by-Step Marketing & AI Setup Guides | Vineet Vijay', 'Tested, beginner-friendly setup guides for marketers: AI tools, analytics and ad platforms, with numbered steps, checkpoints and a fix-it table.', 'marketing setup guides' ),
-	'deploy-website-claude-code-github-vercel' => array( 'How to Put Your Website Online with Claude Code, GitHub & Vercel', 'Put your website online with Claude Code, GitHub and Vercel in about 45 minutes, entirely in your browser. A beginner guide with checkpoints after every step.', 'Claude Code GitHub Vercel' ),
+	'deploy-website-claude-code-github-vercel' => array( 'Claude Code Website: Build Yours & Put It Online in 45 Min', 'Build a Claude Code website and put it online with GitHub and Vercel in about 45 minutes, all in your browser. Beginner steps, checkpoints and an FAQ.', 'Claude Code website, build a website with Claude Code, Claude Code GitHub Vercel' ),
 );
 $vv_image_names = array( 'claude-code-github-vercel-flow', 'github-new-repository-steps', 'claude-code-new-task-steps', 'vercel-import-project-steps', 'claude-code-change-loop', 'github-pull-request-preview-steps', 'banner-claude-code-github-vercel', 'claude-code-github-vercel-flow-mobile', 'github-new-repository-steps-mobile', 'claude-code-new-task-steps-mobile', 'vercel-import-project-steps-mobile', 'claude-code-change-loop-mobile', 'github-pull-request-preview-steps-mobile' );
 
