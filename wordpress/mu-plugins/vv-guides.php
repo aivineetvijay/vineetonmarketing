@@ -5,7 +5,7 @@
  *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
  *              being read, a hero with the banner as its background (preloaded, never lazy-loaded), and 301
  *              redirects for guides whose address changed.
- * Version:     1.3.0
+ * Version:     1.3.1
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -63,7 +63,7 @@ add_action( 'wp_head', function () {
 .elementor .gd-hero .gd-hero-over{position:relative;z-index:2;width:100%}
 .elementor .gd-hero .gd-hero-text{width:min(620px,46%)}
 @media (max-width:1024px){
-.elementor .gd-hero .gd-hero-stage{display:block;min-height:0;padding:0 0 8px}
+.elementor .gd-hero .gd-hero-stage{display:block;min-height:0;padding:0 0 36px}
 .elementor .gd-hero .gd-hero-bg{position:relative;height:auto;aspect-ratio:2/1}
 .elementor .gd-hero .gd-hero-shade{bottom:auto;width:100%;aspect-ratio:2/1;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 45%)}
 .elementor .gd-hero .gd-hero-over{margin-top:-64px}
@@ -71,6 +71,7 @@ add_action( 'wp_head', function () {
 }
 @media (max-width:767px){
 .elementor .gd-hero .gd-hero-bg,.elementor .gd-hero .gd-hero-shade{aspect-ratio:16/10}
+.elementor .gd-hero .gd-hero-stage{padding-bottom:8px}
 .elementor .gd-hero .gd-hero-over{margin-top:-40px}
 }
 </style>
