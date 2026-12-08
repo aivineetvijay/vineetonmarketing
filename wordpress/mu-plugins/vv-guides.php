@@ -2,8 +2,9 @@
 /**
  * Plugin Name: VV Guides
  * Description: Front-end extras for the guide pages (/guides/<slug>/, pages with the vv_guide meta):
- *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section being read, a fast first fold and 301 redirects for guides that moved (the hero banner is
- *              preloaded and never lazy-loaded).
+ *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
+ *              being read, a fast first fold (the hero banner is preloaded and never lazy-loaded), and 301
+ *              redirects for guides whose address changed.
  * Version:     1.2.0
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
