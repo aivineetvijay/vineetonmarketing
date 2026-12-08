@@ -11,14 +11,15 @@
  * and publishes.
  */
 $topics = array(
-	'ai'        => 'AI tools',
-	'analytics' => 'Analytics',
-	'ads'       => 'Ad platforms',
-	'seo'       => 'SEO & AI search',
+	'website' => 'Website',
+	'paid'    => 'Paid',
+	'seo'     => 'SEO',
+	'claude'  => 'Claude',
 );
-/* slug under /guides/, card title, topic key, level, time, steps, banner attachment id */
+/* slug under /guides/, card title, topic keys (a guide can sit under several; the first one is its label),
+   level, time, steps, banner attachment id */
 $guides = array(
-	array( 'claude-code-website', 'Build a Claude Code website and put it online with GitHub and Vercel', 'ai', 'Beginner', '45 min', 26, 1324 ),
+	array( 'claude-code-website', 'Build a Claude Code website and put it online with GitHub and Vercel', array( 'website', 'claude' ), 'Beginner', '45 min', 26, 1324 ),
 );
 
 $count = function ( $n ) { return 0 === $n ? 'Coming soon' : ( 1 === $n ? '1 guide' : "$n guides" ); };
@@ -28,7 +29,7 @@ $card = function ( $p, $g ) use ( $topics ) {
 	return vv_link( "$p Card", array( 'gh-card' ), vv_url( '/guides/' . $g[0] . '/' ), array(
 		vv_n( 'e-image', "$p Banner", array( 'gh-card-img' ), array( 'image' => array( 'src' => array( 'id' => $g[6] ), 'size' => 'large' ) ) ),
 		vv_f( "$p Body", array( 'gh-card-body' ), array(
-			vv_p( "$p Track", $topics[ $g[2] ] . ' · ' . $g[3], array( 'eyebrow-accent' ), 'span' ),
+			vv_p( "$p Track", $topics[ $g[2][0] ] . ' · ' . $g[3], array( 'eyebrow-accent' ), 'span' ),
 			vv_h( "$p Title", $g[1], array( 'gh-card-title' ), 'h2' ),
 			vv_p( "$p Meta", $g[4] . ' · ' . $g[5] . ' steps', array( 'gh-card-meta' ) ),
 			vv_p( "$p Go", 'Start the guide →', array( 'gh-card-go' ), 'span' ),
@@ -38,7 +39,7 @@ $card = function ( $p, $g ) use ( $topics ) {
 $soon = function ( $p, $topic, $empty ) use ( $contact ) {
 	$text = $empty
 		? "No $topic guide yet. Tell me the setup you keep putting off and it could be the first."
-		: 'Analytics, ad platforms, AI tools: tell me what you keep putting off.';
+		: 'Websites, paid ads, SEO, Claude: tell me what you keep putting off.';
 	return vv_link( "$p Request", array( 'gh-card-soon' ), $contact, array(
 		vv_p( "$p Request Track", 'Next up', array( 'eyebrow-accent' ), 'span' ),
 		vv_h( "$p Request Title", 'Your setup could be the next guide.', array( 'gh-soon-title' ), 'h3' ),
@@ -50,7 +51,7 @@ $soon = function ( $p, $topic, $empty ) use ( $contact ) {
 /* One topic card + panel per topic, with "All guides" first. */
 $panels = array( 'All guides' => array( null, $guides ) );
 foreach ( $topics as $key => $name ) {
-	$panels[ $name ] = array( $name, array_values( array_filter( $guides, function ( $g ) use ( $key ) { return $g[2] === $key; } ) ) );
+	$panels[ $name ] = array( $name, array_values( array_filter( $guides, function ( $g ) use ( $key ) { return in_array( $key, $g[2], true ); } ) ) );
 }
 $tabs = array(); $contents = array(); $i = 0;
 foreach ( $panels as $label => $panel ) {
