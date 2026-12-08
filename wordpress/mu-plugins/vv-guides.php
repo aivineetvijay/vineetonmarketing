@@ -5,7 +5,7 @@
  *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
  *              being read, a hero with the banner as its background on guides and the hub (preloaded, never lazy-loaded), and 301
  *              redirects for guides whose address changed.
- * Version:     1.4.0
+ * Version:     1.4.1
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -68,6 +68,8 @@ add_action( 'wp_head', function () {
 .elementor .gd-hero .gd-hero-over{position:relative;z-index:2;width:100%}
 .elementor .gd-hero .gd-hero-text{width:min(620px,46%)}
 .elementor .gd-hero .gd-hub-text{width:min(760px,52%)}
+/* Hub photo is 3:1: on ultra-wide screens it is cropped top and bottom, so keep the head in and crop the chest. */
+.elementor .gd-hero .gd-hero-stage:has(.gd-hub-text) .gd-hero-bg{object-position:right top}
 @media (max-width:1024px){
 .elementor .gd-hero .gd-hero-stage{display:block;min-height:0;padding:0 0 36px}
 .elementor .gd-hero .gd-hero-bg{position:relative;height:auto;aspect-ratio:2/1}
