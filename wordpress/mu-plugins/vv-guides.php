@@ -5,7 +5,7 @@
  *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
  *              being read, a hero with the banner as its background on guides and the hub (preloaded, never lazy-loaded), and 301
  *              redirects for guides whose address changed.
- * Version:     1.4.1
+ * Version:     1.4.2
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -34,6 +34,17 @@ function vv_guides_has_hero() {
 	return is_page() && ( vv_guides_is_guide() || get_post_meta( get_queried_object_id(), 'vv_guides_hub', true ) );
 }
 
+/* The hero image is cropped with object-fit:cover, so it renders wider than the screen whenever it is wider
+   than the box (a 3:1 photo in a 2.2:1 desktop stage, 2:1 tablet band or 16:10 phone band). "100vw" would make
+   the browser pick a file that is then stretched, so the sizes hint is worked out from the image's own ratio. */
+function vv_guides_hero_sizes( $id ) {
+	$m = wp_get_attachment_metadata( $id );
+	$r = ( ! empty( $m['width'] ) && ! empty( $m['height'] ) ) ? $m['width'] / $m['height'] : 2;
+	$f = function ( $x ) { return rtrim( rtrim( number_format( $x, 1, '.', '' ), '0' ), '.' ); };
+	return '(max-width:767px) ' . $f( max( 100, $r * 62.5 ) ) . 'vw, (max-width:1024px) ' . $f( max( 100, $r * 50 ) ) . 'vw, '
+		. 'max(100vw, ' . $f( $r * 560 ) . 'px, min(' . $f( $r * 46 ) . 'vw, ' . $f( $r * 720 ) . 'px))';
+}
+
 /* Banner: preload it (with its srcset) so the first fold paints with the image. */
 add_action( 'wp_head', function () {
 	if ( ! vv_guides_has_hero() ) {
@@ -46,7 +57,7 @@ add_action( 'wp_head', function () {
 	}
 	$set = wp_get_attachment_image_srcset( $id, 'full' );
 	echo '<link rel="preload" as="image" href="' . esc_url( $src ) . '"'
-		. ( $set ? ' imagesrcset="' . esc_attr( $set ) . '" imagesizes="100vw"' : '' )
+		. ( $set ? ' imagesrcset="' . esc_attr( $set ) . '" imagesizes="' . esc_attr( vv_guides_hero_sizes( $id ) ) . '"' : '' )
 		. ' fetchpriority="high">' . "\n";
 }, 2 );
 
@@ -93,6 +104,11 @@ add_filter( 'wp_content_img_tag', function ( $img ) {
 	}
 	/* Runs last: drop whatever loading/fetchpriority other filters set, then set each exactly once. */
 	$img = preg_replace( '/\s(?:loading|fetchpriority)="[^"]*"/', '', $img );
+	/* Elementor's image carries the attachment ID as id="1426"; WordPress's own as class wp-image-1426. */
+	if ( preg_match( '/class="[^"]*\bgd-hero-bg\b/', $img ) && preg_match( '/\sid="(\d+)"|wp-image-(\d+)/', $img, $m ) && wp_attachment_is_image( (int) ( $m[1] ?: $m[2] ) ) ) {
+		$img = preg_replace( '/\ssizes="[^"]*"/', '', $img );
+		$img = preg_replace( '/^<img/', '<img sizes="' . esc_attr( vv_guides_hero_sizes( (int) ( $m[1] ?: $m[2] ) ) ) . '"', $img );
+	}
 	return preg_replace( '/^<img/', '<img loading="eager" fetchpriority="high"', $img );
 }, 999 );
 
