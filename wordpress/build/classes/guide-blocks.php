@@ -116,6 +116,9 @@ $vv_guide_classes = array(
 	'gd-thr-3'       => 'display: grid; grid-template-columns: 1fr 1fr 1.3fr; column-gap: 20px; padding: 10px 0px 10px 0px; border-width: 0px 0px 2px 0px; border-style: solid; border-color: var(--color-ink); @media(--mobile){ display: none; }',
 	'gd-tr-3'        => 'display: grid; grid-template-columns: 1fr 1fr 1.3fr; column-gap: 20px; padding: 14px 0px 14px 0px; border-width: 0px 0px 1px 0px; border-style: solid; border-color: var(--color-hairline); @media(--mobile){ grid-template-columns: 1fr; gap: 10px; padding: 16px 0px 16px 0px; }',
 	/* Final checklist. */
+	'gd-list'        => 'display: flex; flex-direction: column; gap: 8px; padding: 0px;',
+	'gd-li'          => 'display: grid; grid-template-columns: 22px 1fr; gap: 6px; padding: 0px;',
+	'gd-li-mark'     => 'font-family: var(--font-text); font-size: 17px; font-weight: 700; color: var(--color-primary); line-height: 1.6;',
 	'gd-checklist'   => 'display: flex; flex-direction: column; padding: 0px;',
 	'gd-tick'        => 'display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 16px 0px 16px 0px; border-width: 0px 0px 1px 0px; border-style: solid; border-color: var(--color-hairline);',
 	'gd-tick-box'    => 'width: 22px; height: 22px; margin: 3px 0px 0px 0px; border-width: 2px; border-style: solid; border-color: var(--color-ink); border-radius: 6px;',

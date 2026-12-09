@@ -1,0 +1,243 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Diagrams for the guide "How to create a website for your business" (9 Dec 2026), redrawn from the approved doc.
+     Each .d is screenshotted to wordpress/assets/guides/<id>.webp: desktop at 1344px wide, phone (-mobile) at 800px x 1.5 = 1200px. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#fff;color:#1d1d1f}
+.d{background:#fff}
+/* ---------- shared ---------- */
+.box{border:2px solid #cfcabe;border-radius:14px;text-align:center;background:#fff}
+.box b{display:block;font-weight:700}
+.box span{display:block;color:#55534e;line-height:1.35}
+.box small{display:block;color:#8a877f}
+.hl{border-color:#2a7ae2;background:#e8f1fc}
+.frame{border:2px solid #cfcabe;border-radius:18px;overflow:hidden;background:#fff}
+.bar{border-bottom:1.5px solid #e6e2d8;display:flex;align-items:center}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#d9d5cb;display:block}
+.url{background:#eeece6;border-radius:999px;color:#55534e}
+.n{flex:0 0 auto;border-radius:50%;border:2px solid #2a7ae2;background:#e8f1fc;font-weight:700;display:flex;align-items:center;justify-content:center;color:#1d1d1f}
+.inp{border:2px solid #2a7ae2;border-radius:10px;background:#fff}
+.inp.plain{border-color:#cfcabe}
+.btn{border:2px solid #2a7ae2;background:#e8f1fc;border-radius:10px;font-weight:700;text-align:center}
+.btn.plain{border-color:#d9d5cb;background:#fff;font-weight:500;color:#8a877f}
+.fl{color:#55534e}
+.line{display:flex;align-items:center}
+.grow{flex:1}
+.muted{color:#8a877f}
+.caret{float:right;color:#8a877f}
+.radio i{display:inline-block;border-radius:50%;border:2px solid #bdb8ab;vertical-align:-3px}
+.radio .on i{border-color:#2a7ae2;background:#2a7ae2;box-shadow:inset 0 0 0 4px #fff}
+.cb{display:inline-block;border:2px solid #bdb8ab;border-radius:4px;vertical-align:-3px;background:#fff}
+.arrow-r{position:relative;height:2px;background:#bdb8ab}
+.arrow-r:after{content:"";position:absolute;right:-2px;top:-7px;border:8px solid transparent;border-left:12px solid #bdb8ab;border-right:0}
+.arrow-d{position:relative;width:2px;background:#bdb8ab;margin:0 auto}
+.arrow-d:after{content:"";position:absolute;left:-7px;bottom:-2px;border:8px solid transparent;border-top:12px solid #bdb8ab;border-bottom:0}
+.lbl{color:#6e6b64;text-align:center}
+.tint{background:#f5f4f0;border:2px solid #e6e2d8;border-radius:16px}
+
+/* ---------- desktop: 1344px wide ---------- */
+.dk{width:1344px;padding:40px 44px 48px}
+.dk h2{font-size:28px;font-weight:700;letter-spacing:-.01em;margin-bottom:34px}
+.dk .box{padding:22px 18px}
+.dk .box b{font-size:23px;margin-bottom:6px}
+.dk .box span{font-size:20px}
+.dk .box small{font-size:17px;margin-top:6px}
+.dk .bar{padding:14px 22px;gap:22px}
+.dk .url{padding:7px 24px;font-size:19px;width:520px}
+.dk .n{width:46px;height:46px;font-size:20px}
+.dk .fl{font-size:19px;margin:0 0 8px}
+.dk .inp,.dk .btn{padding:13px 18px;font-size:22px}
+.dk .radio{font-size:21px}
+.dk .radio i{width:22px;height:22px;margin-right:10px}
+.dk .cb{width:22px;height:22px;margin-right:12px}
+.dk .lbl{font-size:18px}
+
+/* ---------- phone: 800px wide, rendered at 1.5x ---------- */
+.mb{width:800px;padding:44px 40px 48px}
+.mb h2{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:34px}
+.mb .box{padding:22px 26px}
+.mb .box b{font-size:30px;margin-bottom:4px}
+.mb .box span{font-size:25px}
+.mb .box small{font-size:22px;margin-top:6px}
+.mb .bar{padding:18px 22px;gap:14px}
+.mb .url{flex:1;padding:9px 20px;font-size:22px}
+.mb .n{width:58px;height:58px;font-size:24px}
+.mb .fl{font-size:23px;margin:0 0 10px}
+.mb .inp,.mb .btn{padding:16px 20px;font-size:27px}
+.mb .radio{font-size:27px}
+.mb .radio i{width:26px;height:26px;margin-right:12px}
+.mb .cb{width:26px;height:26px;margin-right:14px}
+.mb .lbl{font-size:22px;margin:6px 0}
+</style></head><body>
+
+<!-- 1. How the parts fit together -->
+<div class="d dk" id="business-website-parts">
+<h2>Your domain points to WordPress, which serves your website</h2>
+<div style="display:flex;align-items:center">
+  <div class="box" style="width:340px"><b>Domain name</b><span>yourbusiness.com</span><small>Bought in Phase 2</small></div>
+  <div style="flex:1;padding:0 14px"><div class="lbl" style="margin-bottom:8px">points to</div><div class="arrow-r"></div></div>
+  <div class="box" style="width:340px"><b>WordPress</b><span>installed on your hosting</span><small>Built in Phase 3</small></div>
+  <div style="flex:1;padding:0 14px"><div class="lbl" style="margin-bottom:8px">serves</div><div class="arrow-r"></div></div>
+  <div class="box hl" style="width:340px"><b>Your website</b><span>pages and an enquiry form</span><small>Launch-ready after Phase 4</small></div>
+</div>
+<div style="display:flex;justify-content:flex-end;padding-right:170px"><div style="display:flex;align-items:center;gap:14px;height:70px"><div class="arrow-d" style="height:54px"></div><div class="lbl">connects to</div></div></div>
+<div class="tint" style="padding:24px 26px 28px;margin-top:10px">
+  <div style="font-size:22px;font-weight:700;margin-bottom:18px">Phase 5: Google tools read your live site</div>
+  <div style="display:flex;gap:22px">
+    <div class="box" style="flex:1"><b>Search Console</b><span>how Google sees your pages</span></div>
+    <div class="box" style="flex:1"><b>Google Analytics 4</b><span>visits and enquiries</span></div>
+    <div class="box" style="flex:1"><b>Business Profile</b><span>sends map searchers to you</span></div>
+  </div>
+</div>
+</div>
+
+<div class="d mb" id="business-website-parts-mobile">
+<h2>Your domain points to WordPress, which serves your website</h2>
+<div class="box"><b>Domain name</b><span>yourbusiness.com</span><small>Bought in Phase 2</small></div>
+<div class="arrow-d" style="height:40px"></div><div class="lbl">points to</div><div class="arrow-d" style="height:30px"></div>
+<div class="box"><b>WordPress</b><span>installed on your hosting</span><small>Built in Phase 3</small></div>
+<div class="arrow-d" style="height:40px"></div><div class="lbl">serves</div><div class="arrow-d" style="height:30px"></div>
+<div class="box hl"><b>Your website</b><span>pages and an enquiry form</span><small>Launch-ready after Phase 4</small></div>
+<div class="arrow-d" style="height:40px"></div><div class="lbl">connects to</div><div class="arrow-d" style="height:30px"></div>
+<div class="tint" style="padding:22px 22px 24px">
+  <div style="font-size:26px;font-weight:700;margin-bottom:18px">Phase 5: Google tools read your live site</div>
+  <div class="box" style="margin-bottom:14px"><b>Search Console</b><span>how Google sees your pages</span></div>
+  <div class="box" style="margin-bottom:14px"><b>Google Analytics 4</b><span>visits and enquiries</span></div>
+  <div class="box"><b>Business Profile</b><span>sends map searchers to you</span></div>
+</div>
+</div>
+
+<!-- 2. Hostinger WordPress setup (Step 3.1) -->
+<div class="d dk" id="hostinger-wordpress-setup-steps">
+<h2>Hostinger: pick your domain, then set your login</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">hpanel.hostinger.com</div></div>
+<div style="padding:30px 40px 38px;display:flex;gap:44px">
+  <div style="flex:1">
+    <div style="font-size:23px;font-weight:700;margin-bottom:24px">Websites › Add website › WordPress</div>
+    <div class="fl">Domain</div>
+    <div class="line" style="gap:18px"><div class="inp grow">yourbusiness.com <span class="caret">▾</span></div><div class="n">1</div></div>
+    <div style="font-size:21px;font-weight:700;margin:30px 0 18px">Create login details for your WordPress website</div>
+    <div class="fl">Admin email</div>
+    <div class="line" style="gap:18px"><div class="inp grow">you@yourbusiness.com</div><div class="n">2</div></div>
+    <div class="fl" style="margin-top:20px">Admin password</div>
+    <div class="line" style="gap:18px"><div class="inp grow">••••••••••••</div><div class="btn" style="font-size:20px">Generate password</div><div class="n">3</div></div>
+  </div>
+  <div style="width:330px;padding-top:56px">
+    <div class="box" style="text-align:left;padding:22px 24px">
+      <b>Site and admin details</b>
+      <span style="margin-top:12px">Admin username</span>
+      <span>Admin language</span>
+      <div class="line" style="gap:16px;margin-top:16px"><div class="btn" style="padding:10px 22px">Edit</div><div class="n">4</div><span style="font-size:18px">change the username</span></div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div class="d mb" id="hostinger-wordpress-setup-steps-mobile">
+<h2>Hostinger: pick your domain, then set your login</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">hpanel.hostinger.com</div></div>
+<div style="padding:28px 28px 34px">
+  <div style="font-size:26px;font-weight:700;margin-bottom:24px">Add website › WordPress</div>
+  <div class="fl">Domain</div>
+  <div class="line" style="gap:18px"><div class="inp grow">yourbusiness.com <span class="caret">▾</span></div><div class="n">1</div></div>
+  <div class="fl" style="margin-top:24px">Admin email</div>
+  <div class="line" style="gap:18px"><div class="inp grow">you@yourbusiness.com</div><div class="n">2</div></div>
+  <div class="fl" style="margin-top:24px">Admin password</div>
+  <div class="line" style="gap:18px"><div class="inp grow">••••••••••</div><div class="n">3</div></div>
+  <div class="btn" style="margin:14px 76px 0 0">Generate password</div>
+  <div class="box" style="text-align:left;margin-top:28px">
+    <b>Site and admin details</b>
+    <span style="margin-top:8px">Admin username · Admin language</span>
+    <div class="line" style="gap:18px;margin-top:16px"><div class="btn grow">Edit</div><div class="n">4</div></div>
+  </div>
+</div></div>
+</div>
+
+<!-- 3. WordPress Settings → Reading (Steps 3.5 and 4.2) -->
+<div class="d dk" id="wordpress-reading-settings-steps">
+<h2>Settings → Reading: set your homepage and let Google in</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">yourbusiness.com/wp-admin/options-reading.php</div></div>
+<div style="display:flex">
+  <div style="width:250px;background:#f5f4f0;padding:24px 0 30px;font-size:20px;color:#6e6b64">
+    <div style="padding:8px 28px">Dashboard</div><div style="padding:8px 28px">Posts</div><div style="padding:8px 28px">Pages</div><div style="padding:8px 28px">Appearance</div><div style="padding:8px 28px">Plugins</div>
+    <div style="padding:8px 28px;color:#1d1d1f;font-weight:700">Settings</div>
+    <div style="padding:6px 28px 6px 46px;font-size:18px">General</div>
+    <div class="line" style="gap:10px;padding-left:34px"><div class="btn" style="padding:7px 14px;font-size:18px;text-align:left;width:130px">Reading</div><div class="n">1</div></div>
+  </div>
+  <div style="flex:1;padding:28px 40px 34px">
+    <div style="font-size:24px;font-weight:700;margin-bottom:26px">Reading Settings</div>
+    <div style="display:flex;gap:30px">
+      <div style="width:250px;font-size:20px;font-weight:700">Your homepage displays</div>
+      <div class="radio" style="flex:1">
+        <div class="muted"><i></i>Your latest posts</div>
+        <div class="on" style="margin-top:12px"><i></i>A static page</div>
+        <div class="line" style="gap:14px;margin-top:14px;padding-left:34px"><span class="fl" style="margin:0">Homepage:</span><div class="inp plain" style="width:200px;padding:9px 14px;font-size:20px">Home <span class="caret">▾</span></div><div class="n">2</div></div>
+      </div>
+    </div>
+    <div style="height:1.5px;background:#e6e2d8;margin:26px 0"></div>
+    <div style="display:flex;gap:30px;align-items:flex-start">
+      <div style="width:250px;font-size:20px;font-weight:700">Search engine visibility</div>
+      <div class="line" style="flex:1;gap:18px;align-items:flex-start"><div style="font-size:21px;line-height:1.4"><span class="cb"></span>Discourage search engines from indexing this site <span class="muted">(leave unticked)</span></div><div class="n">3</div></div>
+    </div>
+    <div class="line" style="gap:18px;margin-top:30px"><div class="btn">Save Changes</div><div class="n">4</div></div>
+  </div>
+</div></div>
+</div>
+
+<div class="d mb" id="wordpress-reading-settings-steps-mobile">
+<h2>Settings → Reading: set your homepage and let Google in</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">…/wp-admin/options-reading.php</div></div>
+<div style="padding:26px 28px 34px">
+  <div class="line" style="gap:18px;margin-bottom:28px"><div style="font-size:25px;color:#6e6b64" class="grow">Settings › <b style="color:#1d1d1f">Reading</b></div><div class="n">1</div></div>
+  <div style="font-size:25px;font-weight:700;margin-bottom:14px">Your homepage displays</div>
+  <div class="radio">
+    <div class="muted"><i></i>Your latest posts</div>
+    <div class="on" style="margin-top:14px"><i></i>A static page</div>
+  </div>
+  <div class="line" style="gap:18px;margin-top:16px"><div class="inp grow">Homepage: Home <span class="caret">▾</span></div><div class="n">2</div></div>
+  <div style="height:1.5px;background:#e6e2d8;margin:28px 0"></div>
+  <div style="font-size:25px;font-weight:700;margin-bottom:14px">Search engine visibility</div>
+  <div class="line" style="gap:18px;align-items:flex-start"><div style="font-size:26px;line-height:1.4" class="grow"><span class="cb"></span>Discourage search engines from indexing this site <span class="muted">(leave unticked)</span></div><div class="n">3</div></div>
+  <div class="line" style="gap:18px;margin-top:30px"><div class="btn grow">Save Changes</div><div class="n">4</div></div>
+</div></div>
+</div>
+
+<!-- 4. Search Console property picker (Step 5.1) -->
+<div class="d dk" id="search-console-domain-property-steps">
+<h2>Search Console: choose Domain, not URL prefix</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">search.google.com/search-console</div></div>
+<div style="padding:34px 60px 44px">
+  <div style="font-size:24px;font-weight:700;margin-bottom:24px">Select property type</div>
+  <div style="display:flex;gap:30px">
+    <div class="box hl" style="flex:1;text-align:left;padding:26px 28px">
+      <b style="margin-bottom:16px">Domain</b>
+      <div class="line" style="gap:18px"><div class="inp grow">yourbusiness.com</div><div class="n">1</div></div>
+      <div class="line" style="gap:18px;margin-top:18px;justify-content:flex-end"><div class="btn" style="background:#fff">Continue</div><div class="n">2</div></div>
+    </div>
+    <div class="box" style="flex:1;text-align:left;padding:26px 28px;border-color:#e6e2d8">
+      <b style="margin-bottom:16px;color:#8a877f">URL prefix</b>
+      <div class="inp plain muted" style="border-color:#e6e2d8">https://yourbusiness.com</div>
+      <div class="line" style="margin-top:18px;justify-content:flex-end;padding-right:64px"><div class="btn plain">Continue</div></div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div class="d mb" id="search-console-domain-property-steps-mobile">
+<h2>Search Console: choose Domain, not URL prefix</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">search.google.com/search-console</div></div>
+<div style="padding:28px 28px 34px">
+  <div style="font-size:27px;font-weight:700;margin-bottom:22px">Select property type</div>
+  <div class="box hl" style="text-align:left">
+    <b style="margin-bottom:14px">Domain</b>
+    <div class="line" style="gap:18px"><div class="inp grow">yourbusiness.com</div><div class="n">1</div></div>
+    <div class="line" style="gap:18px;margin-top:16px"><div class="btn grow" style="background:#fff">Continue</div><div class="n">2</div></div>
+  </div>
+  <div class="box" style="text-align:left;margin-top:22px;border-color:#e6e2d8">
+    <b style="margin-bottom:14px;color:#8a877f">URL prefix: skip this side</b>
+    <div class="inp plain muted" style="border-color:#e6e2d8">https://yourbusiness.com</div>
+  </div>
+</div></div>
+</div>
+
+</body></html>

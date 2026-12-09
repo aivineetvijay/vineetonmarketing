@@ -4,12 +4,39 @@
  * Guides are pages, not posts, so they stay out of the Writing feed and the RSS feed, and inherit
  * page breadcrumbs (Home / Guides / guide). Bodies live in wordpress/content/guides/<slug>.json;
  * the runner (build/run-guides.php) passes them in $vv_guide_bodies and the image ids in $vv_guide_images.
- * Block types: intro, p, part, sub, step (children: p, rec, check, prompt, figure), figure, kit,
- * glossary, trouble, checklist, next.
+ * Block types: intro, p, part (optional 5th item: its label), sub, step (children: p, rec, check, prompt, figure, list),
+ * figure, rec, list, kit, glossary, trouble, checklist, next, faq.
  */
 $e = function ( $s ) { return htmlspecialchars( $s, ENT_NOQUOTES ); };
 
+/* Newest first: the hub lists guides in this order. */
 $guides = array(
+	array(
+		'slug'    => 'create-website-for-business',
+		'num'     => '02',
+		't'       => 'How to create a website for your business',
+		'card_t'  => 'Create a website for your business with WordPress',
+		'dek'     => 'Buy a domain, build your pages on WordPress, check the padlock and contact form, then get found on Google. Five phases, each with a checkpoint, written for complete beginners.',
+		'outcome' => 'A live business website on your own domain, with Home, About, Services and Contact pages, a contact form, the padlock, and Google tools that show you who visits.',
+		'track'   => 'Website',
+		'topics'  => array( 'website', 'seo' ),
+		'level'   => 'Beginner',
+		'time'    => 'An afternoon',
+		'tools'   => array( 'WordPress', 'Hostinger', 'Search Console', 'Google Analytics' ),
+		'iso'     => '2026-12-09 09:00:00',
+		'date'    => 'December 9, 2026',
+		'checked' => 'Dec 8, 2026',
+		'thumb'   => 'card-business-website', /* 16:10 crop of the hero banner (x 1080-2400); phones keep its right side. */
+		'cta'     => 'Build your site',
+		'banner'  => 'hero-business-website', /* 2400x1050, made from assets/guides/hero-business-website.html. */
+		'banner_alt' => 'A finished small business website at yourbusiness.com with the padlock, a Book a free consultation button, a visitors chart and a launch checklist of domain and hosting, WordPress pages, padlock and contact form, and found on Google',
+		'figures' => array(
+			'business-website-parts'               => array( 'How the parts of a website fit together.', 'Diagram: your domain name points to WordPress on your hosting, which serves your website with its pages and enquiry form; in Phase 5, Search Console, Google Analytics 4 and your Business Profile connect to the live site' ),
+			'hostinger-wordpress-setup-steps'      => array( 'Simplified drawing of Hostinger’s WordPress setup in hPanel. Numbers match Step 3.1.', 'Simplified Hostinger hPanel WordPress setup: domain yourbusiness.com (1), admin email (2), admin password with Generate password (3) and the Edit link to change the admin username (4)' ),
+			'wordpress-reading-settings-steps'     => array( 'Simplified drawing of WordPress Settings → Reading. Numbers match Steps 3.5 and 4.2.', 'Simplified WordPress Reading Settings: the Reading menu item (1), A static page with Homepage set to Home (2), the Discourage search engines box left unticked (3) and Save Changes (4)' ),
+			'search-console-domain-property-steps' => array( 'Simplified drawing of Search Console’s property picker. Numbers match Step 5.1.', 'Simplified Google Search Console Select property type dialog: the Domain box with yourbusiness.com (1) and its Continue button (2); the URL prefix side is not used' ),
+		),
+	),
 	array(
 		'slug'    => 'claude-code-website',
 		'num'     => '01',
@@ -203,6 +230,7 @@ foreach ( $guides as $g ) {
 		if ( isset( $vv_guide_images[ $key . '-mobile' ] ) ) { $imgs[] = vv_img( "$l Figure Image Mobile", (int) $vv_guide_images[ $key . '-mobile' ], $f[1], array( 'gd-fig-mobile' ) ); }
 		return vv_f( "$l Figure", array( 'art-figure' ), array_merge( $imgs, array( vv_p( "$l Figure Caption", $e( $f[0] ), array( 'art-cite' ) ) ) ) );
 	};
+	/* Blue box for Recommended and Tip, amber for everything else ("Do this, not that", cautions). */
 	$box = function ( $l, $kind, $label, $html ) {
 		$map = array( 'rec' => array( 'gd-rec', 'gd-rec-k' ), 'dont' => array( 'gd-dont', 'gd-dont-k' ), 'check' => array( 'gd-check', 'gd-check-k' ) );
 		return vv_f( "$l Box", array( $map[ $kind ][0] ), array( vv_p( "$l Box Label", $label, array( $map[ $kind ][1] ), 'span' ), vv_p( "$l Box Text", $html, array( 'gd-box-p' ) ) ) );
@@ -213,6 +241,14 @@ foreach ( $guides as $g ) {
 			vv_p( "$l Prompt Text", $e( $text ), array( 'gd-prompt-text' ) ),
 		) );
 	};
+	$list = function ( $l, $items ) {
+		$li = array(); $j = 0;
+		foreach ( $items as $it ) {
+			$j++;
+			$li[] = vv_f( "$l Item $j", array( 'gd-li' ), array( vv_p( "$l Item $j Mark", '•', array( 'gd-li-mark' ), 'span' ), vv_p( "$l Item $j Text", $it, array( 'gd-step-p' ) ) ) );
+		}
+		return vv_f( "$l List", array( 'gd-list' ), $li );
+	};
 	$body = array(); $rail = array(); $faq = array(); $i = 0; $r = 0;
 	foreach ( $g['body'] as $b ) {
 		$i++; $l = "Block $i";
@@ -221,8 +257,10 @@ foreach ( $guides as $g ) {
 			case 'p':     $body[] = vv_p( "$l Paragraph", $b[1], array( 'gd-p' ) ); break;
 			case 'sub':   $body[] = vv_h( "$l Subheading", $e( $b[1] ), array( 'gd-sub' ), 'h3' ); break;
 			case 'figure': $body[] = $fig( $l, $b[1] ); break;
+			case 'rec':    $body[] = $box( $l, in_array( $b[1], array( 'Recommended', 'Tip' ), true ) ? 'rec' : 'dont', $b[1], $b[2] ); break;
+			case 'list':   $body[] = $list( $l, $b[1] ); break;
 			case 'part':
-				$label = '' !== $b[1] ? 'Part ' . $b[1] . ' of ' . $g['parts'] : ( ( 'faq' === $b[3] ? 'FAQ' : ( in_array( $b[3], array( 'troubleshooting', 'check-its-working', 'level-up' ), true ) ? 'After setup' : 'Overview' ) ) );
+				$label = isset( $b[4] ) ? $b[4] : ( '' !== $b[1] ? 'Part ' . $b[1] . ' of ' . $g['parts'] : ( ( 'faq' === $b[3] ? 'FAQ' : ( in_array( $b[3], array( 'troubleshooting', 'check-its-working', 'level-up', 'sources' ), true ) ? 'After setup' : 'Overview' ) ) ) );
 				$body[] = vv_f( "$l Part", array( 'gd-part' ), array(
 					vv_p( "$l Part Label", $label, array( 'gd-part-label' ), 'span' ),
 					vv_n( 'e-heading', "$l Part Title", array( 'gd-part-title' ), array( 'tag' => 'h2', 'title' => $e( $b[2] ) ), array(), null, $b[3] ),
@@ -240,7 +278,8 @@ foreach ( $guides as $g ) {
 					switch ( $c[0] ) {
 						case 'p':      $kids[] = vv_p( "$cl Text", $c[1], array( 'gd-step-p' ) ); break;
 						case 'check':  $kids[] = $box( $cl, 'check', '✓ Checkpoint', $c[1] ); break;
-						case 'rec':    $kids[] = $box( $cl, 'Recommended' === $c[1] ? 'rec' : 'dont', $c[1], $c[2] ); break;
+						case 'rec':    $kids[] = $box( $cl, in_array( $c[1], array( 'Recommended', 'Tip' ), true ) ? 'rec' : 'dont', $c[1], $c[2] ); break;
+						case 'list':   $kids[] = $list( $cl, $c[1] ); break;
 						case 'prompt': $kids[] = $prompt( $cl, $c[1] ); break;
 						case 'figure': $kids[] = $fig( $cl, $c[1] ); break;
 					}
