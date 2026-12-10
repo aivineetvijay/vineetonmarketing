@@ -6,6 +6,14 @@
  */
 $tone = array( 'deep' => 118, 'blue' => 115, 'warm' => 116, 'mono' => 117, 'mint' => 121, 'sand' => 122, 'rose' => 120, 'pearl' => 119 );
 $posts = array(
+	array( 'slug' => 'zero-click-search', 'y' => 'Dec ’26', 'date' => 'December 10, 2026', 'iso' => '2026-12-10 03:00:00', 'cat' => 'SEO',
+		'tags' => array( 'SEO' ),
+		't' => 'Zero-click search: not every search deserves a click.',
+		'dek' => 'Zero-click search is when Google answers a query without sending a visit. You can’t win every click back, so sort your queries into Answer, Shortlist and Book, and fight for the clicks that pay.',
+		'min' => 8, 'tone' => 'blue', 'fmt' => 'Guide', 'body_src' => 'zero-click-search',
+		/* Banner to come (Vineet will supply it); until then the blue tone tile is the banner and featured image. */
+		'related' => array( 'rank-in-ai-overviews', 'ai-visibility-score', 'on-page-seo-ai-search', 'digital-marketing-for-doctors' ),
+		'promo' => array( 'url' => '/ai-tools/llms-txt-generator/healthcare/', 'title' => 'llms.txt for Healthcare', 'text' => 'Help AI engines describe your hospital or clinic correctly, in two minutes.', 'cta' => 'Try the generator →' ) ),
 	array( 'slug' => 'target-audience', 'y' => 'Dec ’26', 'date' => 'December 7, 2026', 'iso' => '2026-12-07 06:00:00', 'cat' => 'Strategy',
 		'tags' => array( 'Strategy' ),
 		't' => 'Stop defining your target audience by age and gender.',

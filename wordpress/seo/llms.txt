@@ -17,6 +17,7 @@
 
 ## Essays
 
+- [Zero-click search: not every search deserves a click](https://vineetonmarketing.com/zero-click-search/): What zero-click search is, why the 2026 estimates range from 22% to 68%, how a Reem Hospital featured snippet grew impressions 255% but clicks 80%, and the Click Triage (Answer, Shortlist, Book) for deciding which clicks to fight for and how to measure the rest.
 - [Stop defining your target audience by age and gender](https://vineetonmarketing.com/target-audience/): What a target audience is and how it differs from a target market, why age and gender aren't enough, the Five-Question Audience Brief (who decides, what triggers it, what they ask, where they ask it, what stops them), and how it played out for plastic surgery and diabetes care at a UAE hospital.
 - [How to run paid social ads: the seven decisions that actually matter](https://vineetonmarketing.com/run-social-media-ads/): How to run Meta (Facebook, Instagram) and TikTok ads that bring customers, not just cheap leads: the Seven-Decision Launch Sheet, a step-by-step first campaign, learning-phase budgets, tracking with the Pixel and Conversions or Events API, and a hospital lead-quality story.
 - [On-page SEO for AI search: what to keep, what to skip](https://vineetonmarketing.com/on-page-seo-ai-search/): What Google's May 2026 guide to generative AI features says not to do, a scorecard of 12 common AI search tactics (keep, skip or depends), where ChatGPT and Perplexity differ, and the Rename Test for judging new AI tactics.
