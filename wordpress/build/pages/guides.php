@@ -12,7 +12,7 @@ $e = function ( $s ) { return htmlspecialchars( $s, ENT_NOQUOTES ); };
 /* Newest first: the hub lists guides in this order. */
 $guides = array(
 	array(
-		'slug'    => 'create-website-for-business',
+		'slug'    => 'how-to-create-a-website',
 		'num'     => '02',
 		't'       => 'How to create a website for your business',
 		'card_t'  => 'Create a website for your business with WordPress',

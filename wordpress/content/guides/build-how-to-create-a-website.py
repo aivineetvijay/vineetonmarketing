@@ -1,6 +1,6 @@
-"""Builds content/guides/create-website-for-business.json from the approved Claude doc
+"""Builds content/guides/how-to-create-a-website.json from the approved Claude doc
 "How to Create a Website for Your Business" (8 Dec 2026), with an intro and FAQ added for the keywords
-"how to create a website" and "create a website for your business". Usage: python3 build-create-website-for-business.py <out.json>
+"how to create a website" and "create a website for your business". Usage: python3 build-how-to-create-a-website.py <out.json>
 Block types are rendered by wordpress/build/pages/guides.php."""
 import json, sys
 
