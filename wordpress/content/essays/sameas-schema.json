@@ -84,7 +84,7 @@
     "Social accounts, claimed directory or booking profiles"
    ],
    [
-    "<strong>Professionals and personal brands</strong> (doctors, lawyers, consultants, authors)",
+    "<strong>Professionals and personal brands</strong> (<a href=\"https://vineetonmarketing.com/digital-marketing-for-doctors/\">doctors</a>, lawyers, consultants, authors)",
     "People share names far more often than brands do",
     "Personal LinkedIn, professional profile pages, author pages"
    ],
@@ -265,7 +265,7 @@
  [
   "ol",
   [
-   "<strong>Your SEO plugin.</strong> On WordPress, the main SEO plugins have a settings field for your social profiles, and they generally use it to fill in sameAs for your organisation. Check what yours outputs.",
+   "<strong>Your SEO plugin.</strong> <a href=\"https://vineetonmarketing.com/guides/how-to-create-a-website/\">On WordPress</a>, the main SEO plugins have a settings field for your social profiles, and they generally use it to fill in sameAs for your organisation. Check what yours outputs.",
    "<strong>Your developer.</strong> Send them the final list of URLs and ask for it in the Organization or Person markup on the homepage and about pages.",
    "<strong>Your website platform.</strong> Many site builders add basic schema automatically. It is often incomplete, so check it rather than assume it."
   ]

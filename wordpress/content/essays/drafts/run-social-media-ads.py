@@ -61,7 +61,7 @@ b = [
  ['p', "So I went through the account. Three things stood out."],
  ['ol', [
    "<strong>The forms let anyone through.</strong> They were instant forms on Meta's default \"More volume\" type, with no questions beyond name and number. One tap and the lead was sent.",
-   "<strong>The budget was sliced too thin.</strong> It was spread across many ad sets, each with its own narrow interest audience. None of them got enough results to learn.",
+   "<strong>The budget was sliced too thin.</strong> It was spread across many ad sets, each with its own <a href=\"https://vineetonmarketing.com/target-audience/\">narrow interest audience</a>. None of them got enough results to learn.",
    "<strong>The campaign was learning from the wrong thing.</strong> It ran on an Engagement objective, so Meta optimised for taps and interactions, not submitted leads. So Meta found people who tap, not people who book."]],
  ['p', "Here's what I changed. I switched the forms to the \"Higher intent\" type, which adds a review screen before the lead is sent, and added two qualifying questions: which speciality they needed, and when they'd like to come in. I merged the ad sets into a few broad ones. I moved it to the Leads objective and optimised for the submitted lead. And I added more creative variations, in Arabic and English."],
  ['p', "The result? Cost per lead came down, and far more of those leads became booked appointments."],

@@ -91,7 +91,7 @@ b = [
 
  ['h2', toc[6][0], toc[6][1]],
  ['p', "Yes, SEO still matters, but ranking first no longer guarantees you'll be seen."],
- ['p', "Google's AI Overviews put a written summary above the results for some searches, and tools like ChatGPT answer questions directly. Showing up in those answers is often called generative engine optimisation, or GEO."],
+ ['p', "Google's AI Overviews put a written summary above the results for some searches, and tools like <a href=\"https://vineetonmarketing.com/businesses-in-chatgpt/\">ChatGPT</a> answer questions directly. Showing up in those answers is often called generative engine optimisation, or GEO."],
  ['p', a('Semrush', SEMRUSH) + " (July 2026) found that AI Overviews pulled from Google's top 10 results about 67% of the time. Ahrefs (March 2026) found only 38% of cited pages ranked in the top 10, as I covered in my post on " + a('ranking in AI Overviews', SITE + '/rank-in-ai-overviews/') + ". Those numbers don't match, and different methods are the likely reason. Both are SEO tool companies, but they agree on the direction: ranking helps, and it isn't the whole story."],
  ['p', "I've seen this first-hand. At Reem Hospital in Abu Dhabi, between 2024 and 2025, our pages were cited in AI Overviews next to Cleveland Clinic and government health agencies. We didn't outrank them. We wrote sentences that were easier to quote."],
  ['p', "<strong>The basics that help you rank are mostly the same basics that help you get quoted.</strong>"],

@@ -87,7 +87,7 @@ $steps = array(
 );
 /* After the file is built: publish, check, maintain. */
 $publish = array(
-	array( '06', 'Upload it to your site root.', 'Save the file as llms.txt so it opens at yourdomain.com/llms.txt. On WordPress, upload it through your host’s file manager, or paste it into your SEO plugin’s llms.txt setting instead of letting the plugin generate one.' ),
+	array( '06', 'Upload it to your site root.', 'Save the file as llms.txt so it opens at yourdomain.com/llms.txt. ' . $link( 'On WordPress', vv_url( '/guides/how-to-create-a-website/' ) ) . ', upload it through your host’s file manager, or paste it into your SEO plugin’s llms.txt setting instead of letting the plugin generate one.' ),
 	array( '07', 'Check that it loads.', 'Open yourdomain.com/llms.txt in a browser. You should see plain text with a 200 status, not a redirect, a login screen or an HTML page. Make sure robots.txt isn’t blocking it.' ),
 	array( '08', 'Keep it current.', 'Your entries stay saved in your browser. Come back and regenerate the file when you launch a service, project or location, and review it at least once a quarter.' ),
 );
@@ -157,7 +157,7 @@ $nodes = array(
 			vv_cards( 'How Publish', $publish, array( 'grid-3-stack', 'mt-32' ), false, 'Step ' ),
 			vv_f( 'How Callout', array( 'art-callout', 'mt-64' ), array(
 				vv_p( 'How Callout Label', 'What it won’t do', array( 't-mono' ) ),
-				vv_p( 'How Callout Text', 'llms.txt is not a ranking factor, and no AI platform guarantees it will read the file. Support varies by platform and Google has not said it uses it. Treat it as low-cost hygiene that sits beside the work that actually moves AI visibility: structured data, crawlable content and genuine source authority.', array( 'art-p-sm' ) ),
+				vv_p( 'How Callout Text', 'llms.txt is not a ranking factor, and no AI platform guarantees it will read the file. Support varies by platform and Google has not said it uses it. Treat it as low-cost hygiene that sits beside the work that actually moves ' . $link( 'AI visibility', vv_url( '/ai-visibility-score/' ) ) . ': structured data, crawlable content and genuine source authority.', array( 'art-p-sm' ) ),
 			), array(), vv_ix() ),
 		) ),
 	), array( 'tag' => 'section' ), null, 'how-it-works' ),

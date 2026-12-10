@@ -11,7 +11,7 @@ HUB = 'https://chatgpt.com/business-hub'
 REUTERS = 'https://www.thestar.com.my/tech/tech-news/2026/11/11/openai-lets-businesses-claim-chatgpt-profiles-adds-ai-agents-for-us-e-commerce-firms'
 
 b = [
- ['p', "<strong>On 10 November 2026, OpenAI opened a door marketers have been asking for since AI search took off. Businesses in ChatGPT, now in beta, lets you claim your ChatGPT business profile, correct the details ChatGPT shows, add your products and see how often it mentions you. It won't make ChatGPT recommend you more. But it gives you control over your facts, and the first data from OpenAI itself on how you show up.</strong>"],
+ ['p', "<strong>On 10 November 2026, OpenAI opened a door marketers have been asking for since <a href=\"https://vineetonmarketing.com/on-page-seo-ai-search/\">AI search</a> took off. Businesses in ChatGPT, now in beta, lets you claim your ChatGPT business profile, correct the details ChatGPT shows, add your products and see how often it mentions you. It won't make ChatGPT recommend you more. But it gives you control over your facts, and the first data from OpenAI itself on how you show up.</strong>"],
  ['p', "That's the short answer. Here's my launch-day read: what it is, how it compares to Google Business Profile, what it won't do, and the five things I'd do this week."],
  ['box', 'Key takeaways', 'ul', [
    "Businesses in ChatGPT is an OpenAI beta, launched on 10 November 2026, that lets verified owners claim and correct their ChatGPT business profile.",

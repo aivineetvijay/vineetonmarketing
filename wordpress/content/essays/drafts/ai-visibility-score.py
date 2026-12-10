@@ -65,7 +65,7 @@ b = [
    "<strong>Google started reporting it.</strong> On 3 June 2026, Google launched " + a('Search Generative AI performance reports', GSC) + " in Search Console. By August they had reached every property. For the first time, you can see impressions in AI Overviews and AI Mode separately from blue-link results.",
    "<strong>The answer is now the shelf.</strong> When someone asks AI for the best hospital or the best clinic, the shortlist forms inside the answer. If you're not in it, you don't get considered, even if you rank on page one.",
    "<strong>Clients ask for it.</strong> On my accounts, an AI visibility number now sits in the monthly report next to rankings and traffic."]],
- ['p', "There's a fair counter-argument. Most discovery still happens in classic search, and AI assistants are still a smaller share of it. I agree. That's exactly why AI visibility belongs next to your SEO reporting, not instead of it."],
+ ['p', "There's a fair counter-argument. Most discovery still happens in classic search, and AI assistants are still a smaller share of it. I agree. That's exactly why AI visibility belongs next to your <a href=\"https://vineetonmarketing.com/what-is-seo/\">SEO reporting</a>, not instead of it."],
 
  ['h2', toc[3][0], toc[3][1]],
  ['p', "Because AI answers aren't fixed. Ask the same question twice and you can get two different lists."],

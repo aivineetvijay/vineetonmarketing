@@ -69,6 +69,7 @@ $posts = array(
 		'dek' => 'An AI visibility score estimates how often AI tools mention your brand across a sample of prompts. It’s useful, but only once you know what your tool actually measured.',
 		'min' => 10, 'tone' => 'sand', 'fmt' => 'Guide', 'body_src' => 'ai-visibility-score',
 		'banner' => array( 851, 852 ), 'thumb' => 852,
+		'related' => array( 'rank-in-ai-overviews', 'businesses-in-chatgpt', 'on-page-seo-ai-search', 'schema-markup-ai-visibility' ),
 		'banner_alt' => 'AI visibility score illustrated: a marketer at a laptop with Google, ChatGPT, Perplexity and Claude feeding a dashboard that shows an AI visibility score of 78 out of 100, mentions, citations, sentiment, share of voice and a rising visibility trend, linked to AI Overviews, AI-generated answers and cited sources',
 		/* Tool screenshots, site domain blurred (wordpress/assets/essays): marker => attachment id, caption, alt. */
 		'figures' => array(
@@ -82,6 +83,8 @@ $posts = array(
 		'dek' => 'Snapchat pays off for UAE brands that use what only it offers: chat inbox ads, takeover days and in-app lead forms. Here’s the public evidence and a five-point fit test.',
 		'min' => 11, 'tone' => 'mint', 'fmt' => 'Playbook', 'body_src' => 'snapchat-advertising-uae',
 		'banner' => array( 817, 818 ), 'thumb' => 818,
+		'related' => array( 'run-social-media-ads', 'target-audience', 'customer-match-ip-timestamp', 'schema-markup-for-real-estate' ),
+		'promo' => array( 'url' => '/ai-tools/utm-builder/', 'title' => 'UTM Builder', 'text' => 'Tag every Snapchat link, so your CRM knows which Snap sent each lead.', 'cta' => 'Build a link →' ),
 		'banner_alt' => 'Snapchat advertising in the UAE illustrated: a woman in Dubai using Snapchat on her phone beside a Snapchat Ads dashboard for awareness, consideration and conversions, with cards for UAE audience targeting, reach, website visits and bookings, and promoting services, events and offers' ),
 	array( 'slug' => 'digital-marketing-for-doctors', 'y' => 'Oct ’26', 'date' => 'October 13, 2026', 'iso' => '2026-10-13 07:00:00', 'cat' => 'Strategy',
 		'tags' => array( 'Strategy', 'Paid Media' ),
@@ -89,6 +92,8 @@ $posts = array(
 		'dek' => 'Digital marketing for surgeons and doctors should start at the booked appointment and work backwards. Here’s how I built the five-step Appointment Path, and the plastic surgeon story behind it.',
 		'min' => 11, 'tone' => 'warm', 'fmt' => 'Playbook', 'body_src' => 'digital-marketing-for-doctors',
 		'banner' => array( 760, 761 ), 'thumb' => 761,
+		'related' => array( 'target-audience', 'customer-match-ip-timestamp', 'run-social-media-ads', 'sameas-schema' ),
+		'promo' => array( 'url' => '/ai-tools/utm-builder/healthcare/', 'title' => 'Healthcare UTM Builder', 'text' => 'Tag every campaign by service line, so you can see which channel filled the diary.', 'cta' => 'Build a link →' ),
 		'banner_alt' => 'Digital marketing for surgeons and doctors illustrated: a surgeon at a laptop with SEO, content marketing, social media, paid campaigns and online reputation all feeding a Google Business Profile with appointment, directions and website buttons, leading to more patients' ),
 	array( 'slug' => 'sameas-schema', 'y' => 'Oct ’26', 'date' => 'October 9, 2026', 'iso' => '2026-10-09 07:00:00', 'cat' => 'AI in Marketing',
 		'tags' => array( 'AI in Marketing', 'SEO' ),
@@ -96,6 +101,7 @@ $posts = array(
 		'dek' => 'sameAs tells Google and AI tools which profiles are yours. What it is, who needs it, when to use it and how to add it without writing code.',
 		'min' => 8, 'tone' => 'deep', 'fmt' => 'Guide', 'body_src' => 'sameas-schema',
 		'banner' => array( 730, 731 ), 'thumb' => 731,
+		'related' => array( 'schema-markup-ai-visibility', 'businesses-in-chatgpt', 'schema-markup-for-real-estate', 'rank-in-ai-overviews' ),
 		'banner_alt' => 'sameAs schema illustrated: Organization JSON-LD listing a brand’s official Wikipedia, LinkedIn, YouTube and Instagram profiles, which Google connects to the brand’s search result' ),
 	array( 'slug' => 'rank-in-ai-overviews', 'y' => 'Oct ’26', 'date' => 'October 8, 2026', 'iso' => '2026-10-08 06:00:00', 'cat' => 'AI in Marketing',
 		'tags' => array( 'AI in Marketing', 'SEO' ),
@@ -104,6 +110,7 @@ $posts = array(
 		'min' => 9, 'tone' => 'blue', 'fmt' => 'Framework', 'body_src' => 'rank-in-ai-overviews',
 		/* Banners (made by wordpress/assets/essays/upload-image.php): 607 = 1600x534 desktop, 608 = 1586x992 mobile + featured. */
 		'banner' => array( 607, 608 ), 'thumb' => 608,
+		'related' => array( 'on-page-seo-ai-search', 'ai-visibility-score', 'schema-markup-ai-visibility', 'businesses-in-chatgpt' ),
 		'banner_alt' => 'How to rank in AI Overviews: high-quality content, schema markup, internal and external links and technical SEO feeding a Google AI Overview, leading to more visibility, higher clicks, trusted authority and better engagement',
 		/* Screenshot 587 = 1600x859 (made by wordpress/assets/essays/upload-image.php from reem-hospital-ai-overview-citations-source.webp). */
 		'figures' => array(
@@ -116,6 +123,8 @@ $posts = array(
 		'min' => 2, 'tone' => 'mono', 'fmt' => 'News reaction', 'body_src' => 'customer-match-ip-timestamp',
 		/* Banners (made by wordpress/assets/essays/upload-image.php): 581 = 1600x534 desktop, 582 = 1586x992 mobile + featured. */
 		'banner' => array( 581, 582 ), 'thumb' => 582,
+		'related' => array( 'run-social-media-ads', 'target-audience', 'digital-marketing-for-doctors', 'snapchat-advertising-uae' ),
+		'promo' => array( 'url' => '/ai-tools/utm-builder/', 'title' => 'UTM Builder', 'text' => 'Tag every ad link, so your CRM can match each lead to the campaign that sent it.', 'cta' => 'Build a link →' ),
 		'banner_alt' => 'Customer Match IP address matching illustrated: IP address, timestamp, customer data and hashed email signals connected to one person and combined into a matched Google Ads audience' ),
 	array( 'slug' => 'schema-markup-for-real-estate', 'y' => 'Sep ’26', 'date' => 'September 30, 2026', 'iso' => '2026-09-30 10:00:00', 'cat' => 'AI in Marketing', 'tags' => array( 'AI in Marketing', 'SEO' ),
 		't' => 'Schema markup for real estate: seven schemas every property site needs.',
@@ -123,6 +132,8 @@ $posts = array(
 		'min' => 12, 'tone' => 'warm', 'fmt' => 'Guide', 'body_src' => 'schema-markup-for-real-estate',
 		/* Banners (made by wordpress/assets/essays/upload-image.php): 540 = 1600x534 desktop, 541 = 1586x992 mobile + featured. */
 		'banner' => array( 540, 541 ), 'thumb' => 541,
+		'related' => array( 'sameas-schema', 'schema-markup-ai-visibility', 'snapchat-advertising-uae', 'rank-in-ai-overviews' ),
+		'promo' => array( 'url' => '/ai-tools/llms-txt-generator/real-estate/', 'title' => 'llms.txt for Real Estate', 'text' => 'Give AI assistants your communities, projects and starting prices from your own site.', 'cta' => 'Build yours →' ),
 		'banner_alt' => 'Schema markup for real estate illustrated: a modern villa listing mapped to Schema.org Residence JSON-LD (address, geo, numberOfRooms, amenityFeature) and shown as a rich property result in search',
 		/* Screenshots (made by wordpress/assets/essays/upload-real-estate-shots.php): marker file => attachment id, caption. */
 		'figures' => array(
@@ -135,6 +146,7 @@ $posts = array(
 		/* Banner art direction (attachment IDs made by wordpress/assets/essays/make-schema-banner.php):
 		   452 = 1500x500 desktop, 453 = 1024x640 mobile, also the featured image (blog card + social). */
 		'banner' => array( 452, 453 ), 'thumb' => 453,
+		'related' => array( 'sameas-schema', 'schema-markup-for-real-estate', 'on-page-seo', 'ai-visibility-score' ),
 		'banner_alt' => 'Schema markup illustrated: a resume mapped line by line to Schema.org Person JSON-LD (sameAs, alumniOf, worksFor, jobTitle, knowsAbout) and linked into a knowledge graph of entities',
 		/* Long-form body lives in wordpress/content/essays/<slug>.json (made by html_to_blocks.py from the essay HTML). */
 		'body_src' => 'schema-markup-ai-visibility' ),

@@ -41,7 +41,7 @@ b = [
    "Takeovers such as First Story and First Commercial own a single day. Level Shoes saw UAE purchase conversion rates rise 433% among people who also saw its takeover.",
    "Native lead forms with target cost bidding suit high-ticket categories. PSI Real Estate reports a 75% lower cost per lead after switching to tCPA.",
    "Many Snapchat success stories quoted in the region are from Saudi Arabia, not the UAE. Check the market, the dates and who measured it before you believe a number.",
-   "Snapchat fits brands with a young or Emirati buyer, a visual product and a clear moment. It's a weak fit for narrow B2B audiences and for brands that can't track conversions."]],
+   "Snapchat fits brands with a young or Emirati buyer, a visual product and a clear moment. It's a weak fit for <a href=\"https://vineetonmarketing.com/target-audience/\">narrow B2B audiences</a> and for brands that can't track conversions."]],
  ['toc', 'In this article', toc],
 
  ['h2', toc[0][0], toc[0][1]],
@@ -66,7 +66,7 @@ b = [
  ['p', "That is the trade-off with any inbox placement. It earns attention because it sits somewhere personal. Use it for something worth opening, not a generic brand video."],
 
  ['h2', toc[2][0], toc[2][1]],
- ['p', "Most social ads are bought in an auction. You bid, you compete, and you get whatever reach the auction gives you."],
+ ['p', "Most <a href=\"https://vineetonmarketing.com/run-social-media-ads/\">social ads</a> are bought in an auction. You bid, you compete, and you get whatever reach the auction gives you."],
  ['p', "A takeover works differently. You buy a fixed slot, such as First Story (the first ad people see in Stories) or First Commercial (the first ad in Snapchat's shows), for a whole day. Nobody else gets it."],
  ['p', "In October 2025, Snap and Publicis Media published " + a('an analysis of takeover campaigns', U['publicis']) + " across the Middle East and North Africa (MENA) from late 2024. It found:"],
  ['ul', [
