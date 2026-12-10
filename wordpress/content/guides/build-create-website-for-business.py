@@ -1,6 +1,6 @@
 """Builds content/guides/create-website-for-business.json from the approved Claude doc
-"How to Create a Website for Your Business" (8 Dec 2026), with an intro and FAQ added for the keyword
-"create a website for your business". Usage: python3 build-create-website-for-business.py <out.json>
+"How to Create a Website for Your Business" (8 Dec 2026), with an intro and FAQ added for the keywords
+"how to create a website" and "create a website for your business". Usage: python3 build-create-website-for-business.py <out.json>
 Block types are rendered by wordpress/build/pages/guides.php."""
 import json, sys
 
@@ -25,7 +25,7 @@ CB = 'https://costbench.com/software/cms/wordpress-com/free-plan'
 GSC = 'https://search.google.com/search-console'
 
 b = [
- ['intro', "This guide shows you how to create a website for your business on WordPress, from buying the domain to showing up on Google. It's written for beginners and uses Hostinger for hosting. Other hosts work the same way, with different menu names."],
+ ['intro', "Here's how to create a website for your business on WordPress, step by step, from buying the domain to showing up on Google. It's written for beginners and uses Hostinger for hosting. Other hosts work the same way, with different menu names."],
 
  ['part', '', 'At a glance', 'at-a-glance'],
  ['p', "You finish with a live business website on your own domain, with Home, About, Services and Contact pages, a contact form, the padlock (HTTPS) and Google tools that show you who visits."],
@@ -74,7 +74,7 @@ b = [
    ['p', "In your domain settings, switch on " + b_('Auto-renew') + ". If the domain lapses, your website and email go offline."],
    ['check', "Your domain shows as " + b_('Active') + " in your hosting account."]]],
 
- ['part', '3', 'Build your site on WordPress', 'part-3'],
+ ['part', '3', 'Create your website on WordPress', 'part-3'],
  ['step', '3.1', 'Install WordPress', [
    ['p', "In hPanel, go to " + b_('Websites → Add website') + " and choose " + b_('WordPress') + ". Pick your domain, enter your email and a password (or click " + b_('Generate password') + "), then click " + b_('Edit') + " and change the username to anything except " + c_('admin') + " (" + a('Hostinger docs', HOST) + ")."],
    ['figure', 'hostinger-wordpress-setup-steps'],
@@ -184,14 +184,15 @@ b = [
    ['Ask for reviews', "Ask every happy customer for a Google review."],
  ]],
 
- ['part', '', 'Questions about creating a business website', 'faq'],
+ ['part', '', 'How to create a website: common questions', 'faq'],
  ['faq', [
-   ['How do I create a website for my business?', "Plan your pages, buy a WordPress hosting plan with your domain, install WordPress, build Home, About, Services and Contact pages, check the padlock and contact form, then connect Google Search Console and Google Analytics. Each phase of this guide ends with a checkpoint so you know it worked."],
-   ['How long does it take to make a business website?', "About an afternoon to get the site live if you follow the steps in order, then a day or two to write and polish your pages."],
-   ['Do I need to know how to code?', "No. Your host installs WordPress for you, and you build pages, menus and forms from the WordPress dashboard by clicking and typing."],
-   ['How much does a small business website cost?', "You pay for a domain every year and for a WordPress hosting plan. WordPress itself is free, and the plugins in this guide (WPForms, Yoast SEO, Site Kit by Google and WP Mail SMTP) have free versions. Choose a hosting plan that includes a free SSL certificate and backups."],
-   ['Can I make a business website for free?', "You can practise on WordPress.com's free plan, but your address ends in wordpress.com, it shows ads and you can't add plugins (" + a('CostBench', CB) + "). For a business, use your own domain and hosting."],
-   ['How do I get my business website on Google?', "Make sure " + b_('Discourage search engines from indexing this site') + " is unticked, verify your domain in Google Search Console, submit your sitemap and add your website to your Google Business Profile. Search Console's " + b_('Pages') + " report usually starts listing your pages within a week."],
+   ['How do I create a website?', "To create a website, plan your pages, buy a WordPress hosting plan with your domain, install WordPress, build Home, About, Services and Contact pages, check the padlock and contact form, then connect Google Search Console and Google Analytics. Each phase of this guide ends with a checkpoint so you know it worked."],
+   ['What is the easiest way to create a website?', "For most beginners it's WordPress on a hosting plan that installs WordPress for you, as in this guide. You build pages by clicking and typing, and you own the site. All-in-one website builders are simpler to start but harder to move to another host later."],
+   ['How long does it take to create a website?', "About an afternoon to get the site live if you follow the steps in order, then a day or two to write and polish your pages."],
+   ['Do I need to know how to code to create a website?', "No. Your host installs WordPress for you, and you build pages, menus and forms from the WordPress dashboard by clicking and typing."],
+   ['How much does it cost to create a website?', "You pay for a domain every year and for a WordPress hosting plan. WordPress itself is free, and the plugins in this guide (WPForms, Yoast SEO, Site Kit by Google and WP Mail SMTP) have free versions. Choose a hosting plan that includes a free SSL certificate and backups."],
+   ['Can I create a website for free?', "You can practise on WordPress.com's free plan, but your address ends in wordpress.com, it shows ads and you can't add plugins (" + a('CostBench', CB) + "). For a business, use your own domain and hosting."],
+   ['How do I get my website on Google?', "Make sure " + b_('Discourage search engines from indexing this site') + " is unticked, verify your domain in Google Search Console, submit your sitemap and add your website to your Google Business Profile. Search Console's " + b_('Pages') + " report usually starts listing your pages within a week."],
  ]],
 
  ['part', '', 'Sources', 'sources', 'References'],

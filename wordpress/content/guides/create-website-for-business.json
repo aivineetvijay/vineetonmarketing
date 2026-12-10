@@ -1,7 +1,7 @@
 [
 [
 "intro",
-"This guide shows you how to create a website for your business on WordPress, from buying the domain to showing up on Google. It's written for beginners and uses Hostinger for hosting. Other hosts work the same way, with different menu names."
+"Here's how to create a website for your business on WordPress, step by step, from buying the domain to showing up on Google. It's written for beginners and uses Hostinger for hosting. Other hosts work the same way, with different menu names."
 ],
 [
 "part",
@@ -183,7 +183,7 @@
 [
 "part",
 "3",
-"Build your site on WordPress",
+"Create your website on WordPress",
 "part-3"
 ],
 [
@@ -620,34 +620,38 @@
 [
 "part",
 "",
-"Questions about creating a business website",
+"How to create a website: common questions",
 "faq"
 ],
 [
 "faq",
 [
 [
-"How do I create a website for my business?",
-"Plan your pages, buy a WordPress hosting plan with your domain, install WordPress, build Home, About, Services and Contact pages, check the padlock and contact form, then connect Google Search Console and Google Analytics. Each phase of this guide ends with a checkpoint so you know it worked."
+"How do I create a website?",
+"To create a website, plan your pages, buy a WordPress hosting plan with your domain, install WordPress, build Home, About, Services and Contact pages, check the padlock and contact form, then connect Google Search Console and Google Analytics. Each phase of this guide ends with a checkpoint so you know it worked."
 ],
 [
-"How long does it take to make a business website?",
+"What is the easiest way to create a website?",
+"For most beginners it's WordPress on a hosting plan that installs WordPress for you, as in this guide. You build pages by clicking and typing, and you own the site. All-in-one website builders are simpler to start but harder to move to another host later."
+],
+[
+"How long does it take to create a website?",
 "About an afternoon to get the site live if you follow the steps in order, then a day or two to write and polish your pages."
 ],
 [
-"Do I need to know how to code?",
+"Do I need to know how to code to create a website?",
 "No. Your host installs WordPress for you, and you build pages, menus and forms from the WordPress dashboard by clicking and typing."
 ],
 [
-"How much does a small business website cost?",
+"How much does it cost to create a website?",
 "You pay for a domain every year and for a WordPress hosting plan. WordPress itself is free, and the plugins in this guide (WPForms, Yoast SEO, Site Kit by Google and WP Mail SMTP) have free versions. Choose a hosting plan that includes a free SSL certificate and backups."
 ],
 [
-"Can I make a business website for free?",
+"Can I create a website for free?",
 "You can practise on WordPress.com's free plan, but your address ends in wordpress.com, it shows ads and you can't add plugins (<a href=\"https://costbench.com/software/cms/wordpress-com/free-plan\">CostBench</a>). For a business, use your own domain and hosting."
 ],
 [
-"How do I get my business website on Google?",
+"How do I get my website on Google?",
 "Make sure <strong>Discourage search engines from indexing this site</strong> is unticked, verify your domain in Google Search Console, submit your sitemap and add your website to your Google Business Profile. Search Console's <strong>Pages</strong> report usually starts listing your pages within a week."
 ]
 ]
