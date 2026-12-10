@@ -11,7 +11,9 @@ $posts = array(
 		't' => 'Zero-click search: not every search deserves a click.',
 		'dek' => 'Zero-click search is when Google answers a query without sending a visit. You can’t win every click back, so sort your queries into Answer, Shortlist and Book, and fight for the clicks that pay.',
 		'min' => 8, 'tone' => 'blue', 'fmt' => 'Guide', 'body_src' => 'zero-click-search',
-		/* Banner to come (Vineet will supply it); until then the blue tone tile is the banner and featured image. */
+		/* Banners (uploaded 10 Dec 2026; sources assets/essays/zero-click-search-banner-*.webp): 1534 = 1600x533 desktop, 1535 = 1600x1000 mobile + featured (artwork extended upward to 16:10 so the mobile crop keeps the title). */
+		'banner' => array( 1534, 1535 ), 'thumb' => 1535,
+		'banner_alt' => 'Zero-click search illustrated: Vineet Vijay beside the words Zero-Click Search, get discovered even when users don’t click',
 		'related' => array( 'rank-in-ai-overviews', 'ai-visibility-score', 'on-page-seo-ai-search', 'digital-marketing-for-doctors' ),
 		'promo' => array( 'url' => '/ai-tools/llms-txt-generator/healthcare/', 'title' => 'llms.txt for Healthcare', 'text' => 'Help AI engines describe your hospital or clinic correctly, in two minutes.', 'cta' => 'Try the generator →' ) ),
 	array( 'slug' => 'target-audience', 'y' => 'Dec ’26', 'date' => 'December 7, 2026', 'iso' => '2026-12-07 06:00:00', 'cat' => 'Strategy',
