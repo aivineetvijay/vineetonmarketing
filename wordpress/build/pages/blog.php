@@ -6,6 +6,13 @@
  */
 $tone = array( 'deep' => 118, 'blue' => 115, 'warm' => 116, 'mono' => 117, 'mint' => 121, 'sand' => 122, 'rose' => 120, 'pearl' => 119 );
 $posts = array(
+	array( 'slug' => 'google-business-profile-doctors-uae', 'y' => 'Dec ’26', 'date' => 'December 17, 2026', 'iso' => '2026-12-17 09:00:00', 'cat' => 'SEO',
+		'tags' => array( 'SEO' ),
+		't' => 'Google Business Profile for UAE doctors, done right.',
+		'dek' => 'Most doctors in the UAE should have their own Google Business Profile at the facility where they’re licensed. Here’s how to set it up and stay within Google’s and the regulators’ rules.',
+		'min' => 5, 'tone' => 'rose', 'fmt' => 'Guide', 'body_src' => 'google-business-profile-doctors-uae',
+		/* Banner to come (Vineet will supply it); until then the rose tone tile is the banner and featured image. Promo: default llms.txt generator (no doctor presence checker page yet). */
+		'related' => array( 'sameas-schema', 'schema-markup-ai-visibility', 'rank-in-ai-overviews', 'schema-markup-for-real-estate' ) ),
 	array( 'slug' => 'zero-click-search', 'y' => 'Dec ’26', 'date' => 'December 10, 2026', 'iso' => '2026-12-10 03:00:00', 'cat' => 'SEO',
 		'tags' => array( 'SEO' ),
 		't' => 'Zero-click search: not every search deserves a click.',
