@@ -59,9 +59,9 @@ $vv_essay_classes = array(
 	'art-shot-sm'       => 'max-width: 800px;',
 	'art-cta'           => 'display: flex; flex-direction: column; gap: 10px; padding: 24px 0px 0px 0px; margin: 16px 0px 0px 0px; border-width: 1px 0px 0px 0px; border-style: solid; border-color: var(--color-hairline);',
 	'art-cta-link'      => 'font-family: var(--font-text); font-size: 17px; font-weight: 600; color: var(--color-primary); line-height: 1.4; &:hover { color: var(--color-primary-focus); }',
-	/* Hook cards (['cards', [[number, title, text, try, link], ...]]): a wrapping row of bordered cards, two per row on desktop, one on mobile. */
+	/* Hook cards (['cards', [[number, title, text, try, link], ...]]): a wrapping row of bordered cards, exactly two per row on desktop (40% basis), one on mobile. */
 	'hk-grid'           => 'display: flex; flex-direction: row; flex-wrap: wrap; gap: 16px; padding: 0px; margin: 8px 0px 0px 0px;',
-	'hk-card'           => 'display: flex; flex-direction: column; gap: 10px; flex: 1 1 280px; min-width: 0px; padding: 20px 20px 20px 20px; border-width: 1px; border-style: solid; border-color: var(--color-hairline); border-radius: 12px; @media(--mobile){ padding: 18px 18px 18px 18px; }',
+	'hk-card'           => 'display: flex; flex-direction: column; gap: 10px; flex: 1 1 40%; min-width: 0px; padding: 20px 20px 20px 20px; border-width: 1px; border-style: solid; border-color: var(--color-hairline); border-radius: 12px; @media(--mobile){ flex: 1 1 100%; padding: 18px 18px 18px 18px; }',
 	'hk-num'            => 'font-family: var(--font-mono); font-size: 12px; color: var(--color-primary); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2;',
 	'hk-title'          => 'font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--color-ink); letter-spacing: -0.01em; line-height: 1.3; @media(--mobile){ font-size: 18px; }',
 	'hk-text'           => 'font-family: var(--font-text); font-size: 16px; color: var(--color-ink-muted-80); letter-spacing: -0.01em; line-height: 1.55;',
