@@ -6,8 +6,8 @@
  */
 $tone = array( 'deep' => 118, 'blue' => 115, 'warm' => 116, 'mono' => 117, 'mint' => 121, 'sand' => 122, 'rose' => 120, 'pearl' => 119 );
 $posts = array(
-	array( 'slug' => 'viral-hooks-of-2026', 'y' => 'Dec ’26', 'date' => 'December 29, 2026', 'iso' => '2026-12-29 07:00:00', 'cat' => 'Strategy',
-		'tags' => array( 'Strategy' ),
+	array( 'slug' => 'viral-hooks-of-2026', 'y' => 'Dec ’26', 'date' => 'December 29, 2026', 'iso' => '2026-12-29 07:00:00', 'cat' => 'Social Media',
+		'tags' => array( 'Social Media' ),
 		't' => '20 social media hooks that blew up in 2026.',
 		'dek' => 'The social media hooks that blew up in 2026 are the ones you can finish in your head. Here are 20, with a simple example of each.',
 		'min' => 7, 'tone' => 'sand', 'fmt' => 'Guide', 'body_src' => 'viral-hooks-of-2026',
@@ -241,7 +241,7 @@ $posts = array(
 			array( 'p', 'Brands love a content audit. They will spend a quarter on it. Almost nobody runs a rendering audit, which is where most of the actual SEO debt lives.' ),
 		) ),
 );
-$categories = array( 'AI in Marketing', 'SEO', 'Paid Media', 'Strategy', 'Measurement' );
+$categories = array( 'AI in Marketing', 'SEO', 'Paid Media', 'Social Media', 'Strategy', 'Measurement' );
 $cat_ids = array();
 foreach ( $categories as $c ) {
 	$term = term_exists( $c, 'category' );
