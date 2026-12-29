@@ -37,12 +37,12 @@ VIDEOS = {
 }
 
 def hook(n, line, why, example):
-    out = [['h3s', '%d. %s' % (n, line)], ['p', why], ['p', '<strong>Try:</strong> ' + example]]
+    """One hook card; consecutive cards are merged into a single 'cards' block (a 2-column grid) below."""
+    watch = ''
     if n in VIDEOS:
         vid, title, channel = VIDEOS[n]
-        link = '<a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">%s</a>' % (vid, title.replace('&', '&amp;'))
-        out.append(['cite', '\u25b6 Watch it in action: ' + link + ' (' + channel + ', YouTube)'])
-    return out
+        watch = '\u25b6 Watch an example: <a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">%s</a> (%s, YouTube)' % (vid, title.replace('&', '&amp;'), channel)
+    return [['_card', ['Hook %02d' % n, line, why, '<strong>Try:</strong> ' + example, watch]]]
 
 toc = [
     ['What is a social media hook?', 'what-is-a-hook'],
@@ -145,4 +145,14 @@ b = [
  ['p', "Yes, but adjust how it appears. In a Reel or TikTok, say the hook and show it on screen. In a carousel, make it the cover. On LinkedIn, make it the first line, above the \u201csee more\u201d cut. The idea can stay the same while the wording fits the platform."],
  ['cta', "Which hook made you stop scrolling this year?", "Pick one from this list, add your own five words, and try it this week. If it works, or if it flops completely, write to me. I\u2019d genuinely love to hear how it goes.", 'Get in touch &rarr;', SITE + '/contact/'],
 ]
+merged = []
+for blk in b:
+    if blk[0] == '_card':
+        if merged and merged[-1][0] == 'cards':
+            merged[-1][1].append(blk[1])
+        else:
+            merged.append(['cards', [blk[1]]])
+    else:
+        merged.append(blk)
+b = merged
 json.dump(b, open(sys.argv[1], 'w'), ensure_ascii=True)

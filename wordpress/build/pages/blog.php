@@ -462,6 +462,22 @@ foreach ( $posts as $k => $p ) {
 				/* FAQPage schema comes from the vv_faq post meta (vv-schema.php), so the widget's own FAQ schema stays off. */
 				$body[] = vv_n( 'e-accordion', "Body $i FAQ Accordion", array( 'acc' ), array( 'default_state' => 'first_expanded', 'max_expanded' => 'one', 'show_icon' => true, 'faq_schema' => false ), $items );
 				break;
+			/* Card grid: ['cards', [[number, title (h3), text, try line, link line or ''], ...]]. */
+			case 'cards':
+				$cards = array(); $j = 0;
+				foreach ( $b[1] as $cd ) {
+					$j++;
+					$kids = array(
+						vv_p( "Body $i Card $j Number", $cd[0], array( 'hk-num' ) ),
+						vv_h( "Body $i Card $j Title", $cd[1], array( 'hk-title' ), 'h3' ),
+						vv_p( "Body $i Card $j Text", $cd[2], array( 'hk-text' ) ),
+						vv_p( "Body $i Card $j Try", $cd[3], array( 'hk-try' ) ),
+					);
+					if ( '' !== $cd[4] ) { $kids[] = vv_p( "Body $i Card $j Link", $cd[4], array( 'hk-watch' ) ); }
+					$cards[] = vv_f( "Body $i Card $j", array( 'hk-card' ), $kids );
+				}
+				$body[] = vv_f( "Body $i Cards", array( 'hk-grid' ), $cards );
+				break;
 			case 'figure':
 				$fig = $p['figures'][ $b[1] ];
 				$body[] = vv_f( "Body $i Screenshot", array( 'art-figure' ), array(
