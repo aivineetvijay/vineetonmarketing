@@ -11,8 +11,38 @@ def a(text, href):
 SITE = 'https://vineetonmarketing.com'
 VIRALAPP = 'https://viral.app/blog/insights/tiktok-hooks-vs-instagram-hooks'
 
+# One real YouTube example per hook (checked live via YouTube oEmbed on 29 Dec 2026; titles as published).
+# Hook 11 has none on purpose: the examples found made income claims the post can't vouch for.
+# Hook 4's example is a close variant ("If you own a watch, stop doing this").
+VIDEOS = {
+    1: ('hADSIeb7-8U', 'Stop Scrolling If You Use A Mac: 4 Claude Code Tricks', 'Jonathan Acu\u00f1a'),
+    2: ('tUHhCNsr2l4', 'If You\u2019re Always the Planner, Watch This', 'The Financial Diet'),
+    3: ('C0vuwyYS4zQ', 'This is Your Sign! Plan the Perfect Arcade Date at Fun City', 'Fun City India'),
+    4: ('Vbrw7ktmQ_w', 'If You Own a Watch, Stop Doing This', 'Secondhand Rich'),
+    5: ('z5sGKgh_XTc', 'Nobody Is Talking About These 2027 Movies', 'Frame Rate'),
+    6: ('l7UU-hWgGgg', 'Wait For It\u2026 Most Satisfying Kindness', 'Dulcet Motives'),
+    7: ('Db2tBDuAi2s', 'Watch this BEFORE You Buy a Car!', 'Chris D. Roberts'),
+    8: ('baX1V2Pj4tY', 'Car Battery Installation: You\u2019re Doing It WRONG!', 'Simple Auto Tips'),
+    9: ('w3fHIE-VbmU', 'Day 1 of Trying to Pay Off $6,000 in Debt Using YouTube', 'debttozero'),
+    10: ('2nUfcKSfat4', 'I Quit My Job & Went All In On My Dreams. Here\u2019s What Happened', 'Seve, Sunny Kind Journey'),
+    12: ('JrlaBwuJhjM', 'How It Started vs. How It\u2019s Going', 'Scentsy'),
+    13: ('rAV2XUNiHCw', 'Unpopular Opinion, Hear Me Out!', 'Miya Moore'),
+    14: ('2-AQVKGr6ZQ', 'Am I the only one who does this?!', 'JennKindaExists'),
+    15: ('e287NshpzeQ', 'Get ready with me while I tell you things you might not know about me', 'Rebecca-Louise'),
+    16: ('uJ5Az-2Cyjo', 'A Day in My Life as a Cabin Crew Mom', 'FlywithTasleem'),
+    17: ('OEU_egoq2sg', '5 Things I Wish I Knew Before Starting A Business', 'Kelvin McNeil'),
+    18: ('qFICfGD9A00', 'I tried YouTube Premium Lite\u2026 (So You Don\u2019t Have To)', 'Cameron Dougherty Tech'),
+    19: ('Akq27QOGdY0', '5 Things I Would Never Do As A Dentist', 'Concierge Dentistry'),
+    20: ('zuMlA5mLODg', '3 mistakes you\u2019re making with uncountable nouns', 'BBC Learning English'),
+}
+
 def hook(n, line, why, example):
-    return [['h3s', '%d. %s' % (n, line)], ['p', why], ['p', '<em>Try:</em> ' + example]]
+    out = [['h3s', '%d. %s' % (n, line)], ['p', why], ['p', '<strong>Try:</strong> ' + example]]
+    if n in VIDEOS:
+        vid, title, channel = VIDEOS[n]
+        link = '<a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">%s</a>' % (vid, title.replace('&', '&amp;'))
+        out.append(['cite', '\u25b6 Watch it in action: ' + link + ' (' + channel + ', YouTube)'])
+    return out
 
 toc = [
     ['What is a social media hook?', 'what-is-a-hook'],
@@ -29,6 +59,7 @@ toc = [
 b = [
  ['p', "<strong>My first list for this post was built on view counts. One hook on it, \u201cHair color hack\u201d, had 38.2 million views on Instagram, and I couldn\u2019t remember ever seeing it. So I threw that list away. The viral hooks of 2026 are the ones you can finish in your head: \u201cHear me out\u201d, \u201cThis is your sign to...\u201d, \u201cDay 1 of...\u201d. Here are 20 of them, why each one works, and how to make it yours.</strong>"],
  ['p', "Most of these lines weren\u2019t born in 2026. They\u2019re the ones that kept turning up all year. So how do you use a line everyone knows without sounding like everyone else? That\u2019s what the examples are for."],
+ ['p', "Each hook below comes with three things: why it works, a line you can adapt, and, for most, a real video that opens with it."],
  ['box', 'Key takeaways', 'ul', [
    "A big view count doesn\u2019t mean people remember the hook. Familiar lines stay because thousands of creators repeat them.",
    "The 20 hooks fall into five types: direct, curious, story, friendly and expert.",
