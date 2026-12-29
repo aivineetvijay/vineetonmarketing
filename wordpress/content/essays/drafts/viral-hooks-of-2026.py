@@ -37,12 +37,12 @@ VIDEOS = {
 }
 
 def hook(n, line, why, example):
-    """One hook card; consecutive cards are merged into a single 'cards' block (a 2-column grid) below."""
-    watch = ''
+    """One table row: hook, why it works, a line to try, a real example. Consecutive rows are merged into one table per hook type."""
+    watch = '\u2014'
     if n in VIDEOS:
         vid, title, channel = VIDEOS[n]
-        watch = '\u25b6 Watch an example: <a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">%s</a> (%s, YouTube)' % (vid, title.replace('&', '&amp;'), channel)
-    return [['_card', ['Hook %02d' % n, line, why, '<strong>Try:</strong> ' + example, watch]]]
+        watch = '<a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">%s</a> (%s)' % (vid, title.replace('&', '&amp;'), channel)
+    return [['_row', ['<strong>%d. %s</strong>' % (n, line), why, example, watch]]]
 
 toc = [
     ['What is a social media hook?', 'what-is-a-hook'],
@@ -59,7 +59,7 @@ toc = [
 b = [
  ['p', "<strong>My first list for this post was built on view counts. One hook on it, \u201cHair color hack\u201d, had 38.2 million views on Instagram, and I couldn\u2019t remember ever seeing it. So I threw that list away. The viral hooks of 2026 are the ones you can finish in your head: \u201cHear me out\u201d, \u201cThis is your sign to...\u201d, \u201cDay 1 of...\u201d. Here are 20 of them, why each one works, and how to make it yours.</strong>"],
  ['p', "Most of these lines weren\u2019t born in 2026. They\u2019re the ones that kept turning up all year. So how do you use a line everyone knows without sounding like everyone else? That\u2019s what the examples are for."],
- ['p', "Each hook below comes with three things: why it works, a line you can adapt, and, for most, a real video that opens with it."],
+ ['p', "Each table below covers four hooks: why each one works, a line you can adapt, and, for most, a real video that opens with it."],
  ['box', 'Key takeaways', 'ul', [
    "A big view count doesn\u2019t mean people remember the hook. Familiar lines stay because thousands of creators repeat them.",
    "The 20 hooks fall into five types: direct, curious, story, friendly and expert.",
@@ -145,13 +145,14 @@ b = [
  ['p', "Yes, but adjust how it appears. In a Reel or TikTok, say the hook and show it on screen. In a carousel, make it the cover. On LinkedIn, make it the first line, above the \u201csee more\u201d cut. The idea can stay the same while the wording fits the platform."],
  ['cta', "Which hook made you stop scrolling this year?", "Pick one from this list, add your own five words, and try it this week. If it works, or if it flops completely, write to me. I\u2019d genuinely love to hear how it goes.", 'Get in touch &rarr;', SITE + '/contact/'],
 ]
+HEAD = ['Hook', 'Why it works', 'Try it', 'Example video']
 merged = []
 for blk in b:
-    if blk[0] == '_card':
-        if merged and merged[-1][0] == 'cards':
-            merged[-1][1].append(blk[1])
+    if blk[0] == '_row':
+        if merged and merged[-1][0] == 'table' and merged[-1][1] is HEAD:
+            merged[-1][2].append(blk[1])
         else:
-            merged.append(['cards', [blk[1]]])
+            merged.append(['table', HEAD, [blk[1]]])
     else:
         merged.append(blk)
 b = merged
