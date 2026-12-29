@@ -6,12 +6,21 @@
  */
 $tone = array( 'deep' => 118, 'blue' => 115, 'warm' => 116, 'mono' => 117, 'mint' => 121, 'sand' => 122, 'rose' => 120, 'pearl' => 119 );
 $posts = array(
+	array( 'slug' => 'viral-hooks-of-2026', 'y' => 'Dec ’26', 'date' => 'December 29, 2026', 'iso' => '2026-12-29 09:00:00', 'cat' => 'Strategy',
+		'tags' => array( 'Strategy' ),
+		't' => '20 social media hooks that blew up in 2026.',
+		'dek' => 'The social media hooks that blew up in 2026 are the ones you can finish in your head. Here are 20, with a simple example of each.',
+		'min' => 7, 'tone' => 'sand', 'fmt' => 'Guide', 'body_src' => 'viral-hooks-of-2026',
+		/* Primary keyword: viral hooks of 2026. Banner to come (Vineet will supply it); until then the sand tone tile is the banner and featured image. Promo: default llms.txt generator. */
+		'related' => array( 'target-audience', 'run-social-media-ads', 'snapchat-advertising-uae', 'rank-in-ai-overviews' ) ),
 	array( 'slug' => 'google-business-profile-doctors-uae', 'y' => 'Dec ’26', 'date' => 'December 17, 2026', 'iso' => '2026-12-17 09:00:00', 'cat' => 'SEO',
 		'tags' => array( 'SEO' ),
 		't' => 'Google Business Profile for UAE doctors, done right.',
 		'dek' => 'Most doctors in the UAE should have their own Google Business Profile at the facility where they’re licensed. Here’s how to set it up and stay within Google’s and the regulators’ rules.',
 		'min' => 5, 'tone' => 'rose', 'fmt' => 'Guide', 'body_src' => 'google-business-profile-doctors-uae',
-		/* Banner to come (Vineet will supply it); until then the rose tone tile is the banner and featured image. Promo: default llms.txt generator (no doctor presence checker page yet). */
+		/* Banners (uploaded 21 Dec 2026 by another session; sources assets/essays/google-business-profile-doctors-uae-banner-*.webp): 1549 = 1600x533 desktop, 1550 = 1600x1000 mobile + featured. Promo: default llms.txt generator (no doctor presence checker page yet). */
+		'banner' => array( 1549, 1550 ), 'thumb' => 1550,
+		'banner_alt' => 'Google Business Profile for doctors in the UAE illustrated: Vineet Vijay at a laptop beside the words Grow Your Practice with Google Business Profile, get found online, build patient trust and attract more patients',
 		'related' => array( 'sameas-schema', 'schema-markup-ai-visibility', 'rank-in-ai-overviews', 'schema-markup-for-real-estate' ) ),
 	array( 'slug' => 'zero-click-search', 'y' => 'Dec ’26', 'date' => 'December 10, 2026', 'iso' => '2026-12-10 03:00:00', 'cat' => 'SEO',
 		'tags' => array( 'SEO' ),
