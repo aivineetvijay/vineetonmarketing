@@ -11,7 +11,9 @@ $posts = array(
 		't' => '20 social media hooks that blew up in 2026.',
 		'dek' => 'The social media hooks that blew up in 2026 are the ones you can finish in your head. Here are 20, with a simple example of each.',
 		'min' => 7, 'tone' => 'sand', 'fmt' => 'Guide', 'body_src' => 'viral-hooks-of-2026',
-		/* Primary keyword: viral hooks of 2026. Banner to come (Vineet will supply it); until then the sand tone tile is the banner and featured image. Promo: default llms.txt generator. */
+		/* Primary keyword: viral hooks of 2026. Banners (uploaded 29 Dec 2026; sources assets/essays/viral-hooks-of-2026-banner-*.webp): 1561 = 1600x533 desktop, 1562 = 1600x1000 mobile + featured. Promo: default llms.txt generator. */
+		'banner' => array( 1561, 1562 ), 'thumb' => 1562,
+		'banner_alt' => 'Viral hooks of 2026 illustrated: Vineet Vijay with arms crossed beside the words 20 hooks that blew up in 2026',
 		'related' => array( 'target-audience', 'run-social-media-ads', 'snapchat-advertising-uae', 'rank-in-ai-overviews' ) ),
 	array( 'slug' => 'google-business-profile-doctors-uae', 'y' => 'Dec ’26', 'date' => 'December 17, 2026', 'iso' => '2026-12-17 09:00:00', 'cat' => 'SEO',
 		'tags' => array( 'SEO' ),
