@@ -143,20 +143,6 @@ function vv_acc_item( $l, $item_c, $head_c, $num, $num_c, $title, $title_c, $ico
 	) );
 }
 
-/** Subscribe band: the form area is left as an empty, named slot for a real form. */
-function vv_subscribe( $p ) {
-	return vv_f( "$p Subscribe", array( 'section', 'bg-ink' ), array( vv_f( "$p Subscribe Inner", array( 'wrap' ), array(
-		vv_f( "$p Subscribe Split", array( 'split' ), array(
-			vv_f( "$p Subscribe Copy", array( 'col-6w' ), array(
-				vv_p( "$p Subscribe Eyebrow", 'Subscribe', array( 't-mono', 'muted-on-dark' ) ),
-				vv_title_block( "$p Subscribe", 'New essays,', 'in your inbox.', true, 't-display', 'h2', array( 'mt-24' ) ),
-				vv_p( "$p Subscribe Text", 'Once every fortnight. The essay only — no newsletter, no promotion.', array( 't-body', 'muted-on-dark', 'measure-440', 'mt-32' ) ),
-			), array(), vv_ix() ),
-			vv_f( "$p Subscribe Form Slot", array( 'col-5w', 'form-slot' ) ),
-		) ),
-	) ) ), array( 'tag' => 'section' ), null, 'subscribe' );
-}
-
 /* ---------- Compile + run ---------- */
 
 function vv_compile( $node, &$acc ) {

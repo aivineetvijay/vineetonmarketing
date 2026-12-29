@@ -250,7 +250,6 @@ $out['blog'] = array( 'id' => $blog_id, 'result' => vv_build( $blog_id, array(
 			} ),
 		) ),
 	), array( 'tag' => 'section' ) ),
-	vv_subscribe( 'Blog' ),
 ), 'document', 'replace_children' ) );
 
 /* ---------- Essays ---------- */
@@ -489,7 +488,6 @@ foreach ( $posts as $k => $p ) {
 				), array( 'tag' => 'aside' ) ),
 			) ),
 		) ) ), array( 'tag' => 'section' ) ),
-		vv_subscribe( 'Article' ),
 	);
 	$out[ $p['slug'] ] = array( 'id' => $p['id'], 'result' => vv_build( $p['id'], $nodes, 'document', 'replace_children' ) );
 }

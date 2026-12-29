@@ -1,8 +1,8 @@
 <?php
 /**
  * Privacy policy (/privacy-policy/). Reuses WordPress's privacy page (ID 3, set as the site's privacy policy page)
- * and the essay text classes. Describes what the site actually does: contact form and email, the Hostinger Reach
- * newsletter, Google Analytics through Google Tag Manager (loaded on first interaction or after 10 seconds),
+ * and the essay text classes. Describes what the site actually does: contact form and email,
+ * Google Analytics through Google Tag Manager (loaded on first interaction or after 10 seconds),
  * Hostinger hosting logs, and the llms.txt generators and UTM builders, which keep entries in the visitor's browser only.
  */
 $id = vv_new( 'Privacy Policy', 'privacy-policy' );
@@ -27,7 +27,6 @@ $sections = array(
 	array( 'What I collect and why', 'collect', array(
 		array( 'ul', array(
 			'<strong>When you contact me.</strong> If you use the contact form, email or call me, I receive your name, email address and whatever you write. I use it only to reply and to continue the conversation. The form sends your message to my email inbox.',
-			'<strong>When you subscribe.</strong> If you sign up for new essays or tools, I receive your email address. I use it only to send what you signed up for. Every email has an unsubscribe link.',
 			'<strong>When you read the site.</strong> Google Analytics, loaded through Google Tag Manager, records which pages are visited, how visitors arrived, and general device, browser and approximate location details. I use it to understand which writing and tools are useful. It loads on your first scroll, tap or click, or after 10 seconds on a page.',
 			'<strong>When your browser requests a page.</strong> My hosting provider keeps standard server logs, including IP address, browser and the page requested, to run the site securely and keep it fast.',
 		) ),
@@ -35,20 +34,20 @@ $sections = array(
 		array( 'p', 'I do not sell or rent personal information, and I do not knowingly collect information from children under 16.' ),
 	) ),
 	array( 'Legal basis', 'basis', array(
-		array( 'p', 'Where data protection law asks for a legal basis, I rely on your consent for the newsletter and, where required, for analytics, and on my legitimate interest in replying to messages, understanding how the site is used and keeping it secure. This applies under the UAE Personal Data Protection Law and, for visitors in the EU or UK, the GDPR.' ),
+		array( 'p', 'Where data protection law asks for a legal basis, I rely on your consent for analytics, where required, and on my legitimate interest in replying to messages, understanding how the site is used and keeping it secure. This applies under the UAE Personal Data Protection Law and, for visitors in the EU or UK, the GDPR.' ),
 	) ),
 	array( 'Cookies', 'cookies', array(
 		array( 'p', 'Google Analytics sets first-party cookies (named <em>_ga</em> and <em>_ga_</em> followed by an ID) to tell visits apart. They last up to two years unless you clear them. The site itself does not set marketing cookies for visitors. You can block or delete cookies in your browser settings, or install Google’s ' . $a( 'Analytics opt-out add-on', 'https://tools.google.com/dlpage/gaoptout' ) . '.' ),
 	) ),
 	array( 'Who processes it for me', 'processors', array(
 		array( 'ul', array(
-			'<strong>Hostinger</strong>: website hosting, content delivery and the newsletter (Hostinger Reach).',
+			'<strong>Hostinger</strong>: website hosting and content delivery.',
 			'<strong>Google</strong>: Google Analytics and Google Tag Manager, and Gmail, which delivers contact-form messages and email replies.',
 		) ),
 		array( 'p', 'These providers process information on my behalf under their own terms and may store it outside the UAE. I share personal information with no one else, unless the law requires it.' ),
 	) ),
 	array( 'How long I keep it', 'retention', array(
-		array( 'p', 'Messages are kept for as long as the conversation is relevant, and deleted on request. Newsletter addresses are kept until you unsubscribe. Analytics data is kept for the retention period set in Google Analytics. Server logs are kept by Hostinger for a limited period for security.' ),
+		array( 'p', 'Messages are kept for as long as the conversation is relevant, and deleted on request. Analytics data is kept for the retention period set in Google Analytics. Server logs are kept by Hostinger for a limited period for security.' ),
 	) ),
 	array( 'Your rights', 'rights', array(
 		array( 'p', 'You can ask to see the information I hold about you, correct it, delete it, receive a copy, object to how it is used, or withdraw consent at any time. Email ' . $a( $email, 'mailto:' . $email ) . ' and I will respond within 30 days. If you are unhappy with the answer, you can complain to the UAE Data Office or, in the EU or UK, your local data protection authority.' ),
@@ -83,7 +82,7 @@ foreach ( $sections as $s ) {
 
 $nodes = array(
 	vv_hero( 'Privacy',
-		array( vv_meta_block( 'Privacy', 'Last updated', '28 October 2026' ), vv_meta_block( 'Privacy', 'Applies to', 'vineetonmarketing.com' ), vv_meta_block( 'Privacy', 'Questions', $email, true ) ),
+		array( vv_meta_block( 'Privacy', 'Last updated', '29 December 2026' ), vv_meta_block( 'Privacy', 'Applies to', 'vineetonmarketing.com' ), vv_meta_block( 'Privacy', 'Questions', $email, true ) ),
 		'Privacy', 'policy.', true,
 		'What this site collects, why, who helps me process it, and how to see or delete it. Short version: very little, never sold, and the tools keep your entries in your own browser.'
 	),

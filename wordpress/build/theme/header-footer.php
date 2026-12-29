@@ -186,9 +186,8 @@ $mega = '<!-- wp:paragraph {"style":{"typography":{"fontSize":"12px","letterSpac
 $details = '<!-- wp:group {"style":{"spacing":{"blockGap":"32px"}},"layout":{"type":"grid","minimumColumnWidth":"14rem"}} --><div class="wp-block-group">'
 	. $column( $label( 'Based' ) . $text( 'Abu Dhabi · Dubai<br>United Arab Emirates' ) )
 	. $column( $label( 'Phone' ) . $text( '<a href="tel:+971586823646">+971 58 682 3646</a>' ) )
-	/* Social icons (40px round touch targets, icon in currentColor so the footer link and hover colours apply), then Subscribe. */
-	. $column( $label( 'Elsewhere' ) . $social . '<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"12px","bottom":"0"}}}} --><p style="margin-top:12px;margin-bottom:0">'
-		. '<a href="' . esc_url( home_url( '/writing/#subscribe' ) ) . '">Subscribe</a></p><!-- /wp:paragraph -->' )
+	/* Social icons (40px round touch targets, icon in currentColor so the footer link and hover colours apply). */
+	. $column( $label( 'Elsewhere' ) . $social )
 	. $column( $label( 'Status' ) . $text( '<mark style="background-color:rgba(0,0,0,0);color:#1f8a5b" class="has-inline-color">●</mark> Open to new conversations' ) )
 	. '</div><!-- /wp:group -->';
 
