@@ -34,7 +34,9 @@ $ops = array();
 foreach ( $vv_essay_classes as $label => $css ) {
 	$ops[] = isset( $existing[ $label ] ) ? array( 'action' => 'update', 'id' => $existing[ $label ], 'css' => $css, 'mode' => 'replace' ) : array( 'action' => 'create', 'label' => $label, 'css' => $css );
 }
-$classes = wp_get_ability( 'elementor/manage-classes' )->execute( array( 'operations' => $ops ) );
+/* manage-classes accepts at most 50 operations per call, so send them in chunks. */
+$classes = array();
+foreach ( array_chunk( $ops, 50 ) as $chunk ) { $classes[] = wp_get_ability( 'elementor/manage-classes' )->execute( array( 'operations' => $chunk ) ); }
 
 /* 2. Essay bodies from JSON. */
 $vv_essay_bodies = array();
