@@ -7,7 +7,7 @@
 $tone = array( 'deep' => 118, 'blue' => 115, 'warm' => 116, 'mono' => 117, 'mint' => 121, 'sand' => 122, 'rose' => 120, 'pearl' => 119 );
 $posts = array(
 	array( 'slug' => 'viral-hooks-of-2026', 'y' => 'Dec ’26', 'date' => 'December 29, 2026', 'iso' => '2026-12-29 07:00:00', 'cat' => 'Social Media',
-		'tags' => array( 'Social Media' ),
+		'tags' => array( 'Social Media', 'Strategy' ), 'also_cats' => array( 'Strategy' ),
 		't' => '20 social media hooks that blew up in 2026.',
 		'dek' => 'The social media hooks that blew up in 2026 are the ones you can finish in your head. Here are 20, with a simple example of each.',
 		'min' => 7, 'tone' => 'sand', 'fmt' => 'Guide', 'body_src' => 'viral-hooks-of-2026',
@@ -249,6 +249,10 @@ foreach ( $categories as $c ) {
 	$cat_ids[ $c ] = (int) ( is_array( $term ) ? $term['term_id'] : $term );
 }
 
+/* A post's categories: its primary 'cat' plus any 'also_cats' (it is listed under those tabs too; cards show 'cat'). */
+$in_cat = function ( $p, $c ) { return $p['cat'] === $c || in_array( $c, $p['also_cats'] ?? array(), true ); };
+$post_cats = function ( $p ) use ( $cat_ids ) { return array_values( array_unique( array_map( function ( $c ) use ( $cat_ids ) { return $cat_ids[ $c ]; }, array_merge( array( $p['cat'] ), $p['also_cats'] ?? array() ) ) ) ); };
+
 /* Essays whose body comes from a JSON block file: the runner passes them in $vv_essay_bodies. */
 foreach ( $posts as $k => $p ) {
 	if ( isset( $p['body_src'] ) ) {
@@ -279,7 +283,7 @@ foreach ( $posts as $k => $p ) {
 	}
 	$pid = vv_new( wp_strip_all_tags( $p['t'] ), $p['slug'], 0, 'post', array(
 		'post_date' => $p['iso'], 'post_date_gmt' => get_gmt_from_date( $p['iso'] ), 'edit_date' => true,
-		'post_excerpt' => $p['dek'], 'post_category' => array( $cat_ids[ $p['cat'] ] ),
+		'post_excerpt' => $p['dek'], 'post_category' => $post_cats( $p ),
 	) );
 	/* Keep title, excerpt and date in step with this file (only touched when they differ). */
 	$cur = get_post( $pid );
@@ -288,7 +292,9 @@ foreach ( $posts as $k => $p ) {
 		wp_update_post( array_merge( array( 'ID' => $pid, 'post_date_gmt' => get_gmt_from_date( $p['iso'] ), 'edit_date' => true ), $want ) );
 	}
 	/* Category and tags follow this file on every run (vv_new only sets them when the post is created). */
-	if ( wp_get_post_categories( $pid ) !== array( $cat_ids[ $p['cat'] ] ) ) { wp_set_post_categories( $pid, array( $cat_ids[ $p['cat'] ] ) ); }
+	$want_cats = $post_cats( $p ); $have_cats = wp_get_post_categories( $pid ); sort( $want_cats ); sort( $have_cats );
+	if ( $have_cats !== $want_cats ) { wp_set_post_categories( $pid, $want_cats ); }
+	if ( ! empty( $p['also_cats'] ) ) { update_post_meta( $pid, 'rank_math_primary_category', $cat_ids[ $p['cat'] ] ); } // 'cat' is the primary category (breadcrumbs, card label)
 	if ( isset( $p['tags'] ) ) { wp_set_post_tags( $pid, $p['tags'], false ); }
 	set_post_thumbnail( $pid, $p['thumb'] ?? $tone[ $p['tone'] ] );
 	$posts[ $k ]['id'] = $pid;
@@ -316,11 +322,11 @@ $feed_card = function ( $l, $p ) use ( $tone, $e ) {
 /* ---------- Blog index ---------- */
 $blog_id = vv_new( 'Writing', 'writing' ); // URL /writing/ (was /blog/, 301-redirected by mu-plugins/vv-redirects.php)
 $panels = array();
-$live_cats = array_values( array_filter( $categories, function ( $c ) use ( $posts ) { foreach ( $posts as $p ) { if ( $p['cat'] === $c ) { return true; } } return false; } ) );
+$live_cats = array_values( array_filter( $categories, function ( $c ) use ( $posts, $in_cat ) { foreach ( $posts as $p ) { if ( $in_cat( $p, $c ) ) { return true; } } return false; } ) );
 foreach ( array_merge( array( 'All' ), $live_cats ) as $cat ) {
 	$cards = array();
 	foreach ( $posts as $p ) {
-		if ( 'All' === $cat || $p['cat'] === $cat ) { $cards[] = $feed_card( "$cat · " . $p['slug'], $p ); }
+		if ( 'All' === $cat || $in_cat( $p, $cat ) ) { $cards[] = $feed_card( "$cat · " . $p['slug'], $p ); }
 	}
 	$panels[ $e( $cat ) ] = array( 'name' => 'All' === $cat ? 'All essays' : $e( $cat ), 'cards' => $cards );
 }
