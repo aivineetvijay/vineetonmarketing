@@ -19,6 +19,11 @@ $vv_essay_classes = array(
 	'art-tr'            => 'display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; padding: 12px 0px 12px 0px; border-width: 0px 0px 1px 0px; border-style: solid; border-color: var(--color-hairline); @media(--mobile){ column-gap: 14px; }',
 	'art-thr-4'         => 'display: grid; grid-template-columns: 0.8fr 1.3fr 1.1fr 1.1fr; column-gap: 20px; padding: 10px 0px 10px 0px; border-width: 0px 0px 2px 0px; border-style: solid; border-color: var(--color-ink); @media(--mobile){ display: none; }',
 	'art-tr-4'          => 'display: grid; grid-template-columns: 0.8fr 1.3fr 1.1fr 1.1fr; column-gap: 20px; padding: 12px 0px 12px 0px; border-width: 0px 0px 1px 0px; border-style: solid; border-color: var(--color-hairline); @media(--mobile){ grid-template-columns: 1fr; gap: 10px; padding: 16px 0px 16px 0px; }',
+	/* Roomy variant for list-style tables (['table', heads, rows, 'roomy']): more space between rows and columns, taller line height. */
+	'art-thr-4r'        => 'display: grid; grid-template-columns: 1fr 1.4fr 1.2fr 1.1fr; column-gap: 36px; padding: 12px 0px 12px 0px; border-width: 0px 0px 2px 0px; border-style: solid; border-color: var(--color-ink); @media(--mobile){ display: none; }',
+	'art-tr-4r'         => 'display: grid; grid-template-columns: 1fr 1.4fr 1.2fr 1.1fr; column-gap: 36px; padding: 24px 0px 24px 0px; border-width: 0px 0px 1px 0px; border-style: solid; border-color: var(--color-hairline); @media(--mobile){ grid-template-columns: 1fr; gap: 16px; padding: 24px 0px 24px 0px; }',
+	'art-td-r'          => 'font-family: var(--font-text); font-size: 15px; color: var(--color-ink-muted-80); line-height: 1.65; @media(--mobile){ font-size: 15px; }',
+	'art-cell-r'        => 'display: flex; flex-direction: column; gap: 6px; padding: 0px;',
 	'art-th'            => 'font-family: var(--font-text); font-size: 15px; font-weight: 600; color: var(--color-ink); line-height: 1.4; @media(--mobile){ font-size: 14px; }',
 	'art-td'            => 'font-family: var(--font-text); font-size: 15px; color: var(--color-ink-muted-80); line-height: 1.5; @media(--mobile){ font-size: 14px; }',
 	'art-cell'          => 'display: flex; flex-direction: column; gap: 4px; padding: 0px;',

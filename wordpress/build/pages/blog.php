@@ -422,18 +422,20 @@ foreach ( $posts as $k => $p ) {
 				$body[] = vv_p( "Body $i Code Sample", implode( '<br>', $lines ), array( 'art-code' ) );
 				break;
 			case 'table':
-				$wide = count( $b[1] ) > 2; $rows = array(); $cols = array();
+				/* Optional 4th item 'roomy': the spacious variant (wide tables only). */
+				$wide = count( $b[1] ) > 2; $roomy = $wide && 'roomy' === ( $b[3] ?? '' ); $rows = array(); $cols = array();
+				$td = $roomy ? 'art-td-r' : 'art-td';
 				foreach ( $b[1] as $c => $th ) { $cols[] = vv_p( "Body $i Table Head $c", $th, array( 'art-th' ) ); }
-				$rows[] = vv_f( "Body $i Table Head", array( $wide ? 'art-thr-4' : 'art-thr' ), $cols );
+				$rows[] = vv_f( "Body $i Table Head", array( $roomy ? 'art-thr-4r' : ( $wide ? 'art-thr-4' : 'art-thr' ) ), $cols );
 				foreach ( $b[2] as $r => $tr ) {
 					$cols = array();
-					foreach ( $tr as $c => $td ) {
+					foreach ( $tr as $c => $tdv ) {
 						/* Wide tables stack into labelled cards on mobile, so each cell carries its column label. */
 						$cols[] = $wide
-							? vv_f( "Body $i Row $r Cell $c", array( 'art-cell' ), array( vv_p( "Body $i Row $r Cell $c Label", $b[1][ $c ], array( 'art-td-label' ) ), vv_p( "Body $i Row $r Cell $c Text", $td, array( 'art-td' ) ) ) )
-							: vv_p( "Body $i Row $r Cell $c", $td, array( 'art-td' ) );
+							? vv_f( "Body $i Row $r Cell $c", array( $roomy ? 'art-cell-r' : 'art-cell' ), array( vv_p( "Body $i Row $r Cell $c Label", $b[1][ $c ], array( 'art-td-label' ) ), vv_p( "Body $i Row $r Cell $c Text", $tdv, array( $td ) ) ) )
+							: vv_p( "Body $i Row $r Cell $c", $tdv, array( 'art-td' ) );
 					}
-					$rows[] = vv_f( "Body $i Row $r", array( $wide ? 'art-tr-4' : 'art-tr' ), $cols );
+					$rows[] = vv_f( "Body $i Row $r", array( $roomy ? 'art-tr-4r' : ( $wide ? 'art-tr-4' : 'art-tr' ) ), $cols );
 				}
 				$body[] = vv_f( "Body $i Table", array( 'art-table' ), $rows );
 				break;

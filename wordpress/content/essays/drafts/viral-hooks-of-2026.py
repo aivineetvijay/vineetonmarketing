@@ -41,8 +41,8 @@ def hook(n, line, why, example):
     watch = '\u2014'
     if n in VIDEOS:
         vid, title, channel = VIDEOS[n]
-        watch = '<a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">%s</a> (%s)' % (vid, title.replace('&', '&amp;'), channel)
-    return [['_row', ['<strong>%d. %s</strong>' % (n, line), why, example, watch]]]
+        watch = '<a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">%s</a>' % (vid, title.replace('&', '&amp;'))
+    return [['_row', ['<strong>%s</strong>' % line, why, example, watch]]]
 
 toc = [
     ['What is a social media hook?', 'what-is-a-hook'],
@@ -152,7 +152,7 @@ for blk in b:
         if merged and merged[-1][0] == 'table' and merged[-1][1] is HEAD:
             merged[-1][2].append(blk[1])
         else:
-            merged.append(['table', HEAD, [blk[1]]])
+            merged.append(['table', HEAD, [blk[1]], 'roomy'])
     else:
         merged.append(blk)
 b = merged
