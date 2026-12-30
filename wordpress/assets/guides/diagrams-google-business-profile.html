@@ -1,0 +1,238 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Diagrams for the guide "How to get your business on Google Search and Maps with a Google Business Profile"
+     (30 Dec 2026). Simplified drawings, not Google's interface. Each .d is screenshotted to
+     wordpress/assets/guides/<id>.webp: desktop at 1344px wide, phone (-mobile) at 800px x 1.5 = 1200px. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#fff;color:#1d1d1f}
+.d{background:#fff}
+/* ---------- shared ---------- */
+.box{border:2px solid #cfcabe;border-radius:14px;text-align:center;background:#fff}
+.box b{display:block;font-weight:700}
+.box span{display:block;color:#55534e;line-height:1.35}
+.box small{display:block;color:#8a877f}
+.hl{border-color:#2a7ae2;background:#e8f1fc}
+.frame{border:2px solid #cfcabe;border-radius:18px;overflow:hidden;background:#fff}
+.bar{border-bottom:1.5px solid #e6e2d8;display:flex;align-items:center}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#d9d5cb;display:block}
+.url{background:#eeece6;border-radius:999px;color:#55534e}
+.n{flex:0 0 auto;border-radius:50%;border:2px solid #2a7ae2;background:#e8f1fc;font-weight:700;display:flex;align-items:center;justify-content:center;color:#1d1d1f}
+.inp{border:2px solid #2a7ae2;border-radius:10px;background:#fff}
+.inp.plain{border-color:#cfcabe}
+.btn{border:2px solid #2a7ae2;background:#e8f1fc;border-radius:10px;font-weight:700;text-align:center}
+.btn.plain{border-color:#d9d5cb;background:#fff;font-weight:500;color:#8a877f}
+.fl{color:#55534e}
+.line{display:flex;align-items:center}
+.grow{flex:1}
+.muted{color:#8a877f}
+.caret{float:right;color:#8a877f}
+.radio i{display:inline-block;border-radius:50%;border:2px solid #bdb8ab;vertical-align:-3px}
+.radio .on i{border-color:#2a7ae2;background:#2a7ae2;box-shadow:inset 0 0 0 4px #fff}
+.cb{display:inline-block;border:2px solid #bdb8ab;border-radius:4px;vertical-align:-3px;background:#fff}
+.arrow-r{position:relative;height:2px;background:#bdb8ab}
+.arrow-r:after{content:"";position:absolute;right:-2px;top:-7px;border:8px solid transparent;border-left:12px solid #bdb8ab;border-right:0}
+.arrow-d{position:relative;width:2px;background:#bdb8ab;margin:0 auto}
+.arrow-d:after{content:"";position:absolute;left:-7px;bottom:-2px;border:8px solid transparent;border-top:12px solid #bdb8ab;border-bottom:0}
+.lbl{color:#6e6b64;text-align:center}
+.tint{background:#f5f4f0;border:2px solid #e6e2d8;border-radius:16px}
+
+/* ---------- desktop: 1344px wide ---------- */
+.dk{width:1344px;padding:40px 44px 48px}
+.dk h2{font-size:28px;font-weight:700;letter-spacing:-.01em;margin-bottom:34px}
+.dk .box{padding:22px 18px}
+.dk .box b{font-size:23px;margin-bottom:6px}
+.dk .box span{font-size:20px}
+.dk .box small{font-size:17px;margin-top:6px}
+.dk .bar{padding:14px 22px;gap:22px}
+.dk .url{padding:7px 24px;font-size:19px;width:520px}
+.dk .n{width:46px;height:46px;font-size:20px}
+.dk .fl{font-size:19px;margin:0 0 8px}
+.dk .inp,.dk .btn{padding:13px 18px;font-size:22px}
+.dk .radio{font-size:21px}
+.dk .radio i{width:22px;height:22px;margin-right:10px}
+.dk .cb{width:22px;height:22px;margin-right:12px}
+.dk .lbl{font-size:18px}
+
+/* ---------- phone: 800px wide, rendered at 1.5x ---------- */
+.mb{width:800px;padding:44px 40px 48px}
+.mb h2{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:34px}
+.mb .box{padding:22px 26px}
+.mb .box b{font-size:30px;margin-bottom:4px}
+.mb .box span{font-size:25px}
+.mb .box small{font-size:22px;margin-top:6px}
+.mb .bar{padding:18px 22px;gap:14px}
+.mb .url{flex:1;padding:9px 20px;font-size:22px}
+.mb .n{width:58px;height:58px;font-size:24px}
+.mb .fl{font-size:23px;margin:0 0 10px}
+.mb .inp,.mb .btn{padding:16px 20px;font-size:27px}
+.mb .radio{font-size:27px}
+.mb .radio i{width:26px;height:26px;margin-right:12px}
+.mb .cb{width:26px;height:26px;margin-right:14px}
+.mb .lbl{font-size:22px;margin:6px 0}
+
+.phone{border:2px solid #cfcabe;border-radius:34px;background:#fff;overflow:hidden}
+.scr{background:linear-gradient(160deg,#eef3fb,#dfe8f6);position:relative}
+.rec{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;color:#c62828;font-weight:700}
+.rec:before{content:"";width:12px;height:12px;border-radius:50%;background:#e53935}
+.chip{border:2px solid #cfcabe;border-radius:999px;background:#fff;display:inline-flex;align-items:center;font-weight:600}
+.chip.hl{border-color:#2a7ae2;background:#e8f1fc}
+.sn{color:#2a7ae2;font-weight:700}
+</style></head><body>
+
+<!-- 1. The four phases (At a glance) -->
+<div class="d dk" id="gbp-setup-phases">
+<h2>Four phases from a Maps search to a finished profile</h2>
+<div style="display:flex;align-items:stretch">
+  <div class="box" style="width:270px"><b>1. Check</b><span>pick your profile type and search Maps for an existing one</span><small>Phase 1</small></div>
+  <div style="flex:1;padding:0 10px;display:flex;align-items:center"><div class="arrow-r" style="width:100%"></div></div>
+  <div class="box" style="width:270px"><b>2. Create</b><span>name, category, address and contact details</span><small>Phase 2</small></div>
+  <div style="flex:1;padding:0 10px;display:flex;align-items:center"><div class="arrow-r" style="width:100%"></div></div>
+  <div class="box" style="width:270px"><b>3. Verify</b><span>a short video of your premises, or a code</span><small>Phase 3 · up to 5 business days</small></div>
+  <div style="flex:1;padding:0 10px;display:flex;align-items:center"><div class="arrow-r" style="width:100%"></div></div>
+  <div class="box" style="width:270px"><b>4. Complete</b><span>hours, description, services, photos and a review link</span><small>Phase 4</small></div>
+</div>
+<div style="display:flex;justify-content:flex-end;padding-right:134px"><div style="display:flex;align-items:center;gap:14px;height:70px"><div class="arrow-d" style="height:54px"></div><div class="lbl">shows on</div></div></div>
+<div class="tint" style="padding:24px 26px 28px;margin-top:10px">
+  <div style="font-size:22px;font-weight:700;margin-bottom:18px">Your verified profile on Google Search and Maps</div>
+  <div style="display:flex;gap:22px">
+    <div class="box hl" style="flex:1"><b>Call</b><span>your local number</span></div>
+    <div class="box hl" style="flex:1"><b>Directions</b><span>a pin on your entrance</span></div>
+    <div class="box hl" style="flex:1"><b>Website and booking</b><span>your pages and appointment link</span></div>
+    <div class="box hl" style="flex:1"><b>Reviews</b><span>collected with your review link</span></div>
+  </div>
+</div>
+</div>
+
+<div class="d mb" id="gbp-setup-phases-mobile">
+<h2>Four phases from a Maps search to a finished profile</h2>
+<div class="box"><b>1. Check</b><span>pick your profile type and search Maps for an existing one</span></div>
+<div class="arrow-d" style="height:44px"></div>
+<div class="box"><b>2. Create</b><span>name, category, address and contact details</span></div>
+<div class="arrow-d" style="height:44px"></div>
+<div class="box"><b>3. Verify</b><span>a short video of your premises, or a code</span><small>up to 5 business days</small></div>
+<div class="arrow-d" style="height:44px"></div>
+<div class="box"><b>4. Complete</b><span>hours, description, services, photos and a review link</span></div>
+<div class="arrow-d" style="height:40px"></div><div class="lbl">shows on</div><div class="arrow-d" style="height:30px"></div>
+<div class="tint" style="padding:22px 22px 24px">
+  <div style="font-size:26px;font-weight:700;margin-bottom:18px">Your verified profile on Google Search and Maps</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="box hl"><b>Call</b></div>
+    <div class="box hl"><b>Directions</b></div>
+    <div class="box hl"><b>Website, booking</b></div>
+    <div class="box hl"><b>Reviews</b></div>
+  </div>
+</div>
+</div>
+
+<!-- 2. Verification video: three shots in one take (Step 3.3) -->
+<div class="d dk" id="gbp-verification-video-shots">
+<h2>Plan three shots, then record them in one continuous take</h2>
+<div style="display:flex;align-items:center;gap:0">
+  <div style="width:340px">
+    <div class="phone"><div class="scr" style="height:330px;padding:22px">
+      <span class="rec" style="padding:6px 14px;font-size:18px">0:00</span>
+      <div style="position:absolute;left:40px;right:40px;bottom:40px;height:150px">
+        <div style="position:absolute;left:0;bottom:0;width:120px;height:150px;background:#c9d3e3;border-radius:8px"></div>
+        <div style="position:absolute;left:150px;bottom:70px;width:110px;height:46px;background:#2a7ae2;border-radius:6px;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center">Street 12</div>
+        <div style="position:absolute;left:200px;bottom:0;width:6px;height:70px;background:#8a96a8"></div>
+      </div>
+    </div></div>
+    <div class="line" style="gap:16px;margin-top:20px"><div class="n">1</div><div><div style="font-size:23px;font-weight:700">Location</div><div style="font-size:19px;color:#55534e;margin-top:4px">street sign, building number or a neighbouring business</div></div></div>
+  </div>
+  <div style="flex:1;padding:0 16px;margin-bottom:110px"><div class="arrow-r"></div></div>
+  <div style="width:340px">
+    <div class="phone"><div class="scr" style="height:330px;padding:22px">
+      <span class="rec" style="padding:6px 14px;font-size:18px">0:12</span>
+      <div style="position:absolute;left:40px;right:40px;top:110px;height:80px;background:#fff;border:3px solid #2a7ae2;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">Your Business</div>
+      <div style="position:absolute;left:40px;right:40px;bottom:30px;height:90px;background:#c9d3e3;border-radius:8px"></div>
+    </div></div>
+    <div class="line" style="gap:16px;margin-top:20px"><div class="n">2</div><div><div style="font-size:23px;font-weight:700">Business</div><div style="font-size:19px;color:#55534e;margin-top:4px">permanent signage with the same name as your profile</div></div></div>
+  </div>
+  <div style="flex:1;padding:0 16px;margin-bottom:110px"><div class="arrow-r"></div></div>
+  <div style="width:340px">
+    <div class="phone"><div class="scr" style="height:330px;padding:22px">
+      <span class="rec" style="padding:6px 14px;font-size:18px">0:24</span>
+      <div style="position:absolute;left:60px;top:90px;width:150px;height:210px;background:#c9d3e3;border-radius:8px"></div>
+      <div style="position:absolute;left:80px;top:110px;width:110px;height:24px;background:#fff;border-radius:4px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">STAFF ONLY</div>
+      <div style="position:absolute;left:180px;top:200px;width:30px;height:12px;background:#8a96a8;border-radius:6px"></div>
+      <div style="position:absolute;right:40px;top:150px;width:60px;height:110px;border:3px solid #8a96a8;border-radius:30px 30px 8px 8px"></div>
+    </div></div>
+    <div class="line" style="gap:16px;margin-top:20px"><div class="n">3</div><div><div style="font-size:23px;font-weight:700">Authority</div><div style="font-size:19px;color:#55534e;margin-top:4px">something only staff can open, such as a storage room</div></div></div>
+  </div>
+</div>
+<div class="tint" style="margin-top:30px;padding:18px 24px;font-size:20px;color:#55534e"><b style="color:#1d1d1f">One take, at least 30 seconds.</b> Keep other people’s faces, ID numbers and bank details out of shot.</div>
+</div>
+
+<div class="d mb" id="gbp-verification-video-shots-mobile">
+<h2>Plan three shots, then record them in one continuous take</h2>
+<div class="line" style="gap:22px;align-items:center">
+  <div class="phone" style="width:220px;flex:0 0 auto"><div class="scr" style="height:230px">
+    <span class="rec" style="position:absolute;left:14px;top:14px;padding:4px 12px;font-size:17px">0:00</span>
+    <div style="position:absolute;left:24px;bottom:24px;width:70px;height:100px;background:#c9d3e3;border-radius:6px"></div>
+    <div style="position:absolute;left:110px;bottom:70px;width:90px;height:38px;background:#2a7ae2;border-radius:5px;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center">Street 12</div>
+  </div></div>
+  <div class="grow"><div class="line" style="gap:14px"><div class="n">1</div><div style="font-size:30px;font-weight:700">Location</div></div><div style="font-size:25px;color:#55534e;margin-top:10px;line-height:1.35">street sign, building number or a neighbouring business</div></div>
+</div>
+<div class="arrow-d" style="height:44px;margin:10px 0 10px 109px"></div>
+<div class="line" style="gap:22px;align-items:center">
+  <div class="phone" style="width:220px;flex:0 0 auto"><div class="scr" style="height:230px">
+    <span class="rec" style="position:absolute;left:14px;top:14px;padding:4px 12px;font-size:17px">0:12</span>
+    <div style="position:absolute;left:20px;right:20px;top:80px;height:60px;background:#fff;border:3px solid #2a7ae2;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700">Your Business</div>
+  </div></div>
+  <div class="grow"><div class="line" style="gap:14px"><div class="n">2</div><div style="font-size:30px;font-weight:700">Business</div></div><div style="font-size:25px;color:#55534e;margin-top:10px;line-height:1.35">permanent signage with the same name as your profile</div></div>
+</div>
+<div class="arrow-d" style="height:44px;margin:10px 0 10px 109px"></div>
+<div class="line" style="gap:22px;align-items:center">
+  <div class="phone" style="width:220px;flex:0 0 auto"><div class="scr" style="height:230px">
+    <span class="rec" style="position:absolute;left:14px;top:14px;padding:4px 12px;font-size:17px">0:24</span>
+    <div style="position:absolute;left:40px;top:60px;width:110px;height:150px;background:#c9d3e3;border-radius:6px"></div>
+    <div style="position:absolute;left:50px;top:76px;width:90px;height:22px;background:#fff;border-radius:4px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">STAFF ONLY</div>
+  </div></div>
+  <div class="grow"><div class="line" style="gap:14px"><div class="n">3</div><div style="font-size:30px;font-weight:700">Authority</div></div><div style="font-size:25px;color:#55534e;margin-top:10px;line-height:1.35">something only staff can open, such as a storage room</div></div>
+</div>
+<div class="tint" style="margin-top:30px;padding:22px 24px;font-size:25px;color:#55534e;line-height:1.4"><b style="color:#1d1d1f">One take, at least 30 seconds.</b> Keep other people’s faces, ID numbers and bank details out of shot.</div>
+</div>
+
+<!-- 3. Where each Phase 4 edit lives (Phase 4 intro) -->
+<div class="d dk" id="gbp-profile-edit-buttons">
+<h2>Phase 4: the buttons above your search results, and the steps they cover</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">google.com/search?q=your+business+name</div></div>
+<div style="padding:30px 40px 36px">
+  <div class="line" style="gap:18px;margin-bottom:22px"><div style="width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,#2a7ae2,#6a5cff)"></div><div><div style="font-size:26px;font-weight:700">Your Business</div><div style="font-size:19px;color:#6e6b64;margin-top:2px">Your business on Google · signed in as the owner</div></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px">
+    <div class="chip hl" style="padding:12px 22px;font-size:21px;gap:12px">Edit profile <span class="sn">4.1 · 4.2 · 4.5</span></div>
+    <div class="chip hl" style="padding:12px 22px;font-size:21px;gap:12px">Edit services <span class="sn">4.3</span></div>
+    <div class="chip hl" style="padding:12px 22px;font-size:21px;gap:12px">Booking <span class="sn">4.4</span></div>
+    <div class="chip hl" style="padding:12px 22px;font-size:21px;gap:12px">Photos <span class="sn">4.6 · 4.7</span></div>
+    <div class="chip hl" style="padding:12px 22px;font-size:21px;gap:12px">Read reviews <span class="sn">4.8</span></div>
+    <div class="chip" style="padding:12px 22px;font-size:21px;color:#8a877f;font-weight:500">More</div>
+  </div>
+  <div style="height:1.5px;background:#e6e2d8;margin:28px 0 22px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;font-size:20px;color:#55534e">
+    <div><b class="sn">4.1</b> opening hours and holiday hours</div>
+    <div><b class="sn">4.5</b> WhatsApp or text, under Contact</div>
+    <div><b class="sn">4.2</b> description, up to 750 characters</div>
+    <div><b class="sn">4.6–4.7</b> logo, cover photo and premises</div>
+    <div><b class="sn">4.3</b> services customers search for</div>
+    <div><b class="sn">4.8</b> review link and QR code</div>
+    <div><b class="sn">4.4</b> your appointment page</div>
+    <div class="muted">Select <b>Save</b> after each edit</div>
+  </div>
+</div></div>
+</div>
+
+<div class="d mb" id="gbp-profile-edit-buttons-mobile">
+<h2>Phase 4: the buttons above your search results</h2>
+<div class="frame"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">google.com/search</div></div>
+<div style="padding:26px 28px 32px">
+  <div class="line" style="gap:16px;margin-bottom:24px"><div style="width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,#2a7ae2,#6a5cff)"></div><div style="font-size:30px;font-weight:700">Your Business</div></div>
+  <div class="chip hl" style="display:flex;justify-content:space-between;padding:16px 24px;font-size:27px;margin-bottom:14px">Edit profile <span class="sn">4.1 · 4.2 · 4.5</span></div>
+  <div class="chip hl" style="display:flex;justify-content:space-between;padding:16px 24px;font-size:27px;margin-bottom:14px">Edit services <span class="sn">4.3</span></div>
+  <div class="chip hl" style="display:flex;justify-content:space-between;padding:16px 24px;font-size:27px;margin-bottom:14px">Booking <span class="sn">4.4</span></div>
+  <div class="chip hl" style="display:flex;justify-content:space-between;padding:16px 24px;font-size:27px;margin-bottom:14px">Photos <span class="sn">4.6 · 4.7</span></div>
+  <div class="chip hl" style="display:flex;justify-content:space-between;padding:16px 24px;font-size:27px">Read reviews <span class="sn">4.8</span></div>
+  <div class="muted" style="font-size:24px;margin-top:22px">Select <b>Save</b> after each edit.</div>
+</div></div>
+</div>
+
+</body></html>

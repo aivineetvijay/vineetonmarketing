@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Hero banner for "How to get your business on Google Search and Maps with a Google Business Profile" (30 Dec 2026).
+     Screenshot #hero at 2400x1050 (1x). Left 1200px stays dark for the headline; the focus (a simplified map with a pin
+     and the business's profile card, plus a setup checklist) sits in x 1250-2360. The hub card is the 16:10 crop
+     x 1080-2400, y 10-835 (card-google-business-profile). A simplified drawing, not Google's interface. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;font-family:Inter,sans-serif}
+#hero{width:2400px;height:1050px;position:relative;overflow:hidden;
+  background:radial-gradient(900px 700px at 1800px 440px,rgba(41,151,255,.40),rgba(41,151,255,0) 70%),
+             radial-gradient(700px 520px at 2260px 980px,rgba(31,180,120,.26),rgba(31,180,120,0) 70%),
+             linear-gradient(90deg,#000 0%,#000 42%,#06101f 70%,#0a1830 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(800px 600px at 1800px 500px,#000,transparent 75%)}
+/* app window: map on the left, profile on the right */
+.win{position:absolute;left:1250px;top:160px;width:940px;height:700px;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);display:flex}
+.map{width:420px;position:relative;background:#e9eef2;overflow:hidden}
+.map .blk{position:absolute;background:#f6f8fa;border-radius:6px}
+.map .road{position:absolute;background:#fff;box-shadow:0 0 0 2px #dde3e8}
+.map .park{position:absolute;background:#cfe8d5;border-radius:18px}
+.map .water{position:absolute;background:#bcd8f2}
+.search{position:absolute;left:22px;top:22px;right:22px;height:62px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.14);display:flex;align-items:center;gap:14px;padding:0 24px;font-size:21px;color:#3a3a40}
+.search i{width:20px;height:20px;border:3px solid #8a8a92;border-radius:50%;position:relative;display:block}
+.search i:after{content:"";position:absolute;width:3px;height:10px;background:#8a8a92;right:-6px;bottom:-8px;transform:rotate(-45deg)}
+.pin{position:absolute;left:186px;top:300px;width:56px;height:56px;border-radius:50% 50% 50% 0;background:#ea4335;transform:rotate(-45deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.pin:after{content:"";position:absolute;left:18px;top:18px;width:20px;height:20px;border-radius:50%;background:#fff}
+.pulse{position:absolute;left:170px;top:340px;width:90px;height:34px;border-radius:50%;background:rgba(234,67,53,.18)}
+.prof{flex:1;padding:40px 44px 0}
+.ph{height:150px;border-radius:18px;background:linear-gradient(160deg,#dbe9ff,#b9d3ff 55%,#9bb8ff);position:relative;overflow:hidden}
+.ph:before{content:"";position:absolute;left:40px;bottom:-60px;width:180px;height:150px;border-radius:50%;background:rgba(255,255,255,.55)}
+.ph:after{content:"";position:absolute;left:92px;top:28px;width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.8)}
+.ph em{position:absolute;right:16px;top:16px;width:120px;height:118px;border-radius:12px;background:rgba(255,255,255,.45);font-style:normal}
+.nm{font-size:40px;font-weight:700;letter-spacing:-.02em;color:#111;margin-top:26px;display:flex;align-items:center;gap:14px}
+.vf{width:34px;height:34px;border-radius:50%;background:#2997ff;display:flex;align-items:center;justify-content:center}
+.vf:after{content:"";width:13px;height:7px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg) translate(1px,-2px)}
+.cat{font-size:22px;color:#66666e;margin-top:8px}
+.stars{font-size:22px;color:#66666e;margin-top:22px}.stars b{color:#f2a900;letter-spacing:2px;font-size:24px}
+.open{font-size:21px;margin-top:10px;color:#66666e}.open b{color:#1f9d55}
+.acts{display:flex;gap:14px;margin-top:22px}
+.acts div{flex:1;text-align:center;font-size:18px;color:#1a5fd0;font-weight:600}
+.acts i{display:block;width:62px;height:62px;border-radius:50%;margin:0 auto 10px;border:2px solid #cfdcf5;background:#f3f7ff}
+.acts div:first-child i{background:#1a5fd0;border-color:#1a5fd0}
+.lines{margin-top:28px}
+.lines s{display:block;height:13px;border-radius:7px;background:#ececf0;margin-top:14px;text-decoration:none}
+/* floating cards */
+.card{position:absolute;border-radius:22px;background:rgba(20,28,44,.78);border:1.5px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);box-shadow:0 30px 80px rgba(0,0,0,.55);color:#fff}
+.check{left:1850px;top:615px;width:500px;padding:28px 32px}
+.check h4{font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#9fc8ff;margin-bottom:18px}
+.row{display:flex;align-items:center;gap:18px;font-size:25px;padding:9px 0}
+.tick{width:38px;height:38px;border-radius:50%;background:#2997ff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tick:after{content:"";width:14px;height:8px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg) translate(1px,-2px)}
+.stats{left:2060px;top:36px;width:300px;padding:24px 28px}
+.stats p{font-size:18px;color:#9fc8ff;letter-spacing:.1em;text-transform:uppercase}
+.stats b{display:block;font-size:46px;margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:64px;margin-top:12px}
+.bars i{flex:1;border-radius:4px;background:linear-gradient(#5fb0ff,#2997ff);display:block}
+</style></head><body>
+<div id="hero">
+  <div class="grid"></div>
+  <div class="win">
+    <div class="map">
+      <div class="water" style="left:-40px;top:520px;width:520px;height:260px;transform:rotate(-8deg)"></div>
+      <div class="park" style="left:250px;top:120px;width:150px;height:130px"></div>
+      <div class="blk" style="left:30px;top:120px;width:120px;height:110px"></div>
+      <div class="blk" style="left:30px;top:270px;width:120px;height:140px"></div>
+      <div class="blk" style="left:280px;top:290px;width:120px;height:150px"></div>
+      <div class="blk" style="left:190px;top:420px;width:70px;height:60px"></div>
+      <div class="road" style="left:170px;top:0;width:18px;height:700px"></div>
+      <div class="road" style="left:0;top:250px;width:420px;height:16px"></div>
+      <div class="road" style="left:0;top:455px;width:420px;height:14px;transform:rotate(-6deg)"></div>
+      <div class="road" style="left:260px;top:260px;width:12px;height:300px"></div>
+      <div class="search"><i></i>dermatologist near me</div>
+      <div class="pulse"></div>
+      <div class="pin"></div>
+    </div>
+    <div class="prof">
+      <div class="ph"><em></em></div>
+      <div class="nm">Dr. Layla Sample <span class="vf"></span></div>
+      <div class="cat">Dermatologist · Jumeirah, Dubai</div>
+      <div class="open"><b>Open</b> · Closes 17:00</div>
+      <div class="acts"><div><i></i>Call</div><div><i></i>Directions</div><div><i></i>Website</div><div><i></i>Book</div></div>
+      <div class="stars"><b>★★★★★</b> Reviews</div>
+      <div class="lines"><s style="width:92%"></s><s style="width:78%"></s></div>
+    </div>
+  </div>
+  <div class="card stats"><p>Calls this week</p><b>24</b><div class="bars"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:100%"></i></div></div>
+  <div class="card check"><h4>Profile checklist</h4>
+    <div class="row"><span class="tick"></span>Right profile type</div>
+    <div class="row"><span class="tick"></span>Profile created</div>
+    <div class="row"><span class="tick"></span>Verified by video</div>
+    <div class="row"><span class="tick"></span>Hours, photos, reviews</div>
+  </div>
+</div>
+</body></html>

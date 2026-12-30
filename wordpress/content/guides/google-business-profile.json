@@ -1,0 +1,763 @@
+[
+[
+"intro",
+"Here's how to create a Google Business Profile, verify it and fill it in, so your business shows up on Google Search and Maps. It's written for beginners and for businesses customers visit in person. The worked example is a doctor in Dubai, and the steps are the same anywhere."
+],
+[
+"part",
+"",
+"At a glance",
+"at-a-glance"
+],
+[
+"p",
+"Your business has a verified profile you control on Google Search and Maps, with the right category, contact details, photos and a link for collecting reviews. Creating it is free."
+],
+[
+"figure",
+"gbp-setup-phases"
+],
+[
+"p",
+"You work through four phases in order. Each one ends with a checkpoint, so you know it worked before you move on."
+],
+[
+"part",
+"",
+"Before you start",
+"before-you-start"
+],
+[
+"kit",
+[
+[
+"Access",
+"A Google Account the business owns. Use a company email address, not a staff member's or an agency's personal Gmail."
+],
+[
+"Have ready",
+"Business name exactly as it appears on your signage, full address, local phone number, website URL and opening hours."
+],
+[
+"For verification",
+"A smartphone, access to the premises, and proof that you run the business, such as a licence or registration document."
+],
+[
+"For the profile",
+"A logo, a cover photo, photos of the exterior, interior and team, and a list of services."
+],
+[
+"Time",
+"About 15 minutes to enter the details (<a href=\"https://www.semrush.com/blog/google-my-business/\">Semrush</a>), then up to 5 business days for Google's verification review (<a href=\"https://support.google.com/business/answer/7107242?hl=en\">Google</a>)."
+]
+]
+],
+[
+"part",
+"1",
+"Choose the right profile and check for duplicates",
+"part-1"
+],
+[
+"step",
+"1.1",
+"Pick your profile type",
+[
+[
+"p",
+"Match your situation to one row. The rules come from Google's <a href=\"https://support.google.com/business/answer/3038177?hl=en\">guidelines for representing your business</a>."
+],
+[
+"table",
+[
+"Your situation",
+"Recommended setup",
+"Address"
+],
+[
+[
+"Customers visit you",
+"One profile per location",
+"Show it"
+],
+[
+"You only travel to customers",
+"One service-area profile",
+"Hide it"
+],
+[
+"Both",
+"One profile with an address and a service area",
+"Show it"
+],
+[
+"Doctor, lawyer or similar, one of several at a location",
+"Your own profile, separate from the organisation's",
+"Show it"
+],
+[
+"The only practitioner at a branded location",
+"One shared profile named <code>Brand: Practitioner name</code>",
+"Show it"
+],
+[
+"Online only, no in-person contact",
+"Not eligible. Stop here",
+"None"
+]
+]
+],
+[
+"rec",
+"Do this, not that",
+"Use your real premises, not a virtual office or P.O. box. Google accepts neither."
+]
+]
+],
+[
+"step",
+"1.2",
+"Search for an existing profile",
+[
+[
+"p",
+"Open <a href=\"https://www.google.com/maps\">Google Maps</a> on a computer and search for your business name and city. For a practitioner, search the person's name as well."
+]
+]
+],
+[
+"step",
+"1.3",
+"Follow the matching route",
+[
+[
+"table",
+[
+"What you find",
+"What to do"
+],
+[
+[
+"No profile",
+"Go to Phase 2"
+],
+[
+"A profile with <strong>Claim this business</strong>",
+"Click it, click <strong>Manage now</strong>, then go to Phase 3"
+],
+[
+"A verified profile someone else manages",
+"Click <strong>Request access</strong> in the claim flow and submit the form. <a href=\"https://www.semrush.com/blog/google-my-business/\">Semrush</a> puts the owner's response window at 3 days"
+]
+]
+],
+[
+"rec",
+"Do this, not that",
+"Claim the existing profile, don't create a second one. Google allows one profile per business at each location."
+],
+[
+"check",
+"You know which profile type you need, and you have confirmed that no profile exists or started claiming the one that does."
+]
+]
+],
+[
+"part",
+"2",
+"Create the profile",
+"part-2"
+],
+[
+"p",
+"Google changes the order of these screens by country and business type. Some accounts ask for <strong>Online retail</strong>, <strong>Local store</strong> or <strong>Service business</strong> first. The information you enter is the same."
+],
+[
+"step",
+"2.1",
+"Open the setup page",
+[
+[
+"p",
+"Sign in to the business's Google Account, then go to <code>business.google.com/add</code> (<a href=\"https://support.google.com/business/answer/2911778?hl=en\">Google</a>)."
+]
+]
+],
+[
+"step",
+"2.2",
+"Start a new profile",
+[
+[
+"p",
+"Click <strong>Add your business to Google</strong>."
+]
+]
+],
+[
+"step",
+"2.3",
+"Enter your business name",
+[
+[
+"p",
+"Type the name exactly as it appears on your signage. If it isn't in the drop-down, select <strong>Create a business with this name</strong>."
+],
+[
+"rec",
+"Do this, not that",
+"Enter <code>Harbour Dental</code>, not <code>Harbour Dental | Best Dentist in Town</code>. Google bans taglines, services and locations added to the name, and extra information can lead to suspension."
+]
+]
+],
+[
+"step",
+"2.4",
+"Choose your primary category",
+[
+[
+"p",
+"Start typing what the business is and select the most specific match, such as <code>Dermatologist</code> rather than <code>Doctor</code>. Click <strong>Next</strong>."
+],
+[
+"rec",
+"Recommended",
+"Choose the category that finishes the sentence “This business is a…”, not “This business has a…”."
+]
+]
+],
+[
+"step",
+"2.5",
+"Add your location",
+[
+[
+"p",
+"Select <strong>Yes</strong> if customers visit you, enter the full address, then click <strong>Next</strong>. Select <strong>No</strong> if you only travel to customers."
+]
+]
+],
+[
+"step",
+"2.6",
+"Set your service area",
+[
+[
+"p",
+"Select <strong>Yes</strong> only if you deliver or visit customers, then add the areas you cover. Otherwise select <strong>No</strong>. Keep the area within about 2 hours' drive of your base."
+]
+]
+],
+[
+"step",
+"2.7",
+"Add your contact details",
+[
+[
+"p",
+"Enter a local phone number and your website URL, then click <strong>Next</strong>. Use a number the business controls and answers, not a call centre line."
+],
+[
+"check",
+"Google shows you one or more verification options."
+]
+]
+],
+[
+"part",
+"3",
+"Verify the business",
+"part-3"
+],
+[
+"p",
+"Google decides which methods you see, and you can't change the list. If video is offered, use it, because Google recommends it for eligible businesses."
+],
+[
+"step",
+"3.1",
+"Open the verification screen",
+[
+[
+"p",
+"Search Google for your business name and city while signed in, then select <strong>Get verified</strong> on your profile."
+]
+]
+],
+[
+"step",
+"3.2",
+"Choose a method",
+[
+[
+"table",
+[
+"Method",
+"What happens",
+"Watch out for"
+],
+[
+[
+"<strong>Business video</strong> (recommended)",
+"You record your premises on your phone and upload it",
+"One continuous take of at least 30 seconds"
+],
+[
+"Phone or text",
+"You receive a code and enter it",
+"Automated phone menus can't receive the code"
+],
+[
+"Email",
+"You follow the steps Google emails you",
+"You need access to that inbox"
+],
+[
+"Live video call",
+"You show a Google representative the same proof",
+"Runs only during your business hours"
+],
+[
+"Postcard",
+"A 5-digit code arrives by post, usually within 14 days",
+"The code expires after 30 days"
+]
+]
+],
+[
+"p",
+"Source: Google's <a href=\"https://support.google.com/business/answer/7107242?hl=en\">verification page</a>, December 2026."
+]
+]
+],
+[
+"step",
+"3.3",
+"Complete the method",
+[
+[
+"p",
+"For phone, email or postcard, follow the on-screen steps and enter the code. For video, plan three shots before you record:"
+],
+[
+"olist",
+[
+"<strong>Location:</strong> street sign, building number or a neighbouring business.",
+"<strong>Business:</strong> permanent signage showing the same name as your profile.",
+"<strong>Authority:</strong> something only staff can access, such as the storage room or point-of-sale system."
+]
+],
+[
+"figure",
+"gbp-verification-video-shots"
+],
+[
+"p",
+"Then, on your phone, tap <strong>Get verified → Business video → Next</strong> and follow the prompts. Tap <strong>Upload video</strong> when you finish. Keep other people's faces, ID numbers and bank details <a href=\"https://support.google.com/business/answer/14271705?hl=en\">out of the recording</a>."
+]
+]
+],
+[
+"step",
+"3.4",
+"Wait for the review",
+[
+[
+"p",
+"Allow up to 5 business days. If you chose the postcard, leave the name, address and category unchanged until you enter the code. Editing them cancels it."
+],
+[
+"rec",
+"If the video is rejected",
+"Tap <strong>Review issues</strong>, fix the item Google names and record again."
+],
+[
+"check",
+"You receive a confirmation email and the <strong>Get verified</strong> button disappears."
+]
+]
+],
+[
+"part",
+"4",
+"Complete the profile",
+"part-4"
+],
+[
+"p",
+"Work from Google Search on a computer: sign in and search your exact business name. The management buttons appear above the results. Select <strong>Save</strong> after each edit."
+],
+[
+"figure",
+"gbp-profile-edit-buttons"
+],
+[
+"step",
+"4.1",
+"Set your opening hours",
+[
+[
+"p",
+"Select <strong>Edit profile</strong>, open the hours section and enter the times customers can reach you. Add special hours for public holidays."
+]
+]
+],
+[
+"step",
+"4.2",
+"Write your description",
+[
+[
+"p",
+"Go to <strong>Edit profile → Description</strong> and write <a href=\"https://support.google.com/business/answer/7032839?hl=en\">up to 750 characters</a>. Say who you serve, what you do and where you are. Leave out links, prices and offers."
+]
+]
+],
+[
+"step",
+"4.3",
+"Add your services",
+[
+[
+"p",
+"Select <strong>Edit services</strong>, tick the ones you offer, then use <strong>Add more services</strong> for anything missing. Google shows this button only for <a href=\"https://support.google.com/business/answer/9455399?hl=en\">certain categories</a>."
+]
+]
+],
+[
+"step",
+"4.4",
+"Add a booking link",
+[
+[
+"p",
+"Select <strong>Booking → Add link</strong> and paste the URL of your appointment page (<a href=\"https://support.google.com/business/answer/6218037\">Google</a>). If the button isn't there, make sure your website field points to a page with a clear way to book."
+]
+]
+],
+[
+"step",
+"4.5",
+"Turn on WhatsApp or text",
+[
+[
+"p",
+"Go to <strong>Edit profile → Contact → Chat</strong>, select <strong>WhatsApp</strong>, and paste your click-to-chat link (<a href=\"https://support.google.com/business/answer/15013580\">Google</a>):"
+],
+[
+"prompt",
+"https://wa.me/971XXXXXXXXX",
+"Your click-to-chat link"
+],
+[
+"rec",
+"Recommended",
+"Add this only if someone replies during opening hours. If nobody does, leave it off."
+]
+]
+],
+[
+"step",
+"4.6",
+"Add your logo and cover photo",
+[
+[
+"p",
+"Select <strong>Photos</strong>, then <strong>Add a logo</strong> and <strong>Add a cover photo</strong>. Use JPG or PNG files between 10 KB and 5 MB, <a href=\"https://support.google.com/business/answer/6103862?rd=1\">720 × 720 px or larger</a>."
+]
+]
+],
+[
+"step",
+"4.7",
+"Add photos of the premises",
+[
+[
+"p",
+"Upload at least one each of the exterior, reception, interior and team. The exterior photo helps people recognise the building. New photos take up to 48 hours to show."
+]
+]
+],
+[
+"step",
+"4.8",
+"Get your review link",
+[
+[
+"p",
+"Go to <strong>Read reviews → Get more reviews</strong>, then copy the link or save the QR code. The QR code is <a href=\"https://support.google.com/business/answer/16816815\">available only on a computer</a>."
+],
+[
+"rec",
+"Do this, not that",
+"Ask every customer for an honest review. Don't offer a discount or gift, because Google prohibits incentives (<a href=\"https://support.google.com/business/answer/7035772\">Google</a>)."
+],
+[
+"check",
+"Your profile shows hours, description, services, photos and a way to make contact, with no empty sections."
+]
+]
+],
+[
+"part",
+"",
+"Worked example: a dermatologist in Dubai",
+"worked-example",
+"Example"
+],
+[
+"p",
+"Dr. Layla Sample is a fictional dermatologist at Sample Skin Clinic, where several doctors practise. The clinic has its own profile. This one is hers."
+],
+[
+"trouble",
+[
+"Field",
+"What she enters",
+"Why"
+],
+[
+[
+"Name",
+"<code>Dr. Layla Sample</code>",
+"Google allows titles such as Dr. and MD. With several doctors at one address, her profile carries only her name"
+],
+[
+"Primary category",
+"<code>Dermatologist</code>",
+"It describes what she is, not where she works"
+],
+[
+"Address",
+"The clinic's full address, with floor and suite number",
+"Patients visit her there"
+],
+[
+"Service area",
+"None",
+"She doesn't make home visits"
+],
+[
+"Phone",
+"The clinic's direct line, <code>+971 4 XXX XXXX</code>",
+"Patients reach the location, not a call centre"
+],
+[
+"Website",
+"Her bio page, <code>sampleskinclinic.example/dr-layla-sample</code>",
+"It is about her, not the whole clinic"
+],
+[
+"Hours",
+"Mon–Thu 09:00–17:00, Fri 09:00–12:00",
+"Her hours at this clinic, not the clinic's hours"
+],
+[
+"Services",
+"Acne treatment, eczema treatment, psoriasis treatment, mole check, hair loss consultation",
+"Plain names patients search for, with no prices or claims"
+],
+[
+"Booking link",
+"The clinic's appointment page with her name pre-selected",
+"Fewer steps to book"
+],
+[
+"Photos",
+"Headshot, consulting room, clinic entrance, reception",
+"No patients in any shot"
+]
+]
+],
+[
+"sub",
+"Her description (512 characters)"
+],
+[
+"prompt",
+"Dr. Layla Sample is a DHA-licensed specialist dermatologist seeing adults and children at Sample Skin Clinic in Jumeirah, Dubai. She assesses and treats acne, eczema, psoriasis, rosacea, hair loss and changes in moles. A first visit covers your medical history, a skin examination and a discussion of treatment options, including their risks. Consultations are available in English and Arabic. The clinic is on the first floor, with lift access and visitor parking. Appointments can be booked online or by phone.",
+"Her description"
+],
+[
+"sub",
+"Her verification video"
+],
+[
+"olist",
+[
+"The street sign and the building entrance.",
+"The clinic signboard, then the door sign or directory showing <code>Dr. Layla Sample</code>.",
+"Her unlocking the consulting room and opening the staff-only storage area. No patients, records or licence numbers in shot."
+]
+],
+[
+"sub",
+"Rules that change with the doctor's setup"
+],
+[
+"list",
+[
+"<strong>Only doctor at a branded clinic:</strong> create one shared profile named <code>Sample Skin Clinic: Dr. Layla Sample</code>.",
+"<strong>Two specialties:</strong> keep one profile. Google doesn't allow a separate profile per specialisation.",
+"<strong>Clinic staff such as nurses and receptionists:</strong> no individual profiles."
+]
+],
+[
+"sub",
+"Extra checks for doctors"
+],
+[
+"list",
+[
+"<strong>Wording:</strong> Dubai Health Authority (DHA) social media standards ban terms such as “the best”, “100%” and “no side effects” (<a href=\"https://www.khaleejtimes.com/dubai-health-authority-claims-words-cannot-be-used-in-doctor-clinic-social-media-ads\">Khaleej Times, September 2026</a>). That report doesn't mention Google profiles. Follow the same wording rules anyway.",
+"<strong>Approval:</strong> the UAE health ministry (MOHAP) licenses <a href=\"https://mohap.gov.ae/Handlers/DownloadPDF.ashx?id=30188\">healthcare advertising on websites and digital links</a>. Ask the clinic's compliance lead whether the profile needs approval before you publish. Outside the UAE, check your own medical regulator.",
+"<strong>Review replies:</strong> never confirm that a reviewer is a patient. Reply with: <code>Thank you for your feedback. Please call the clinic on +971 4 XXX XXXX so we can help.</code>"
+]
+],
+[
+"check",
+"Searching <code>Dr. Layla Sample Dubai</code> shows her own profile, and searching the clinic's name shows a separate one."
+],
+[
+"part",
+"",
+"Common mistakes",
+"common-mistakes",
+"Avoid these"
+],
+[
+"trouble",
+[
+"Mistake",
+"What happens",
+"Fix"
+],
+[
+[
+"Keywords in the business name",
+"Edits are rejected or the profile is suspended",
+"Use the name on your signage"
+],
+[
+"Creating a second profile",
+"Reviews and information split across two listings",
+"Claim the original"
+],
+[
+"Signage doesn't match the profile name",
+"Video verification fails",
+"Correct the name or the signage, then record again"
+],
+[
+"Setting up under an agency's account",
+"The business loses access when the agency leaves",
+"Keep the business as primary owner and add the agency as a manager"
+],
+[
+"Planning to seed the Q&A section",
+"Google has <a href=\"https://www.brightlocal.com/learn/google-business-profile-qa\">replaced public Q&A</a> with AI answers in Ask Maps",
+"Put those answers in your description, services and website"
+]
+]
+],
+[
+"part",
+"",
+"Check it's working",
+"check-its-working"
+],
+[
+"checklist",
+[
+"Search your business name and city while signed out. The profile appears.",
+"Find it in the Google Maps app. The pin sits on the correct entrance.",
+"Tap the call, website, directions and booking buttons on a phone. Each one works.",
+"Compare the name, address and phone number with your website. They match exactly.",
+"Open your review link in a private window. The review form loads."
+]
+],
+[
+"part",
+"",
+"What to do next",
+"level-up"
+],
+[
+"next",
+[
+[
+"Give your team access",
+"Go to <strong>More → Business Profile settings → People and access</strong>, select <strong>Add</strong> and invite each person as a <strong>Manager</strong>. Managers can edit but <a href=\"https://support.google.com/business/answer/3403100?hl=en\">can't add users or remove the profile</a>."
+],
+[
+"Ask for your first reviews",
+"Send the link to recent customers this week and reply to every review."
+],
+[
+"Set a monthly check",
+"Confirm hours, add new photos and update services."
+]
+]
+],
+[
+"part",
+"",
+"Google Business Profile: common questions",
+"faq"
+],
+[
+"faq",
+[
+[
+"How do I create a Google Business Profile?",
+"Sign in to a Google Account the business owns, go to business.google.com/add and click <strong>Add your business to Google</strong>. Enter your business name exactly as it appears on your signage, choose the most specific category, add your address or service area, phone number and website, then verify the business. Search Google Maps first: if a profile already exists, claim it instead of creating a second one."
+],
+[
+"Is a Google Business Profile free?",
+"Yes. Creating and verifying a Google Business Profile is free."
+],
+[
+"How long does Google Business Profile verification take?",
+"Google's verification review takes up to 5 business days. A postcard code usually arrives within 14 days and expires after 30 days."
+],
+[
+"Can I create a Google Business Profile without a shop or office?",
+"Yes, if you travel to customers. Create a service-area profile and hide your address. Online-only businesses with no in-person contact aren't eligible, and Google doesn't accept a virtual office or P.O. box as an address."
+],
+[
+"Can a doctor have their own Google Business Profile?",
+"Yes. A doctor who is one of several at a clinic can have their own profile, separate from the clinic's. The only doctor at a branded clinic shares one profile named in the form <code>Brand: Practitioner name</code>."
+],
+[
+"Why is my business not showing on Google Maps?",
+"Check that the profile is verified: the <strong>Get verified</strong> button disappears once it is. Then search your business name and city while signed out. New photos can take up to 48 hours to show."
+]
+]
+],
+[
+"part",
+"",
+"Sources",
+"sources",
+"References"
+],
+[
+"p",
+"Menu paths and limits were checked against these pages in December 2026. Where a guide and Google's help pages differ, this guide follows Google."
+],
+[
+"list",
+[
+"<a href=\"https://support.google.com/business/answer/2911778?hl=en\">Google Business Profile Help: Add or claim your Business Profile</a>",
+"<a href=\"https://support.google.com/business/answer/3038177?hl=en\">Google Business Profile Help: Guidelines for representing your business</a>",
+"<a href=\"https://support.google.com/business/answer/7107242?hl=en\">Google Business Profile Help: Verify your business</a>",
+"<a href=\"https://support.google.com/business/answer/14271705?hl=en\">Google Business Profile Help: Video verification</a>",
+"<a href=\"https://support.google.com/business/answer/6218037\">Google Business Profile Help: Booking links</a>",
+"<a href=\"https://support.google.com/business/answer/15013580\">Google Business Profile Help: Chat</a>",
+"<a href=\"https://support.google.com/business/answer/7035772\">Google Business Profile Help: Reviews</a>",
+"<a href=\"https://www.semrush.com/blog/google-my-business/\">Semrush: Google Business Profile guide</a>",
+"<a href=\"https://www.seo.com/blog/how-to-create-google-business-profile/\">SEO.com: How to create a Google Business Profile</a>",
+"<a href=\"https://www.coursera.org/articles/tutorial-google-business-profile\">Coursera: Google Business Profile tutorial</a>"
+]
+]
+]

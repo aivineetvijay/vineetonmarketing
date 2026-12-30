@@ -4,13 +4,40 @@
  * Guides are pages, not posts, so they stay out of the Writing feed and the RSS feed, and inherit
  * page breadcrumbs (Home / Guides / guide). Bodies live in wordpress/content/guides/<slug>.json;
  * the runner (build/run-guides.php) passes them in $vv_guide_bodies and the image ids in $vv_guide_images.
- * Block types: intro, p, part (optional 5th item: its label), sub, step (children: p, rec, check, prompt, figure, list),
- * figure, rec, list, kit, glossary, trouble, checklist, next, faq.
+ * Block types: intro, p, part (optional 5th item: its label), sub, step (children: p, rec, check, prompt, figure, list,
+ * olist, table), figure, rec, check, prompt, list, olist, kit, glossary, trouble, checklist, next, faq.
+ * prompt takes an optional label (default "Copy this message"); olist numbers its items; table/glossary/trouble take
+ * a head row and rows (two columns or three).
  */
 $e = function ( $s ) { return htmlspecialchars( $s, ENT_NOQUOTES ); };
 
 /* Newest first: the hub lists guides in this order. */
 $guides = array(
+	array(
+		'slug'    => 'google-business-profile',
+		'num'     => '03',
+		't'       => 'How to get your business on Google Search and Maps with a Google Business Profile',
+		'card_t'  => 'Get your business on Google Search and Maps with a Google Business Profile',
+		'dek'     => 'Choose the right profile, create it, verify it with a short video and fill it in so customers can call, find you and leave reviews. Four phases, each with a checkpoint, plus a worked example for a doctor in Dubai.',
+		'outcome' => 'A verified profile you control on Google Search and Maps, with the right category, contact details, photos and a link for collecting reviews.',
+		'track'   => 'Local SEO',
+		'topics'  => array( 'seo' ),
+		'level'   => 'Beginner',
+		'time'    => '15 min + review',
+		'tools'   => array( 'Google Business Profile', 'Maps' ),
+		'iso'     => '2026-12-30 09:00:00',
+		'date'    => 'December 30, 2026',
+		'checked' => 'Dec 30, 2026',
+		'thumb'   => 'card-google-business-profile', /* 16:10 crop of the hero banner (x 1080-2400, y 10-835). */
+		'cta'     => 'Set up your profile',
+		'banner'  => 'hero-google-business-profile', /* 2400x1050, made from assets/guides/hero-google-business-profile.html. */
+		'banner_alt' => 'A simplified map with a pin beside the verified business profile of Dr. Layla Sample, a dermatologist in Jumeirah, Dubai, with Call, Directions, Website and Book buttons, a calls this week chart and a profile checklist',
+		'figures' => array(
+			'gbp-setup-phases'             => array( 'The four phases, and what customers see when you finish.', 'Diagram: check your profile type and search Maps, create the profile, verify it, then complete it with hours, description, services, photos and a review link; the verified profile on Google Search and Maps offers Call, Directions, Website and booking, and Reviews' ),
+			'gbp-verification-video-shots' => array( 'Simplified storyboard of a verification video. Numbers match Step 3.3.', 'Storyboard of one continuous verification video of at least 30 seconds: a street sign for the location (1), the business signage with the profile name (2) and a staff-only door for authority (3)' ),
+			'gbp-profile-edit-buttons'     => array( 'Simplified drawing of the owner buttons above your search results. Numbers are the steps in Phase 4.', 'Simplified Google Search result for your business with owner buttons: Edit profile (Steps 4.1, 4.2 and 4.5), Edit services (4.3), Booking (4.4), Photos (4.6 and 4.7) and Read reviews (4.8)' ),
+		),
+	),
 	array(
 		'slug'    => 'how-to-create-a-website',
 		'num'     => '02',
@@ -235,19 +262,40 @@ foreach ( $guides as $g ) {
 		$map = array( 'rec' => array( 'gd-rec', 'gd-rec-k' ), 'dont' => array( 'gd-dont', 'gd-dont-k' ), 'check' => array( 'gd-check', 'gd-check-k' ) );
 		return vv_f( "$l Box", array( $map[ $kind ][0] ), array( vv_p( "$l Box Label", $label, array( $map[ $kind ][1] ), 'span' ), vv_p( "$l Box Text", $html, array( 'gd-box-p' ) ) ) );
 	};
-	$prompt = function ( $l, $text ) use ( $e ) {
+	$prompt = function ( $l, $text, $label = 'Copy this message' ) use ( $e ) {
 		return vv_f( "$l Prompt", array( 'gd-prompt' ), array(
-			vv_f( "$l Prompt Head", array( 'gd-prompt-head' ), array( vv_p( "$l Prompt Label", 'Copy this message', array( 'gd-prompt-k' ), 'span' ) ) ),
+			vv_f( "$l Prompt Head", array( 'gd-prompt-head' ), array( vv_p( "$l Prompt Label", $e( $label ), array( 'gd-prompt-k' ), 'span' ) ) ),
 			vv_p( "$l Prompt Text", $e( $text ), array( 'gd-prompt-text' ) ),
 		) );
 	};
-	$list = function ( $l, $items ) {
+	$list = function ( $l, $items, $numbered = false ) {
 		$li = array(); $j = 0;
 		foreach ( $items as $it ) {
 			$j++;
-			$li[] = vv_f( "$l Item $j", array( 'gd-li' ), array( vv_p( "$l Item $j Mark", '•', array( 'gd-li-mark' ), 'span' ), vv_p( "$l Item $j Text", $it, array( 'gd-step-p' ) ) ) );
+			$li[] = vv_f( "$l Item $j", array( 'gd-li' ), array( vv_p( "$l Item $j Mark", $numbered ? $j . '.' : '•', array( 'gd-li-mark' ), 'span' ), vv_p( "$l Item $j Text", $it, array( 'gd-step-p' ) ) ) );
 		}
 		return vv_f( "$l List", array( 'gd-list' ), $li );
+	};
+	/* Tables: two columns use the glossary layout, three the stacked-on-phones layout. */
+	$table = function ( $l, $head, $trs ) {
+		if ( 2 === count( $head ) ) {
+			$rows = array( vv_f( "$l Table Head", array( 'art-thr' ), array( vv_p( "$l Table Head 1", $head[0], array( 'art-th' ) ), vv_p( "$l Table Head 2", $head[1], array( 'art-th' ) ) ) ) );
+			foreach ( $trs as $j => $tr ) {
+				$rows[] = vv_f( "$l Row $j", array( 'art-tr' ), array( vv_p( "$l Row $j Cell 1", $tr[0], array( 'art-td' ) ), vv_p( "$l Row $j Cell 2", $tr[1], array( 'art-td' ) ) ) );
+			}
+			return vv_f( "$l Table", array( 'art-table' ), $rows );
+		}
+		$cols = array();
+		foreach ( $head as $c => $th ) { $cols[] = vv_p( "$l Table Head $c", $th, array( 'art-th' ) ); }
+		$rows = array( vv_f( "$l Table Head", array( 'gd-thr-3' ), $cols ) );
+		foreach ( $trs as $j => $tr ) {
+			$cols = array();
+			foreach ( $tr as $c => $td ) {
+				$cols[] = vv_f( "$l Row $j Cell $c", array( 'art-cell' ), array( vv_p( "$l Row $j Cell $c Label", $head[ $c ], array( 'art-td-label' ) ), vv_p( "$l Row $j Cell $c Text", $td, array( 0 === $c ? 'art-th' : 'art-td' ) ) ) );
+			}
+			$rows[] = vv_f( "$l Row $j", array( 'gd-tr-3' ), $cols );
+		}
+		return vv_f( "$l Table", array( 'art-table' ), $rows );
 	};
 	$body = array(); $rail = array(); $faq = array(); $i = 0; $r = 0;
 	foreach ( $g['body'] as $b ) {
@@ -259,6 +307,9 @@ foreach ( $guides as $g ) {
 			case 'figure': $body[] = $fig( $l, $b[1] ); break;
 			case 'rec':    $body[] = $box( $l, in_array( $b[1], array( 'Recommended', 'Tip' ), true ) ? 'rec' : 'dont', $b[1], $b[2] ); break;
 			case 'list':   $body[] = $list( $l, $b[1] ); break;
+			case 'olist':  $body[] = $list( $l, $b[1], true ); break;
+			case 'check':  $body[] = $box( $l, 'check', '✓ Checkpoint', $b[1] ); break;
+			case 'prompt': $body[] = $prompt( $l, $b[1], isset( $b[2] ) ? $b[2] : 'Copy this message' ); break;
 			case 'part':
 				$label = isset( $b[4] ) ? $b[4] : ( '' !== $b[1] ? 'Part ' . $b[1] . ' of ' . $g['parts'] : ( ( 'faq' === $b[3] ? 'FAQ' : ( in_array( $b[3], array( 'troubleshooting', 'check-its-working', 'level-up', 'sources' ), true ) ? 'After setup' : 'Overview' ) ) ) );
 				$body[] = vv_f( "$l Part", array( 'gd-part' ), array(
@@ -280,7 +331,9 @@ foreach ( $guides as $g ) {
 						case 'check':  $kids[] = $box( $cl, 'check', '✓ Checkpoint', $c[1] ); break;
 						case 'rec':    $kids[] = $box( $cl, in_array( $c[1], array( 'Recommended', 'Tip' ), true ) ? 'rec' : 'dont', $c[1], $c[2] ); break;
 						case 'list':   $kids[] = $list( $cl, $c[1] ); break;
-						case 'prompt': $kids[] = $prompt( $cl, $c[1] ); break;
+						case 'olist':  $kids[] = $list( $cl, $c[1], true ); break;
+						case 'table':  $kids[] = $table( $cl, $c[1], $c[2] ); break;
+						case 'prompt': $kids[] = $prompt( $cl, $c[1], isset( $c[2] ) ? $c[2] : 'Copy this message' ); break;
 						case 'figure': $kids[] = $fig( $cl, $c[1] ); break;
 					}
 				}
@@ -301,24 +354,8 @@ foreach ( $guides as $g ) {
 				$body[] = vv_g( "$l Kit", array( 'gd-kit' ), $items );
 				break;
 			case 'glossary':
-				$rows = array( vv_f( "$l Table Head", array( 'art-thr' ), array( vv_p( "$l Table Head 1", $b[1][0], array( 'art-th' ) ), vv_p( "$l Table Head 2", $b[1][1], array( 'art-th' ) ) ) ) );
-				foreach ( $b[2] as $j => $tr ) {
-					$rows[] = vv_f( "$l Row $j", array( 'art-tr' ), array( vv_p( "$l Row $j Cell 1", $tr[0], array( 'art-td' ) ), vv_p( "$l Row $j Cell 2", $tr[1], array( 'art-td' ) ) ) );
-				}
-				$body[] = vv_f( "$l Table", array( 'art-table' ), $rows );
-				break;
 			case 'trouble':
-				$cols = array();
-				foreach ( $b[1] as $c => $th ) { $cols[] = vv_p( "$l Table Head $c", $th, array( 'art-th' ) ); }
-				$rows = array( vv_f( "$l Table Head", array( 'gd-thr-3' ), $cols ) );
-				foreach ( $b[2] as $j => $tr ) {
-					$cols = array();
-					foreach ( $tr as $c => $td ) {
-						$cols[] = vv_f( "$l Row $j Cell $c", array( 'art-cell' ), array( vv_p( "$l Row $j Cell $c Label", $b[1][ $c ], array( 'art-td-label' ) ), vv_p( "$l Row $j Cell $c Text", $td, array( 0 === $c ? 'art-th' : 'art-td' ) ) ) );
-					}
-					$rows[] = vv_f( "$l Row $j", array( 'gd-tr-3' ), $cols );
-				}
-				$body[] = vv_f( "$l Table", array( 'art-table' ), $rows );
+				$body[] = $table( $l, $b[1], $b[2] );
 				break;
 			case 'checklist':
 				$items = array(); $j = 0;
