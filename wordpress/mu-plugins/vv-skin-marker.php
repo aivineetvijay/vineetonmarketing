@@ -56,8 +56,7 @@ add_action( 'wp_head', function () {
 		$s . '.art-body{margin-top:48px;gap:24px}',
 		$s . '.art-p{font-size:18px;line-height:1.6;letter-spacing:0;max-width:720px}',
 		$s . '.art-p strong{font-weight:600}',
-		$s . '.art-p a{text-decoration-color:var(--mk-signal);text-decoration-thickness:2px;text-underline-offset:4px}',
-		$s . '.art-p a u{text-decoration:inherit}',
+		$s . '.art-p a u{text-decoration:underline;text-decoration-color:var(--mk-signal);text-decoration-thickness:2px;text-underline-offset:4px}',
 		/* Pull lines (a paragraph that is all bold), then the lead (the first paragraph). */
 		$s . '.art-p:has(> strong:only-child){border-top:2px solid var(--mk-ink);padding-top:20px;margin-top:16px;font-size:23px;line-height:1.35;letter-spacing:-.02em}',
 		$s . '.art-body > .art-p:first-child{border:0;padding:0;margin:0;font-size:24px;line-height:1.5;letter-spacing:-.01em}',
@@ -83,12 +82,16 @@ add_action( 'wp_head', function () {
 		$s . '.art-tr-4r{padding:0;border-bottom:1px solid var(--mk-ink)}',
 		$s . '.art-tr-4r > .art-cell-r{padding:16px 20px 18px 0;gap:6px}',
 		$s . '.art-tr-4r > .art-cell-r:nth-child(3){background:var(--mk-paper)}',
+		$s . '.art-tr-4r > .art-cell-r:nth-child(n+3){padding-left:20px}',
+		$s . '.art-tr-4r > .art-cell-r:nth-child(4){padding-right:0}',
 		$s . '.art-td-r{font-size:16px;line-height:1.55;color:var(--mk-ink)}',
 		$s . '.art-tr-4r > :nth-child(3) .art-td-r{font-weight:500}',
 		$s . '.art-tr-4r > :first-child strong{background:var(--mk-signal);padding:.1em .3em .14em;font-size:19px;line-height:1.62;font-weight:600;letter-spacing:-.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
 		$s . '.art-td-r a,' . $s . '.art-td a{color:var(--mk-ink)}',
 		/* The data table. */
+		$s . '.art-thr-4,' . $s . '.art-tr-4{grid-template-columns:44fr 30fr 26fr}',
 		$s . '.art-thr-4{border-bottom-width:2px;border-color:var(--mk-ink)}',
+		$s . '.art-tr-4 > .art-cell:first-child .art-td{font-weight:600}',
 		$s . '.art-tr-4{border-color:var(--mk-ink)}',
 		$s . '.art-th{font-size:16px}',
 		$s . '.art-td{font-size:17px;color:var(--mk-ink)}',
@@ -160,6 +163,7 @@ add_action( 'wp_head', function () {
 			. $s . '.art-box,' . $s . '.art-callout,' . $s . '.art-note{padding:24px 20px}'
 			. $s . '.art-tr-4r{grid-template-columns:1fr;border-top:2px solid var(--mk-ink);border-bottom:0;padding:18px 0 26px;gap:0}'
 			. $s . '.art-tr-4r > .art-cell-r{padding:0 0 12px}'
+			. $s . '.art-tr-4{grid-template-columns:1fr}'
 			. $s . '.art-tr-4r > .art-cell-r:nth-child(3){padding:14px 16px;margin-bottom:14px}'
 			. $s . '.art-tr-4r > .art-cell-r:nth-child(4){padding:0}'
 			. $s . '.art-tr-4r > :nth-child(-n+2) .art-td-label{display:none}'
