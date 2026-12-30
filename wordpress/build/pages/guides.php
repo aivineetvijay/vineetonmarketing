@@ -28,10 +28,11 @@ $guides = array(
 		'iso'     => '2026-12-30 09:00:00',
 		'date'    => 'December 30, 2026',
 		'checked' => 'Dec 30, 2026',
-		'thumb'   => 'card-google-business-profile', /* 16:10 crop of the hero banner (x 1080-2400, y 10-835). */
+		'thumb'   => 'card-gbp-places', /* 1320x825, pins centred: hub card and social image. */
 		'cta'     => 'Set up your profile',
-		'banner'  => 'hero-google-business-profile', /* 2400x1050, made from assets/guides/hero-google-business-profile.html. */
-		'banner_alt' => 'A simplified map with a pin beside the verified business profile of Dr. Layla Sample, a dermatologist in Jumeirah, Dubai, with Call, Directions, Website and Book buttons, a calls this week chart and a profile checklist',
+		'banner'  => 'hero-gbp-places', /* 2400x1050, pins in the right half (x 1280-2400). */
+		'banner_mobile' => 'mobile-gbp-places', /* 1200x750 (16:10), pins across the full width: tablets and phones. */
+		'banner_alt' => 'Yellow map pins for a clinic, a doctor, a shop, a hair salon and a café on a black street map: the kinds of businesses and professionals a Google Business Profile puts on Google Maps',
 		'figures' => array(
 			'gbp-setup-phases'             => array( 'The four phases, and what customers see when you finish.', 'Diagram: check your profile type and search Maps, create the profile, verify it, then complete it with hours, description, services, photos and a review link; the verified profile on Google Search and Maps offers Call, Directions, Website and booking, and Reviews' ),
 			'gbp-verification-video-shots' => array( 'Simplified storyboard of a verification video. Numbers match Step 3.3.', 'Storyboard of one continuous verification video of at least 30 seconds: a street sign for the location (1), the business signage with the profile name (2) and a staff-only door for authority (3)' ),
@@ -111,6 +112,8 @@ foreach ( $guides as $k => $g ) {
 	}
 	update_post_meta( $pid, 'vv_guide', 1 );
 	if ( ! empty( $vv_guide_images[ $g['banner'] ] ) ) { update_post_meta( $pid, 'vv_guide_banner', (int) $vv_guide_images[ $g['banner'] ] ); }
+	/* Optional phone/tablet banner (16:10): vv-guides.php swaps it in with <picture> at 1024px and below. */
+	if ( ! empty( $g['banner_mobile'] ) && ! empty( $vv_guide_images[ $g['banner_mobile'] ] ) ) { update_post_meta( $pid, 'vv_guide_banner_mobile', (int) $vv_guide_images[ $g['banner_mobile'] ] ); } else { delete_post_meta( $pid, 'vv_guide_banner_mobile' ); }
 	if ( ! empty( $vv_guide_images[ $g['thumb'] ] ) ) { set_post_thumbnail( $pid, $vv_guide_images[ $g['thumb'] ] ); }
 	$guides[ $k ]['id']    = $pid;
 	$guides[ $k ]['url']   = get_permalink( $pid );

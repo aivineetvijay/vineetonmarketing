@@ -5,7 +5,7 @@
  *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
  *              being read, a hero with the banner as its background on guides and the hub (preloaded, never lazy-loaded), and 301
  *              redirects for guides whose address changed.
- * Version:     1.4.5
+ * Version:     1.4.6
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -39,6 +39,12 @@ function vv_guides_has_hero() {
 /* The hero image is cropped with object-fit:cover, so it renders wider than the screen whenever it is wider
    than the box (a 3:1 photo in a 2.2:1 desktop stage, 2:1 tablet band or 16:10 phone band). "100vw" would make
    the browser pick a file that is then stretched, so the sizes hint is worked out from the image's own ratio. */
+/* A guide can have its own 16:10 banner for tablets and phones (post meta vv_guide_banner_mobile). */
+function vv_guides_mobile_banner() {
+	$mid = vv_guides_is_guide() ? (int) get_post_meta( get_queried_object_id(), 'vv_guide_banner_mobile', true ) : 0;
+	return ( $mid && wp_attachment_is_image( $mid ) ) ? $mid : 0;
+}
+
 function vv_guides_hero_sizes( $id ) {
 	$m = wp_get_attachment_metadata( $id );
 	$r = ( ! empty( $m['width'] ) && ! empty( $m['height'] ) ) ? $m['width'] / $m['height'] : 2;
@@ -58,9 +64,17 @@ add_action( 'wp_head', function () {
 		return;
 	}
 	$set = wp_get_attachment_image_srcset( $id, 'full' );
+	$mid = vv_guides_mobile_banner();
 	echo '<link rel="preload" as="image" href="' . esc_url( $src ) . '"'
 		. ( $set ? ' imagesrcset="' . esc_attr( $set ) . '" imagesizes="' . esc_attr( vv_guides_hero_sizes( $id ) ) . '"' : '' )
+		. ( $mid ? ' media="(min-width:1025px)"' : '' )
 		. ' fetchpriority="high">' . "\n";
+	if ( $mid ) {
+		$mset = wp_get_attachment_image_srcset( $mid, 'full' );
+		echo '<link rel="preload" as="image" href="' . esc_url( wp_get_attachment_image_url( $mid, 'full' ) ) . '"'
+			. ( $mset ? ' imagesrcset="' . esc_attr( $mset ) . '" imagesizes="100vw"' : '' )
+			. ' media="(max-width:1024px)" fetchpriority="high">' . "\n";
+	}
 }, 2 );
 
 /* Hero with the banner as its background, printed in <head> so the first paint is already laid out.
@@ -90,6 +104,11 @@ add_action( 'wp_head', function () {
 .elementor .gd-hero .gd-hero-over{margin-top:-64px}
 .elementor .gd-hero .gd-hero-text,.elementor .gd-hero .gd-hub-text{width:100%}
 }
+/* With a phone/tablet banner the image sits in a <picture>, and the band is 16:10 on tablets too, so it shows whole. */
+.elementor .gd-hero .gd-hero-stage picture{display:contents}
+@media (max-width:1024px){
+.elementor .gd-hero .gd-hero-stage:has(picture) .gd-hero-bg,.elementor .gd-hero .gd-hero-stage:has(picture) .gd-hero-shade{aspect-ratio:16/10;object-position:center}
+}
 @media (max-width:767px){
 .elementor .gd-hero .gd-hero-bg,.elementor .gd-hero .gd-hero-shade{aspect-ratio:16/10}
 .elementor .gd-hero .gd-hero-stage{padding-bottom:8px}
@@ -111,7 +130,14 @@ add_filter( 'wp_content_img_tag', function ( $img ) {
 		$img = preg_replace( '/\ssizes="[^"]*"/', '', $img );
 		$img = preg_replace( '/^<img/', '<img sizes="' . esc_attr( vv_guides_hero_sizes( (int) ( $m[1] ?: $m[2] ) ) ) . '"', $img );
 	}
-	return preg_replace( '/^<img/', '<img loading="eager" fetchpriority="high"', $img );
+	$img = preg_replace( '/^<img/', '<img loading="eager" fetchpriority="high"', $img );
+	/* Phone/tablet banner: art direction with <picture>, so each screen downloads only its own image. */
+	$mid = preg_match( '/class="[^"]*\bgd-hero-bg\b/', $img ) ? vv_guides_mobile_banner() : 0;
+	if ( $mid ) {
+		$mset = wp_get_attachment_image_srcset( $mid, 'full' );
+		$img  = '<picture><source media="(max-width:1024px)" srcset="' . esc_attr( $mset ? $mset : wp_get_attachment_image_url( $mid, 'full' ) ) . '" sizes="100vw">' . $img . '</picture>';
+	}
+	return $img;
 }, 999 );
 
 /* Hub guide cards: the thumbnail is about 440px wide on desktop, half the screen on tablets and a 104px square
