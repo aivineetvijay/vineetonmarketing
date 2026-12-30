@@ -14,7 +14,9 @@ $posts = array(
 		/* Primary keyword: viral hooks of 2026. Banners (uploaded 29 Dec 2026; sources assets/essays/viral-hooks-of-2026-banner-*.webp): 1561 = 1600x533 desktop, 1562 = 1600x1000 mobile + featured. Promo: default llms.txt generator. */
 		'banner' => array( 1561, 1562 ), 'thumb' => 1562,
 		'banner_alt' => 'Viral hooks of 2026 illustrated: Vineet Vijay with arms crossed beside the words 20 hooks that blew up in 2026',
-		'related' => array( 'target-audience', 'run-social-media-ads', 'snapchat-advertising-uae', 'rank-in-ai-overviews' ) ),
+		'related' => array( 'target-audience', 'run-social-media-ads', 'snapchat-advertising-uae', 'rank-in-ai-overviews' ),
+		/* Marker look (mu-plugins/vv-skin-marker.php), from the design canvas, option A; 'title_mark' is the title word shown highlighted. */
+		'skin' => 'marker', 'title_mark' => 'hooks' ),
 	array( 'slug' => 'google-business-profile-doctors-uae', 'y' => 'Dec ’26', 'date' => 'December 17, 2026', 'iso' => '2026-12-17 09:00:00', 'cat' => 'SEO',
 		'tags' => array( 'SEO' ),
 		't' => 'Google Business Profile for UAE doctors, done right.',
@@ -294,6 +296,8 @@ foreach ( $posts as $k => $p ) {
 	/* Category and tags follow this file on every run (vv_new only sets them when the post is created). */
 	$want_cats = $post_cats( $p ); $have_cats = wp_get_post_categories( $pid ); sort( $want_cats ); sort( $have_cats );
 	if ( $have_cats !== $want_cats ) { wp_set_post_categories( $pid, $want_cats ); }
+	/* Optional page look: 'skin' sets the vv_skin meta that a mu-plugin styles (e.g. 'marker'). */
+	if ( ! empty( $p['skin'] ) ) { update_post_meta( $pid, 'vv_skin', $p['skin'] ); } else { delete_post_meta( $pid, 'vv_skin' ); }
 	if ( ! empty( $p['also_cats'] ) ) { update_post_meta( $pid, 'rank_math_primary_category', $cat_ids[ $p['cat'] ] ); } // 'cat' is the primary category (breadcrumbs, card label)
 	if ( isset( $p['tags'] ) ) { wp_set_post_tags( $pid, $p['tags'], false ); }
 	set_post_thumbnail( $pid, $p['thumb'] ?? $tone[ $p['tone'] ] );
@@ -571,7 +575,7 @@ foreach ( $posts as $k => $p ) {
 				vv_p( 'Eyebrow Separator 2', '—', array( 'eyebrow-sep' ), 'span' ),
 				vv_p( 'Eyebrow Reading Time', $p['min'] . ' min read', array( 'feed-meta-text' ), 'span' ),
 			), array(), vv_ix( 'load', 'fade' ) ),
-			vv_n( 'e-heading', 'Article Title', array( 'art-title' ), array( 'tag' => 'h1', 'title' => $e( $p['t'] ) ), array(), vv_ix( 'load', 'slide', 100 ) ),
+			vv_n( 'e-heading', 'Article Title', array( 'art-title' ), array( 'tag' => 'h1', 'title' => empty( $p['title_mark'] ) ? $e( $p['t'] ) : preg_replace( '/\b' . preg_quote( $e( $p['title_mark'] ), '/' ) . '\b/', '<em>$0</em>', $e( $p['t'] ), 1 ) ), array(), vv_ix( 'load', 'slide', 100 ) ),
 			vv_g( 'Article Meta', array( 'art-meta' ), array(
 				$meta_cell( 'Meta Author', 'Author', array( vv_f( 'Meta Author Value', array( 'author-inline' ), array( vv_img( 'Meta Author Photo', 1192, 'Vineet Vijay', array( 'avatar-sm' ) ), vv_p( 'Meta Author Name', 'Vineet Vijay', array( 'art-meta-v' ), 'span' ) ) ) ) ),
 				$meta_cell( 'Meta Published', 'Published', array( vv_p( 'Meta Published Value', $p['date'], array( 'art-meta-v' ) ) ) ),
