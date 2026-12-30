@@ -54,6 +54,84 @@
 ],
 [
 "part",
+"",
+"Individual or business: how to approach your profile",
+"individual-or-business"
+],
+[
+"p",
+"A <strong>business profile</strong> represents the place: the clinic, shop or office, under the name on its signage. An <strong>individual profile</strong> represents one public-facing professional with their own clients, such as a doctor, dentist, lawyer or real estate agent. Many businesses need both: one for the organisation, and one for each practitioner customers ask for by name (<a href=\"https://support.google.com/business/answer/3038177?hl=en\">Google</a>)."
+],
+[
+"trouble",
+[
+"Decision",
+"Business profile",
+"Individual profile"
+],
+[
+[
+"Who qualifies",
+"A business with premises customers visit, or one that serves customers in an area",
+"A public-facing professional with their own clients. Not support staff"
+],
+[
+"Name",
+"Exactly as on the signage",
+"The person's name, with a title such as Dr. if they use one"
+],
+[
+"Category",
+"What the business is, such as <code>Skin care clinic</code>",
+"What the person is, such as <code>Dermatologist</code>"
+],
+[
+"Hours",
+"When the premises are open",
+"When that person sees clients there"
+],
+[
+"Website",
+"The homepage",
+"The person's own bio page"
+],
+[
+"Services",
+"Everything the business offers",
+"Only what that person offers"
+],
+[
+"Reviews",
+"About the business as a whole",
+"About that person's work"
+],
+[
+"Owner",
+"The business's own Google Account",
+"Agreed in writing before you create it"
+]
+]
+],
+[
+"sub",
+"How to approach each"
+],
+[
+"list",
+[
+"<strong>Business:</strong> create one profile per location first. It's the one people find when they search for the service or the brand.",
+"<strong>Individual:</strong> then add a profile for each practitioner customers search for by name. Each one is separate from the business profile, at the same address.",
+"<strong>Only practitioner at a branded location:</strong> don't create two profiles. Create one shared profile named <code>Brand: Practitioner name</code>.",
+"<strong>Leave out:</strong> staff who don't serve clients directly, and extra profiles for each specialty. Google allows neither."
+]
+],
+[
+"rec",
+"Recommended",
+"Agree who owns each individual profile before you create it. If the business owns it, the business keeps control. A professional who expects to move may want to own it, with the business added as a manager."
+],
+[
+"part",
 "1",
 "Choose the right profile and check for duplicates",
 "part-1"
@@ -501,72 +579,102 @@
 [
 "part",
 "",
-"Worked example: a dermatologist in Dubai",
+"Worked example: a doctor and her clinic in Dubai",
 "worked-example",
 "Example"
 ],
 [
 "p",
-"Dr. Layla Sample is a fictional dermatologist at Sample Skin Clinic, where several doctors practise. The clinic has its own profile. This one is hers."
+"Sample Skin Clinic is a fictional clinic in Jumeirah, Dubai, where several doctors practise. Dr. Layla Sample, a dermatologist, is one of them. The clinic has a business profile and she has an individual one. Here's how the two compare, field by field."
 ],
 [
 "trouble",
 [
 "Field",
-"What she enters",
-"Why"
+"Clinic (business profile)",
+"Dr. Layla Sample (individual profile)"
 ],
 [
 [
 "Name",
-"<code>Dr. Layla Sample</code>",
-"Google allows titles such as Dr. and MD. With several doctors at one address, her profile carries only her name"
+"<code>Sample Skin Clinic</code>",
+"<code>Dr. Layla Sample</code>"
 ],
 [
 "Primary category",
-"<code>Dermatologist</code>",
-"It describes what she is, not where she works"
+"<code>Skin care clinic</code>",
+"<code>Dermatologist</code>"
 ],
 [
 "Address",
 "The clinic's full address, with floor and suite number",
-"Patients visit her there"
+"The same address"
 ],
 [
 "Service area",
 "None",
-"She doesn't make home visits"
+"None. She doesn't make home visits"
 ],
 [
 "Phone",
-"The clinic's direct line, <code>+971 4 XXX XXXX</code>",
-"Patients reach the location, not a call centre"
+"The clinic's main number",
+"The clinic's direct line, <code>+971 4 XXX XXXX</code>"
 ],
 [
 "Website",
-"Her bio page, <code>sampleskinclinic.example/dr-layla-sample</code>",
-"It is about her, not the whole clinic"
+"The homepage, <code>sampleskinclinic.example</code>",
+"Her bio page, <code>sampleskinclinic.example/dr-layla-sample</code>"
 ],
 [
 "Hours",
-"Mon–Thu 09:00–17:00, Fri 09:00–12:00",
-"Her hours at this clinic, not the clinic's hours"
+"When the clinic is open",
+"Her hours there: Mon–Thu 09:00–17:00, Fri 09:00–12:00"
 ],
 [
 "Services",
-"Acne treatment, eczema treatment, psoriasis treatment, mole check, hair loss consultation",
-"Plain names patients search for, with no prices or claims"
+"Every service across all its doctors",
+"Only hers: acne treatment, eczema treatment, psoriasis treatment, mole check, hair loss consultation"
+],
+[
+"Description",
+"The clinic: its specialties, team, location and parking",
+"Her: licence, specialty, what she treats and languages"
 ],
 [
 "Booking link",
-"The clinic's appointment page with her name pre-selected",
-"Fewer steps to book"
+"The clinic's appointment page",
+"The same page with her name pre-selected"
 ],
 [
 "Photos",
-"Headshot, consulting room, clinic entrance, reception",
-"No patients in any shot"
+"Exterior, reception, treatment rooms, team",
+"Headshot, consulting room, clinic entrance, reception"
+],
+[
+"Reviews",
+"About the whole visit, from booking to front desk",
+"About her care"
+],
+[
+"Verification video",
+"Street sign, clinic signboard, a staff-only area",
+"The same, plus the door sign or directory showing her name"
 ]
+]
+],
+[
+"sub",
+"Why her profile differs from the clinic’s"
+],
+[
+"list",
+[
+"<strong>Name:</strong> Google allows titles such as Dr. and MD. With several doctors at one address, her profile carries only her name, not the clinic's.",
+"<strong>Category:</strong> it describes what she is, not where she works.",
+"<strong>Hours, services and website:</strong> hers, not the clinic's, so patients searching for her see when she's in and what she treats.",
+"<strong>Phone:</strong> patients reach the location, not a call centre.",
+"<strong>Services:</strong> plain names patients search for, with no prices or claims.",
+"<strong>Photos:</strong> no patients in any shot, on either profile."
 ]
 ],
 [
@@ -727,6 +835,10 @@
 [
 "Can I create a Google Business Profile without a shop or office?",
 "Yes, if you travel to customers. Create a service-area profile and hide your address. Online-only businesses with no in-person contact aren't eligible, and Google doesn't accept a virtual office or P.O. box as an address."
+],
+[
+"Should I create a Google Business Profile for myself or for my business?",
+"Start with the business: one profile per location, under the name on your signage. Then add an individual profile for each public-facing professional customers search for by name, such as a doctor or lawyer. The only practitioner at a branded location creates one shared profile instead of two."
 ],
 [
 "Can a doctor have their own Google Business Profile?",
