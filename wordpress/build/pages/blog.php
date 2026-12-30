@@ -121,10 +121,11 @@ $posts = array(
 		't' => 'Digital marketing for doctors: how I built the plan from zero.',
 		'dek' => 'Digital marketing for surgeons and doctors should start at the booked appointment and work backwards. Here’s how I built the five-step Appointment Path, and the plastic surgeon story behind it.',
 		'min' => 11, 'tone' => 'warm', 'fmt' => 'Playbook', 'body_src' => 'digital-marketing-for-doctors',
-		'banner' => array( 760, 761 ), 'thumb' => 761,
+		/* Banners replaced 30 Dec 2026 (sources assets/essays/digital-marketing-for-doctors-banner-*-v2.webp): 1713 = 1600x533 desktop, 1714 = 1600x1000 mobile + featured. Previous: 760/761. */
+		'banner' => array( 1713, 1714 ), 'thumb' => 1714,
 		'related' => array( 'target-audience', 'customer-match-ip-timestamp', 'run-social-media-ads', 'sameas-schema' ),
 		'promo' => array( 'url' => '/ai-tools/utm-builder/healthcare/', 'title' => 'Healthcare UTM Builder', 'text' => 'Tag every campaign by service line, so you can see which channel filled the diary.', 'cta' => 'Build a link →' ),
-		'banner_alt' => 'Digital marketing for surgeons and doctors illustrated: a surgeon at a laptop with SEO, content marketing, social media, paid campaigns and online reputation all feeding a Google Business Profile with appointment, directions and website buttons, leading to more patients' ),
+		'banner_alt' => 'Digital marketing for surgeons and doctors illustrated: Vineet Vijay with arms crossed beside the words Turn searches into appointments' ),
 	array( 'slug' => 'sameas-schema', 'y' => 'Oct ’26', 'date' => 'October 9, 2026', 'iso' => '2026-10-09 07:00:00', 'cat' => 'AI in Marketing',
 		'tags' => array( 'AI in Marketing', 'SEO' ),
 		't' => 'What is sameAs schema? A plain-English guide for marketers.',
