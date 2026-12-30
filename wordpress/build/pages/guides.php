@@ -14,11 +14,11 @@ $e = function ( $s ) { return htmlspecialchars( $s, ENT_NOQUOTES ); };
 /* Newest first: the hub lists guides in this order. */
 $guides = array(
 	array(
-		'slug'    => 'google-business-profile',
+		'slug'    => 'how-to-create-google-business-profile',
 		'num'     => '03',
-		't'       => 'How to get your business on Google Search and Maps with a Google Business Profile',
-		'card_t'  => 'Get your business on Google Search and Maps with a Google Business Profile',
-		'dek'     => 'Choose the right profile, create it, verify it with a short video and fill it in so customers can call, find you and leave reviews. Four phases, each with a checkpoint, plus a worked example for a doctor in Dubai.',
+		't'       => 'How to create a Google Business Profile and get on Google Search and Maps',
+		'card_t'  => 'How to create a Google Business Profile for your business',
+		'dek'     => 'How to create a Google Business Profile: choose the right profile, create it, verify it with a short video and fill it in so customers can call, find you and leave reviews. Four phases, each with a checkpoint, plus a worked example for a doctor in Dubai.',
 		'outcome' => 'A verified profile you control on Google Search and Maps, with the right category, contact details, photos and a link for collecting reviews.',
 		'track'   => 'Local SEO',
 		'topics'  => array( 'seo' ),

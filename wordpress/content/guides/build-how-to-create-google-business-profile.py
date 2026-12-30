@@ -1,7 +1,7 @@
-"""Builds content/guides/google-business-profile.json from the approved Claude doc
+"""Builds content/guides/how-to-create-google-business-profile.json from the approved Claude doc
 "How to get your business on Google Search and Maps with a Google Business Profile" (30 Dec 2026), with an intro and
-FAQ added for the keywords "Google Business Profile" and "how to create a Google Business Profile".
-Usage: python3 build-google-business-profile.py <out.json>. Block types are rendered by wordpress/build/pages/guides.php."""
+FAQ added for the primary keyword "how to create Google Business Profile".
+Usage: python3 build-how-to-create-google-business-profile.py <out.json>. Block types are rendered by wordpress/build/pages/guides.php."""
 import json, sys
 
 def a(text, href):
@@ -40,12 +40,12 @@ DESCRIPTION = ("Dr. Layla Sample is a DHA-licensed specialist dermatologist seei
  "access and visitor parking. Appointments can be booked online or by phone.")
 
 b = [
- ['intro', "Here's how to create a Google Business Profile, verify it and fill it in, so your business shows up on Google Search and Maps. It's written for beginners and for businesses customers visit in person. The worked example is a doctor in Dubai, and the steps are the same anywhere."],
+ ['intro', "How to create Google Business Profile, step by step: choose the right profile, create it, verify it and fill it in, so your business shows up on Google Search and Maps. It's written for beginners and for businesses customers visit in person. The worked example is a doctor in Dubai, and the steps are the same anywhere."],
 
  ['part', '', 'At a glance', 'at-a-glance'],
  ['p', "Your business has a verified profile you control on Google Search and Maps, with the right category, contact details, photos and a link for collecting reviews. Creating it is free."],
  ['figure', 'gbp-setup-phases'],
- ['p', "You work through four phases in order. Each one ends with a checkpoint, so you know it worked before you move on."],
+ ['p', "Creating a Google Business Profile takes four phases, done in order. Each one ends with a checkpoint, so you know it worked before you move on."],
 
  ['part', '', 'Before you start', 'before-you-start'],
  ['kit', [
@@ -79,7 +79,7 @@ b = [
    ['rec', 'Do this, not that', "Claim the existing profile, don't create a second one. Google allows one profile per business at each location."],
    ['check', "You know which profile type you need, and you have confirmed that no profile exists or started claiming the one that does."]]],
 
- ['part', '2', 'Create the profile', 'part-2'],
+ ['part', '2', 'Create your Google Business Profile', 'part-2'],
  ['p', "Google changes the order of these screens by country and business type. Some accounts ask for " + b_('Online retail') + ", " + b_('Local store') + " or " + b_('Service business') + " first. The information you enter is the same."],
  ['step', '2.1', 'Open the setup page', [
    ['p', "Sign in to the business's Google Account, then go to " + c_('business.google.com/add') + " (" + a('Google', ADD) + ")."]]],
@@ -212,7 +212,7 @@ b = [
    ['Doctor in the UAE?', "Read " + a('Google Business Profile for UAE doctors, done right', 'https://vineetonmarketing.com/google-business-profile-doctors-uae/') + " for DHA and DoH advertising rules, review replies and the CLEAR profile check."],
  ]],
 
- ['part', '', 'Google Business Profile: common questions', 'faq'],
+ ['part', '', 'How to create a Google Business Profile: common questions', 'faq'],
  ['faq', [
    ['How do I create a Google Business Profile?', "Sign in to a Google Account the business owns, go to business.google.com/add and click " + b_('Add your business to Google') + ". Enter your business name exactly as it appears on your signage, choose the most specific category, add your address or service area, phone number and website, then verify the business. Search Google Maps first: if a profile already exists, claim it instead of creating a second one."],
    ['Is a Google Business Profile free?', "Yes. Creating and verifying a Google Business Profile is free."],

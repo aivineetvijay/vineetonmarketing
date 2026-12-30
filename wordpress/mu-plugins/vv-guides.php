@@ -5,7 +5,7 @@
  *              a Copy button on every "Copy this message" prompt box, a route rail that highlights the section
  *              being read, a hero with the banner as its background on guides and the hub (preloaded, never lazy-loaded), and 301
  *              redirects for guides whose address changed.
- * Version:     1.4.4
+ * Version:     1.4.5
  *
  * Install: copy to wp-content/mu-plugins/vv-guides.php (must-use plugins load automatically).
  */
@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 const VV_GUIDES_MOVED = array(
 	'/guides/deploy-website-claude-code-github-vercel/' => '/guides/claude-code-website/', // 8 Dec 2026, keyword "Claude Code website".
 	'/guides/create-website-for-business/' => '/guides/how-to-create-a-website/', // 10 Dec 2026, keyword "how to create a website".
+	'/guides/google-business-profile/' => '/guides/how-to-create-google-business-profile/', // 30 Dec 2026, keyword "how to create Google Business Profile".
 );
 add_action( 'template_redirect', function () {
 	$path = trailingslashit( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) );

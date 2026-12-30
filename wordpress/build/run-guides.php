@@ -13,10 +13,10 @@
  * Steps: gd-* global classes (build/classes/guide-blocks.php), rebuild + publish the hub and guides
  * (build/pages/guides.php), Rank Math meta, header menu (Experience, Writing, Guides, AI Tools), cache purge.
  */
-$vv_guides = array( 'google-business-profile', 'how-to-create-a-website', 'claude-code-website' );
+$vv_guides = array( 'how-to-create-google-business-profile', 'how-to-create-a-website', 'claude-code-website' );
 $vv_guide_meta = array(
 	'guides' => array( 'Step-by-Step Marketing & AI Setup Guides | Vineet Vijay', 'Tested, beginner-friendly setup guides for marketers: AI tools, analytics and ad platforms, with numbered steps, checkpoints and a fix-it table.', 'marketing setup guides' ),
-	'google-business-profile' => array( 'How to Create a Google Business Profile (Step by Step)', 'How to create a Google Business Profile, verify it and fill it in so your business shows on Google Search and Maps. Beginner steps, checkpoints and an FAQ.', 'Google Business Profile, how to create a Google Business Profile, Google Business Profile verification, get on Google Maps' ),
+	'how-to-create-google-business-profile' => array( 'How to Create Google Business Profile: Step-by-Step Guide', 'How to create Google Business Profile step by step: pick the right profile type, create it, verify it and fill it in to show on Google Search and Maps.', 'how to create Google Business Profile, how to create a Google Business Profile, Google Business Profile, Google Business Profile verification' ),
 	'how-to-create-a-website' => array( 'How to Create a Website for Your Business (2026 Guide)', 'How to create a website step by step: buy a domain and hosting, build your pages on WordPress, add a contact form and get found on Google. For beginners.', 'how to create a website, create a website for your business, how to make a website, WordPress business website' ),
 	'claude-code-website' => array( 'Claude Code Website: Build Yours & Put It Online in 45 Min', 'Build a Claude Code website and put it online with GitHub and Vercel in about 45 minutes, all in your browser. Beginner steps, checkpoints and an FAQ.', 'Claude Code website, build a website with Claude Code, Claude Code GitHub Vercel' ),
 );
