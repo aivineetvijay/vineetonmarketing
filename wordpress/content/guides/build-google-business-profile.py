@@ -209,6 +209,7 @@ b = [
    ['Give your team access', "Go to " + b_('More → Business Profile settings → People and access') + ", select " + b_('Add') + " and invite each person as a " + b_('Manager') + ". Managers can edit but " + a("can't add users or remove the profile", USERS) + "."],
    ['Ask for your first reviews', "Send the link to recent customers this week and reply to every review."],
    ['Set a monthly check', "Confirm hours, add new photos and update services."],
+   ['Doctor in the UAE?', "Read " + a('Google Business Profile for UAE doctors, done right', 'https://vineetonmarketing.com/google-business-profile-doctors-uae/') + " for DHA and DoH advertising rules, review replies and the CLEAR profile check."],
  ]],
 
  ['part', '', 'Google Business Profile: common questions', 'faq'],
